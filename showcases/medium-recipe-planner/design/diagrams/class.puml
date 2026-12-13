@@ -1,0 +1,158 @@
+@startuml
+title Classes
+hide empty members
+skinparam packageStyle folder
+package "web" as pkg_web {
+  class "ApiController" as ApiController {
+    +index_page(): str (text/html)
+    +list_recipes(): JSON
+    +create_recipe(payload: dict): JSON
+    +get_recipe(recipe_id: int): JSON
+    +update_recipe(recipe_id: int, payload: dict): JSON
+    +delete_recipe(recipe_id: int): JSON
+    +get_week_plan(week_start: str): JSON
+    +assign_recipe(week_start: str, day: str, slot: str, payload: dict): JSON
+    +clear_slot(week_start: str, day: str, slot: str): JSON
+    +get_shopping_list(week_start: str): JSON
+    +add_manual_item(week_start: str, payload: dict): JSON
+    +delete_manual_item(week_start: str, item_id: int): JSON
+  }
+}
+package "core" as pkg_core {
+  class "Recipe" as Recipe {
+    +id: int
+    +title: str
+    +servings: int
+    +scaled_ingredients(entry_servings: int): list[Ingredient]
+  }
+  class "Ingredient" as Ingredient {
+    +name: str
+    +amount: float
+    +unit: str
+  }
+  class "Step" as Step {
+    +position: int
+    +text: str
+  }
+  class "PlanEntry" as PlanEntry {
+    +id: int
+    +week_start: str
+    +day: str
+    +slot: str
+    +servings: int
+    +recipe_id: int
+  }
+  class "WeekPlan" as WeekPlan {
+    +week_start: str
+    +previous_week_start: str
+    +next_week_start: str
+    +days: list[str]
+    +entry_count: int
+  }
+  class "ManualItem" as ManualItem {
+    +id: int
+    +week_start: str
+    +text: str
+  }
+  class "ShoppingLine" as ShoppingLine {
+    +name: str
+    +unit: str
+    +amount: float
+  }
+  class "ShoppingList" as ShoppingList {
+    +week_start: str
+  }
+  class "WeekCalendar" as WeekCalendar {
+    +days(): list[str]
+    +week_start_of(day: str): str
+    +next_week(week_start: str): str
+    +previous_week(week_start: str): str
+  }
+  class "RecipeService" as RecipeService {
+    +create_recipe(title: str, servings: int, ingredients: list[Ingredient], steps: list[str]): Recipe
+    +update_recipe(recipe_id: int, title: str, servings: int, ingredients: list[Ingredient], steps: list[str]): Recipe
+    +delete_recipe(recipe_id: int): void
+    +list_recipes(): list[Recipe]
+    +get_recipe(recipe_id: int): Recipe
+  }
+  class "PlanService" as PlanService {
+    +get_week(week_start: str): WeekPlan
+    +assign_recipe(week_start: str, day: str, slot: str, recipe_id: int, servings: int): PlanEntry
+    +set_servings(week_start: str, day: str, slot: str, servings: int): PlanEntry
+    +clear_slot(week_start: str, day: str, slot: str): void
+  }
+  class "IngredientAggregator" as IngredientAggregator {
+    +aggregate(plan_entries: list[PlanEntry], recipes_by_id: dict[int, Recipe], manual_items: list[ManualItem]): ShoppingList
+  }
+  class "ShoppingListService" as ShoppingListService {
+    +get_shopping_list(week_start: str): ShoppingList
+    +add_manual_item(week_start: str, text: str): ManualItem
+    +delete_manual_item(week_start: str, item_id: int): void
+  }
+}
+package "storage" as pkg_storage {
+  class "RecipeRepository" as RecipeRepository {
+    +database: Database
+    +save(recipe: Recipe): Recipe
+    +find_all(): list[Recipe]
+    +find_by_id(recipe_id: int): Recipe
+    +update(recipe: Recipe): Recipe
+    +delete(recipe_id: int): void
+  }
+  class "PlanRepository" as PlanRepository {
+    +database: Database
+    +upsert_entry(entry: PlanEntry): PlanEntry
+    +find_by_week(week_start: str): list[PlanEntry]
+    +is_recipe_planned(recipe_id: int): bool
+    +update_servings(week_start: str, day: str, slot: str, servings: int): PlanEntry
+    +delete_entry(week_start: str, day: str, slot: str): void
+  }
+  class "ManualItemRepository" as ManualItemRepository {
+    +database: Database
+    +add(week_start: str, text: str): ManualItem
+    +find_by_week(week_start: str): list[ManualItem]
+    +delete(week_start: str, item_id: int): void
+  }
+  class "Database" as Database {
+    +path: str
+    +initialize(): void
+    +connection(): sqlite3.Connection
+  }
+}
+Recipe *-- Ingredient : has
+Recipe *-- Step : has ordered
+PlanEntry --> Recipe : planned recipe
+WeekPlan o-- PlanEntry : entries of the week
+ShoppingList *-- ShoppingLine : aggregated lines
+ShoppingList o-- ManualItem : manual items
+RecipeService ..> RecipeRepository : reads/writes
+RecipeService ..> PlanRepository : checks usage
+RecipeService ..> Recipe : creates
+RecipeService ..> Ingredient : creates
+RecipeService ..> WeekCalendar : uses
+PlanService ..> PlanRepository : reads/writes
+PlanService ..> RecipeRepository : checks recipe
+PlanService ..> WeekCalendar : uses
+PlanService ..> PlanEntry : creates
+PlanService ..> WeekPlan : builds
+IngredientAggregator ..> Recipe : calls scaled_ingredients
+IngredientAggregator ..> ShoppingList : builds
+IngredientAggregator ..> ShoppingLine : creates
+IngredientAggregator ..> PlanEntry : reads
+IngredientAggregator ..> ManualItem : appends
+ShoppingListService ..> PlanRepository : reads
+ShoppingListService ..> RecipeRepository : reads
+ShoppingListService ..> ManualItemRepository : reads/writes
+ShoppingListService ..> IngredientAggregator : delegates aggregation
+ShoppingListService ..> ShoppingList : returns
+ShoppingListService ..> WeekCalendar : uses
+RecipeRepository ..> Database : uses
+RecipeRepository ..> Recipe : stores
+PlanRepository ..> Database : uses
+PlanRepository ..> PlanEntry : stores
+ManualItemRepository ..> Database : uses
+ManualItemRepository ..> ManualItem : stores
+ApiController ..> RecipeService : calls
+ApiController ..> PlanService : calls
+ApiController ..> ShoppingListService : calls
+@enduml

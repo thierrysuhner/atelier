@@ -1,0 +1,99 @@
+{
+ "saved_at": "2026-12-10T17:16:31+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Test Engineer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Empty? Let me try listing with absolute path maybe /project/tests.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922990-WuYD1sBgZlkeTJ6YVMUh",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/tests\"}",
+    "call_id": "call-dbb62ad2-f00a-4267-ac64-a4f73c36ddd3",
+    "name": "list_directory",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922990-WuYD1sBgZlkeTJ6YVMUh"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src\"}",
+    "call_id": "call-aaf2fa61-d8da-47c1-ba11-c12206e2eb11",
+    "name": "list_directory",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922990-WuYD1sBgZlkeTJ6YVMUh"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 5683,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 5120,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 87,
+   "output_tokens_details": {
+    "reasoning_tokens": 87
+   },
+   "total_tokens": 5770,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 87,
+   "prompt_tokens": 5683,
+   "total_tokens": 5770,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 87,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 5120,
+    "video_tokens": 0
+   },
+   "cost": 8.399e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 8.399e-05,
+    "upstream_inference_prompt_cost": 5.528e-05,
+    "upstream_inference_completions_cost": 2.871e-05
+   }
+  }
+ }
+}

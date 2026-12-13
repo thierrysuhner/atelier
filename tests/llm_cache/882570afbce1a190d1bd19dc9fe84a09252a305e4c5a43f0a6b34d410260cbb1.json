@@ -1,0 +1,66 @@
+{
+ "saved_at": "2026-12-10T17:23:57+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Orchestrator"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{\"why\": \"New feature: tasks gain a due date and open tasks are sorted by it — a new/changed requirement to capture first.\"}",
+    "call_id": "chatcmpl-tool-baaff9da778ac72b",
+    "name": "requirements_analyst",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923436-eY3SRYoKKVqsdFebADff"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 4249,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 63,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 4312,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 63,
+   "prompt_tokens": 4249,
+   "total_tokens": 4312,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.00023135,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00023135,
+    "upstream_inference_prompt_cost": 0.00021245,
+    "upstream_inference_completions_cost": 1.89e-05
+   }
+  }
+ }
+}

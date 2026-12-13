@@ -1,0 +1,2721 @@
+{
+  "tech_stack": {
+    "language": "python",
+    "framework": "FastAPI",
+    "database": "SQLite",
+    "interface": "web (JSON API on the server + single-page app in the browser)"
+  },
+  "actors": [
+    {
+      "id": "A-member",
+      "name": "Member"
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "name": "Create a recipe",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-014",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "description": "A household member opens the app page at / in the browser without login, saves a recipe with title, servings, ingredients and ordered steps; the recipe is stored permanently and visible to every visitor."
+    },
+    {
+      "id": "UC-02",
+      "name": "Edit a recipe",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-014",
+        "REQ-009",
+        "REQ-011"
+      ],
+      "description": "A household member changes title, servings, ingredients and steps of an existing recipe and the change persists."
+    },
+    {
+      "id": "UC-03",
+      "name": "Delete a recipe",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-011"
+      ],
+      "description": "A household member deletes a recipe; the deletion is refused while any plan entry of any week uses it."
+    },
+    {
+      "id": "UC-04",
+      "name": "Plan meals for a week",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-016",
+        "REQ-013",
+        "REQ-006",
+        "REQ-009",
+        "REQ-011",
+        "REQ-003"
+      ],
+      "description": "A household member assigns at most one recipe with a servings number to each breakfast/lunch/dinner slot of the seven days Monday..Sunday, changes the servings of a slot's entry and empties a slot again."
+    },
+    {
+      "id": "UC-05",
+      "name": "Navigate between weeks",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-013",
+        "REQ-011",
+        "REQ-010",
+        "REQ-012"
+      ],
+      "description": "A visitor opens the app page at / without login and moves the plan view forward and backward week by week to reach any week, Monday to Sunday; the API tells the client the neighbouring weeks' Mondays."
+    },
+    {
+      "id": "UC-06",
+      "name": "View the weekly shopping list",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-007",
+        "REQ-013",
+        "REQ-015",
+        "REQ-016",
+        "REQ-009",
+        "REQ-011",
+        "REQ-017"
+      ],
+      "description": "The week's planned recipes are scaled to each plan entry's servings and their ingredients are aggregated per name and unit, case-insensitively and trimmed, rounded once to 2 decimals, with no tick-off."
+    },
+    {
+      "id": "UC-07",
+      "name": "Manage manual shopping-list items",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-008",
+        "REQ-017",
+        "REQ-009",
+        "REQ-011"
+      ],
+      "description": "A household member adds extra items to one week's shopping list and deletes them by hand; they are kept for that week only and survive plan changes and restarts."
+    }
+  ],
+  "classes": [
+    {
+      "name": "Recipe",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "title",
+          "type": "str"
+        },
+        {
+          "name": "servings",
+          "type": "int"
+        }
+      ],
+      "methods": [
+        {
+          "name": "scaled_ingredients",
+          "params": [
+            {
+              "name": "entry_servings",
+              "type": "int"
+            }
+          ],
+          "returns": "list[Ingredient]",
+          "description": "Returns copies of the recipe's ingredients with amounts scaled to the given servings number, exact and unrounded; the stored amounts are never touched.",
+          "contract": {
+            "pre": [
+              "recipe.servings > 0",
+              "entry_servings > 0"
+            ],
+            "post": [
+              "each returned amount = stored ingredient.amount * entry_servings / recipe.servings, computed exactly and not rounded here",
+              "returned name and unit are the stored ones unchanged",
+              "the recipe's own stored amounts stay unchanged"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-006-AC1",
+              "REQ-006-AC3",
+              "REQ-006-AC4"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "composition",
+          "target": "Ingredient",
+          "label": "has"
+        },
+        {
+          "type": "composition",
+          "target": "Step",
+          "label": "has ordered"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-06"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "Ingredient",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "amount",
+          "type": "float"
+        },
+        {
+          "name": "unit",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-06"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "Step",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "position",
+          "type": "int"
+        },
+        {
+          "name": "text",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "PlanEntry",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "week_start",
+          "type": "str"
+        },
+        {
+          "name": "day",
+          "type": "str"
+        },
+        {
+          "name": "slot",
+          "type": "str"
+        },
+        {
+          "name": "servings",
+          "type": "int"
+        },
+        {
+          "name": "recipe_id",
+          "type": "int"
+        }
+      ],
+      "methods": [],
+      "relations": [
+        {
+          "type": "association",
+          "target": "Recipe",
+          "label": "planned recipe"
+        }
+      ],
+      "use_case_ids": [
+        "UC-04",
+        "UC-06"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "WeekPlan",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "week_start",
+          "type": "str"
+        },
+        {
+          "name": "previous_week_start",
+          "type": "str"
+        },
+        {
+          "name": "next_week_start",
+          "type": "str"
+        },
+        {
+          "name": "days",
+          "type": "list[str]"
+        },
+        {
+          "name": "entry_count",
+          "type": "int"
+        }
+      ],
+      "methods": [],
+      "relations": [
+        {
+          "type": "aggregation",
+          "target": "PlanEntry",
+          "label": "entries of the week"
+        }
+      ],
+      "use_case_ids": [
+        "UC-04",
+        "UC-05",
+        "UC-06"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "ManualItem",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "week_start",
+          "type": "str"
+        },
+        {
+          "name": "text",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-07"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "ShoppingLine",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "unit",
+          "type": "str"
+        },
+        {
+          "name": "amount",
+          "type": "float"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-06"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "ShoppingList",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "week_start",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "relations": [
+        {
+          "type": "composition",
+          "target": "ShoppingLine",
+          "label": "aggregated lines"
+        },
+        {
+          "type": "aggregation",
+          "target": "ManualItem",
+          "label": "manual items"
+        }
+      ],
+      "use_case_ids": [
+        "UC-06",
+        "UC-07"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "WeekCalendar",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "days",
+          "params": [],
+          "returns": "list[str]",
+          "description": "The seven day names of a week.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns exactly Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday in that order"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-004-AC1",
+              "REQ-013-AC1"
+            ]
+          }
+        },
+        {
+          "name": "week_start_of",
+          "params": [
+            {
+              "name": "day",
+              "type": "str"
+            }
+          ],
+          "returns": "str",
+          "description": "Monday (ISO date) of the week containing the given day.",
+          "contract": {
+            "pre": [
+              "day is a valid ISO date"
+            ],
+            "post": [
+              "returns the ISO date of the Monday of that week",
+              "a Sunday maps to the Monday six days before it, never to the following Monday"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-013-AC2",
+              "REQ-013-AC3"
+            ]
+          }
+        },
+        {
+          "name": "next_week",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            }
+          ],
+          "returns": "str",
+          "description": "The Monday one week later.",
+          "contract": {
+            "pre": [
+              "week_start is the ISO date of a Monday"
+            ],
+            "post": [
+              "returns the ISO date exactly 7 days after week_start",
+              "the plan of the returned Monday can be requested by the client through the route GET /api/weeks/{week_start}/plan, so the user reaches the following week"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC1"
+            ]
+          }
+        },
+        {
+          "name": "previous_week",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            }
+          ],
+          "returns": "str",
+          "description": "The Monday one week earlier.",
+          "contract": {
+            "pre": [
+              "week_start is the ISO date of a Monday"
+            ],
+            "post": [
+              "returns the ISO date exactly 7 days before week_start",
+              "the plan of the returned Monday can be requested by the client through the route GET /api/weeks/{week_start}/plan, so the user reaches the preceding week"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-04",
+        "UC-05",
+        "UC-06"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "RecipeService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "create_recipe",
+          "params": [
+            {
+              "name": "title",
+              "type": "str"
+            },
+            {
+              "name": "servings",
+              "type": "int"
+            },
+            {
+              "name": "ingredients",
+              "type": "list[Ingredient]"
+            },
+            {
+              "name": "steps",
+              "type": "list[str]"
+            }
+          ],
+          "returns": "Recipe",
+          "description": "Store a new recipe; reached through the route POST /api/recipes.",
+          "contract": {
+            "pre": [
+              "servings > 0",
+              "ingredients and steps are given in the order the user entered them"
+            ],
+            "post": [
+              "the recipe is stored with the given title, servings and exactly the given ingredients and steps",
+              "each ingredient keeps its name, amount and unit as typed; unit text is stored verbatim and is not restricted to a fixed list",
+              "the order of steps is the order they were entered and is stored as position 1..n",
+              "the returned recipe has the new id"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-001-AC1",
+              "REQ-014-AC1"
+            ]
+          }
+        },
+        {
+          "name": "update_recipe",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            },
+            {
+              "name": "title",
+              "type": "str"
+            },
+            {
+              "name": "servings",
+              "type": "int"
+            },
+            {
+              "name": "ingredients",
+              "type": "list[Ingredient]"
+            },
+            {
+              "name": "steps",
+              "type": "list[str]"
+            }
+          ],
+          "returns": "Recipe",
+          "description": "Replace the editable parts of a recipe; reached through the route PUT /api/recipes/{recipe_id}.",
+          "contract": {
+            "pre": [
+              "a recipe with recipe_id exists",
+              "servings > 0"
+            ],
+            "post": [
+              "title, servings, ingredients and steps are replaced by the given values",
+              "the complete ingredient list and step list are replaced, so an added ingredient and a removed step are reflected",
+              "a changed unit is stored verbatim (g changed to grams is accepted)",
+              "list_recipes and get_recipe return the new values and they survive a restart"
+            ],
+            "errors": [
+              "RecipeNotFound: no recipe with that id; nothing is changed"
+            ],
+            "acceptance_criteria": [
+              "REQ-002-AC1",
+              "REQ-002-AC2",
+              "REQ-002-AC3",
+              "REQ-014-AC2"
+            ]
+          }
+        },
+        {
+          "name": "delete_recipe",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            }
+          ],
+          "returns": "void",
+          "description": "Delete a recipe only if no plan entry uses it; reached through the route DELETE /api/recipes/{recipe_id}.",
+          "contract": {
+            "pre": [
+              "a recipe with recipe_id exists"
+            ],
+            "post": [
+              "the recipe and its ingredients and steps are removed from storage",
+              "the recipe no longer appears in list_recipes",
+              "the deletion succeeds as soon as no plan entry of any week references it, i.e. after the user emptied the slots that held it"
+            ],
+            "errors": [
+              "RecipeNotFound: no recipe with that id",
+              "RecipeInUse: refused when any plan entry in any week uses the recipe; message states that the recipe is still used in a plan; nothing is deleted"
+            ],
+            "acceptance_criteria": [
+              "REQ-003-AC1",
+              "REQ-003-AC2",
+              "REQ-003-AC3"
+            ]
+          }
+        },
+        {
+          "name": "list_recipes",
+          "params": [],
+          "returns": "list[Recipe]",
+          "description": "All stored recipes; reached through the route GET /api/recipes.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns every stored recipe with its own stored servings and amounts",
+              "amounts are not affected by any plan entry's servings number"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-001-AC1",
+              "REQ-002-AC1",
+              "REQ-006-AC4"
+            ]
+          }
+        },
+        {
+          "name": "get_recipe",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            }
+          ],
+          "returns": "Recipe",
+          "description": "One recipe for the detail view; reached through the route GET /api/recipes/{recipe_id}.",
+          "contract": {
+            "pre": [
+              "a recipe with recipe_id exists"
+            ],
+            "post": [
+              "every ingredient is returned with name, amount and unit",
+              "steps are returned in stored position order",
+              "the values equal the last saved values, also after an app restart"
+            ],
+            "errors": [
+              "RecipeNotFound: no recipe with that id"
+            ],
+            "acceptance_criteria": [
+              "REQ-001-AC2",
+              "REQ-001-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "RecipeRepository",
+          "label": "reads/writes"
+        },
+        {
+          "type": "dependency",
+          "target": "PlanRepository",
+          "label": "checks usage"
+        },
+        {
+          "type": "dependency",
+          "target": "Recipe",
+          "label": "creates"
+        },
+        {
+          "type": "dependency",
+          "target": "Ingredient",
+          "label": "creates"
+        },
+        {
+          "type": "dependency",
+          "target": "WeekCalendar",
+          "label": "uses"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-03"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "PlanService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "get_week",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            }
+          ],
+          "returns": "WeekPlan",
+          "description": "The plan of one week plus the Mondays of the neighbouring weeks; reached through the route GET /api/weeks/{week_start}/plan.",
+          "contract": {
+            "pre": [
+              "week_start normalised to the ISO date of the Monday of the week to show"
+            ],
+            "post": [
+              "returns a WeekPlan whose week_start is the given Monday and whose days are exactly Monday..Sunday in that order, each with exactly the slots breakfast, lunch and dinner (21 slots)",
+              "WeekPlan.previous_week_start = WeekCalendar.previous_week(week_start) and WeekPlan.next_week_start = WeekCalendar.next_week(week_start)",
+              "each slot holds at most one plan entry",
+              "entries of the neighbouring Sunday or Monday are not included",
+              "a week without entries, however far in the past or future, returns an empty plan whose 21 slots can be filled"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-004-AC1",
+              "REQ-004-AC3",
+              "REQ-005-AC1",
+              "REQ-005-AC2",
+              "REQ-005-AC3",
+              "REQ-013-AC1",
+              "REQ-016-AC1"
+            ]
+          }
+        },
+        {
+          "name": "assign_recipe",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "day",
+              "type": "str"
+            },
+            {
+              "name": "slot",
+              "type": "str"
+            },
+            {
+              "name": "recipe_id",
+              "type": "int"
+            },
+            {
+              "name": "servings",
+              "type": "int"
+            }
+          ],
+          "returns": "PlanEntry",
+          "description": "Put one recipe with a servings number into a slot; reached through the route PUT /api/weeks/{week_start}/plan/{day}/{slot}.",
+          "contract": {
+            "pre": [
+              "week_start is the Monday of the week being edited",
+              "day is one of Monday..Sunday",
+              "slot is one of breakfast, lunch, dinner",
+              "a recipe with recipe_id exists",
+              "servings > 0"
+            ],
+            "post": [
+              "there is at most one plan entry per (week_start, day, slot); an existing entry of that slot is replaced by the new recipe",
+              "the entry stores its own servings number",
+              "the recipe itself, including its stored amounts, is not changed"
+            ],
+            "errors": [
+              "RecipeNotFound: no recipe with that id",
+              "InvalidSlot: day or slot is not one of the allowed values"
+            ],
+            "acceptance_criteria": [
+              "REQ-004-AC2",
+              "REQ-006-AC4",
+              "REQ-016-AC2",
+              "REQ-016-AC4",
+              "REQ-016-AC5"
+            ]
+          }
+        },
+        {
+          "name": "set_servings",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "day",
+              "type": "str"
+            },
+            {
+              "name": "slot",
+              "type": "str"
+            },
+            {
+              "name": "servings",
+              "type": "int"
+            }
+          ],
+          "returns": "PlanEntry",
+          "description": "Change the servings number of an existing plan entry; reached through the route PUT /api/weeks/{week_start}/plan/{day}/{slot} when no recipe_id is sent.",
+          "contract": {
+            "pre": [
+              "a plan entry exists for (week_start, day, slot)",
+              "servings > 0"
+            ],
+            "post": [
+              "the entry stores the new servings number",
+              "the planned recipe's own stored amounts stay unchanged",
+              "the week's shopping list amounts for that recipe follow the new number"
+            ],
+            "errors": [
+              "EntryNotFound: no plan entry in that slot; the caller reports that no recipe_id was given and the slot is empty"
+            ],
+            "acceptance_criteria": [
+              "REQ-006-AC2"
+            ]
+          }
+        },
+        {
+          "name": "clear_slot",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "day",
+              "type": "str"
+            },
+            {
+              "name": "slot",
+              "type": "str"
+            }
+          ],
+          "returns": "void",
+          "description": "Remove the plan entry of a slot; reached through the route DELETE /api/weeks/{week_start}/plan/{day}/{slot}.",
+          "contract": {
+            "pre": [
+              "week_start is the Monday of the week",
+              "day is one of Monday..Sunday",
+              "slot is one of breakfast, lunch, dinner"
+            ],
+            "post": [
+              "the slot holds no plan entry afterwards",
+              "the plan entry no longer contributes to that week's shopping list",
+              "the plan entry no longer blocks deletion of its recipe, so REQ-003-AC3 becomes reachable"
+            ],
+            "errors": [
+              "InvalidSlot: day or slot is not one of the allowed values"
+            ],
+            "acceptance_criteria": [
+              "REQ-003-AC3",
+              "REQ-016-AC5"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "PlanRepository",
+          "label": "reads/writes"
+        },
+        {
+          "type": "dependency",
+          "target": "RecipeRepository",
+          "label": "checks recipe"
+        },
+        {
+          "type": "dependency",
+          "target": "WeekCalendar",
+          "label": "uses"
+        },
+        {
+          "type": "dependency",
+          "target": "PlanEntry",
+          "label": "creates"
+        },
+        {
+          "type": "dependency",
+          "target": "WeekPlan",
+          "label": "builds"
+        }
+      ],
+      "use_case_ids": [
+        "UC-04",
+        "UC-05"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "IngredientAggregator",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "aggregate",
+          "params": [
+            {
+              "name": "plan_entries",
+              "type": "list[PlanEntry]"
+            },
+            {
+              "name": "recipes_by_id",
+              "type": "dict[int, Recipe]"
+            },
+            {
+              "name": "manual_items",
+              "type": "list[ManualItem]"
+            }
+          ],
+          "returns": "ShoppingList",
+          "description": "Pure aggregation: scale every plan entry's recipe to the entry's servings, group the ingredients per trimmed/lowercased (name, unit), round once per line and append the week's manual items.",
+          "contract": {
+            "pre": [
+              "plan_entries are exactly the entries of the requested week",
+              "every entry.recipe_id is a key of recipes_by_id",
+              "every entry.servings > 0 and every recipe.servings > 0",
+              "manual_items are exactly the manual items of the same week"
+            ],
+            "post": [
+              "each entry's amounts come from recipes_by_id[entry.recipe_id].scaled_ingredients(entry.servings), so amounts are scaled by entry.servings / recipe.servings without changing the recipe",
+              "one ShoppingLine is built per group of ingredients whose names and units match after strip() and lower(); only amounts of matching units are summed",
+              "units that differ after trimming and lowercasing (g vs grams) stay on separate lines",
+              "each summed ShoppingLine.amount is rounded exactly once, to at most 2 decimal places, and a whole-number amount is shown without decimal places",
+              "when fewer than 21 entries are given only those entries contribute, one line group per (name, unit); when no entries are given there are no aggregated lines at all",
+              "the manual items are appended unchanged, never aggregated and never mixed into the aggregated lines",
+              "no line carries a bought or ticked state",
+              "returns a ShoppingList holding exactly those lines and manual items"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-006-AC1",
+              "REQ-006-AC2",
+              "REQ-006-AC3",
+              "REQ-007-AC1",
+              "REQ-007-AC2",
+              "REQ-007-AC3",
+              "REQ-007-AC4",
+              "REQ-007-AC5",
+              "REQ-007-AC6",
+              "REQ-013-AC3",
+              "REQ-015-AC1",
+              "REQ-015-AC2",
+              "REQ-015-AC3",
+              "REQ-016-AC3",
+              "REQ-017-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "Recipe",
+          "label": "calls scaled_ingredients"
+        },
+        {
+          "type": "dependency",
+          "target": "ShoppingList",
+          "label": "builds"
+        },
+        {
+          "type": "dependency",
+          "target": "ShoppingLine",
+          "label": "creates"
+        },
+        {
+          "type": "dependency",
+          "target": "PlanEntry",
+          "label": "reads"
+        },
+        {
+          "type": "dependency",
+          "target": "ManualItem",
+          "label": "appends"
+        }
+      ],
+      "use_case_ids": [
+        "UC-06"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "ShoppingListService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "get_shopping_list",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            }
+          ],
+          "returns": "ShoppingList",
+          "description": "Load one week's plan entries, their recipes and its manual items, then delegate the aggregation to IngredientAggregator.aggregate; reached through the route GET /api/weeks/{week_start}/shopping-list.",
+          "contract": {
+            "pre": [
+              "week_start is the ISO date of the Monday of the week",
+              "week_start is passed through unchanged to every repository call, so no other week's data is loaded"
+            ],
+            "post": [
+              "loads the week's entries with PlanRepository.find_by_week(week_start)",
+              "loads each referenced recipe with RecipeRepository.find_by_id(entry.recipe_id) into recipes_by_id",
+              "loads the week's manual items with ManualItemRepository.find_by_week(week_start)",
+              "returns the ShoppingList produced by IngredientAggregator.aggregate(plan_entries, recipes_by_id, manual_items) unchanged; this service performs no scaling, grouping or rounding itself"
+            ],
+            "errors": [],
+            "acceptance_criteria": []
+          }
+        },
+        {
+          "name": "add_manual_item",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "returns": "ManualItem",
+          "description": "Add an extra item to one week's list; reached through the route POST /api/weeks/{week_start}/shopping-list/items.",
+          "contract": {
+            "pre": [
+              "week_start is the Monday of the week"
+            ],
+            "post": [
+              "the item is stored for exactly that week and appears on that week's list only",
+              "the item stays on the list when planned recipes of that week are added, changed or removed",
+              "the item survives a restart"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-008-AC1",
+              "REQ-008-AC2"
+            ]
+          }
+        },
+        {
+          "name": "delete_manual_item",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "item_id",
+              "type": "int"
+            }
+          ],
+          "returns": "void",
+          "description": "Delete a manual item by hand, only from the week it belongs to; reached through the route DELETE /api/weeks/{week_start}/shopping-list/items/{item_id}.",
+          "contract": {
+            "pre": [
+              "a manual item with item_id exists on the list of week_start"
+            ],
+            "post": [
+              "the item is removed from that week's list and stays absent after a restart",
+              "an item of another week with the same id is never touched",
+              "aggregated lines are not affected"
+            ],
+            "errors": [
+              "ItemNotFound: no manual item with that id on that week's list; nothing is deleted"
+            ],
+            "acceptance_criteria": [
+              "REQ-008-AC3",
+              "REQ-008-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "PlanRepository",
+          "label": "reads"
+        },
+        {
+          "type": "dependency",
+          "target": "RecipeRepository",
+          "label": "reads"
+        },
+        {
+          "type": "dependency",
+          "target": "ManualItemRepository",
+          "label": "reads/writes"
+        },
+        {
+          "type": "dependency",
+          "target": "IngredientAggregator",
+          "label": "delegates aggregation"
+        },
+        {
+          "type": "dependency",
+          "target": "ShoppingList",
+          "label": "returns"
+        },
+        {
+          "type": "dependency",
+          "target": "WeekCalendar",
+          "label": "uses"
+        }
+      ],
+      "use_case_ids": [
+        "UC-06",
+        "UC-07"
+      ],
+      "component": "core"
+    },
+    {
+      "name": "RecipeRepository",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "database",
+          "type": "Database"
+        }
+      ],
+      "methods": [
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "recipe",
+              "type": "Recipe"
+            }
+          ],
+          "returns": "Recipe",
+          "description": "Insert a recipe with its ingredients and steps.",
+          "contract": {
+            "pre": [
+              "recipe.title is set",
+              "recipe.servings > 0"
+            ],
+            "post": [
+              "the recipe, its ingredients and its steps are written in one transaction and committed to the SQLite file before returning",
+              "steps keep their entered order",
+              "all committed recipes are present after a restart, including after an abrupt process stop"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-009-AC1",
+              "REQ-009-AC2"
+            ]
+          }
+        },
+        {
+          "name": "find_all",
+          "params": [],
+          "returns": "list[Recipe]",
+          "description": "All recipes.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns every stored recipe ordered by title",
+              "runs in a single query so up to 100 recipes are read well within 1 second"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-011-AC1"
+            ]
+          }
+        },
+        {
+          "name": "find_by_id",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            }
+          ],
+          "returns": "Recipe",
+          "description": "One recipe with ingredients and steps.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the recipe with all ingredients and steps in stored order, or None if it does not exist"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-001-AC3"
+            ]
+          }
+        },
+        {
+          "name": "update",
+          "params": [
+            {
+              "name": "recipe",
+              "type": "Recipe"
+            }
+          ],
+          "returns": "Recipe",
+          "description": "Replace a recipe's editable data.",
+          "contract": {
+            "pre": [
+              "the recipe exists"
+            ],
+            "post": [
+              "the recipe row, all ingredient rows and all step rows are updated and committed in one transaction",
+              "changed values are still there after a restart"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-002-AC3"
+            ]
+          }
+        },
+        {
+          "name": "delete",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            }
+          ],
+          "returns": "void",
+          "description": "Remove a recipe and its child rows.",
+          "contract": {
+            "pre": [
+              "the recipe exists"
+            ],
+            "post": [
+              "the recipe, its ingredients and its steps are deleted and committed"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC1",
+              "REQ-003-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "Database",
+          "label": "uses"
+        },
+        {
+          "type": "dependency",
+          "target": "Recipe",
+          "label": "stores"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-06"
+      ],
+      "component": "storage"
+    },
+    {
+      "name": "PlanRepository",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "database",
+          "type": "Database"
+        }
+      ],
+      "methods": [
+        {
+          "name": "upsert_entry",
+          "params": [
+            {
+              "name": "entry",
+              "type": "PlanEntry"
+            }
+          ],
+          "returns": "PlanEntry",
+          "description": "Insert or replace the single entry of a slot.",
+          "contract": {
+            "pre": [
+              "entry.week_start is the Monday of the week"
+            ],
+            "post": [
+              "the entry is written under the unique key (week_start, day, slot) and committed, so a filled slot is replaced instead of getting a second entry",
+              "week, day and slot of an existing entry are kept exactly after a restart",
+              "only the replaced recipe's entry is gone from the slot"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-004-AC3",
+              "REQ-009-AC1",
+              "REQ-016-AC2"
+            ]
+          }
+        },
+        {
+          "name": "find_by_week",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            }
+          ],
+          "returns": "list[PlanEntry]",
+          "description": "All entries of one week.",
+          "contract": {
+            "pre": [
+              "week_start is the Monday of that week"
+            ],
+            "post": [
+              "returns exactly the entries whose week_start equals the given Monday, nothing from neighbouring weeks",
+              "returns at most 21 entries",
+              "runs in one indexed query so a full week is read well within 1 second"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-011-AC2",
+              "REQ-013-AC3",
+              "REQ-016-AC3"
+            ]
+          }
+        },
+        {
+          "name": "is_recipe_planned",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            }
+          ],
+          "returns": "bool",
+          "description": "Whether any week uses the recipe.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns True if at least one plan entry in any week references the recipe, otherwise False",
+              "returns False once the last slot holding the recipe has been cleared"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC2",
+              "REQ-003-AC3"
+            ]
+          }
+        },
+        {
+          "name": "update_servings",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "day",
+              "type": "str"
+            },
+            {
+              "name": "slot",
+              "type": "str"
+            },
+            {
+              "name": "servings",
+              "type": "int"
+            }
+          ],
+          "returns": "PlanEntry",
+          "description": "Store a new servings number for one entry.",
+          "contract": {
+            "pre": [
+              "an entry exists for (week_start, day, slot)",
+              "servings > 0"
+            ],
+            "post": [
+              "the entry's servings number is updated and committed",
+              "the planned recipe's own data is untouched"
+            ],
+            "errors": [
+              "EntryNotFound: no entry in that slot"
+            ],
+            "acceptance_criteria": [
+              "REQ-006-AC2"
+            ]
+          }
+        },
+        {
+          "name": "delete_entry",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "day",
+              "type": "str"
+            },
+            {
+              "name": "slot",
+              "type": "str"
+            }
+          ],
+          "returns": "void",
+          "description": "Remove the entry of a slot.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "the slot's entry is deleted and committed; afterwards the slot is empty and the recipe is no longer planned in it"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC3",
+              "REQ-016-AC5"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "Database",
+          "label": "uses"
+        },
+        {
+          "type": "dependency",
+          "target": "PlanEntry",
+          "label": "stores"
+        }
+      ],
+      "use_case_ids": [
+        "UC-03",
+        "UC-04",
+        "UC-06"
+      ],
+      "component": "storage"
+    },
+    {
+      "name": "ManualItemRepository",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "database",
+          "type": "Database"
+        }
+      ],
+      "methods": [
+        {
+          "name": "add",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "text",
+              "type": "str"
+            }
+          ],
+          "returns": "ManualItem",
+          "description": "Insert a manual item for a week.",
+          "contract": {
+            "pre": [
+              "week_start is the Monday of the week",
+              "text is not empty"
+            ],
+            "post": [
+              "the item row is inserted with that week_start and committed",
+              "all manual items are still present after a restart"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-008-AC1",
+              "REQ-009-AC1"
+            ]
+          }
+        },
+        {
+          "name": "find_by_week",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            }
+          ],
+          "returns": "list[ManualItem]",
+          "description": "Manual items of one week.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns only the manual items whose week_start equals the given Monday, in insertion order"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-008-AC1"
+            ]
+          }
+        },
+        {
+          "name": "delete",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "item_id",
+              "type": "int"
+            }
+          ],
+          "returns": "void",
+          "description": "Delete one manual item of a given week.",
+          "contract": {
+            "pre": [
+              "a manual item with item_id exists whose week_start equals the given week_start"
+            ],
+            "post": [
+              "exactly the row matching both week_start and item_id is deleted and committed, so it is still absent after a restart"
+            ],
+            "errors": [
+              "ItemNotFound: no row matches both week_start and item_id; nothing is deleted"
+            ],
+            "acceptance_criteria": [
+              "REQ-008-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "Database",
+          "label": "uses"
+        },
+        {
+          "type": "dependency",
+          "target": "ManualItem",
+          "label": "stores"
+        }
+      ],
+      "use_case_ids": [
+        "UC-07"
+      ],
+      "component": "storage"
+    },
+    {
+      "name": "Database",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "path",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "initialize",
+          "params": [],
+          "returns": "void",
+          "description": "Create the schema in the SQLite file and open it.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "creates the tables recipe, ingredient, step, plan_entry and manual_item if they do not exist",
+              "plan_entry has a unique constraint on (week_start, day, slot)",
+              "the file is opened in WAL mode and every write is committed, so an unexpected process stop loses no committed recipe or plan entry"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-009-AC1",
+              "REQ-009-AC2"
+            ]
+          }
+        },
+        {
+          "name": "connection",
+          "params": [],
+          "returns": "sqlite3.Connection",
+          "description": "Shared connection for the repositories.",
+          "contract": {
+            "pre": [
+              "initialize was called"
+            ],
+            "post": [
+              "returns an open connection to the database file"
+            ],
+            "errors": [],
+            "acceptance_criteria": []
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-01",
+        "UC-04",
+        "UC-06",
+        "UC-07"
+      ],
+      "component": "storage"
+    },
+    {
+      "name": "ApiController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "index_page",
+          "params": [],
+          "returns": "str (text/html)",
+          "description": "Route GET / : serve the single-page app shell src/index.html, the entry page every visitor opens. No authentication, status 200.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the contents of src/index.html unchanged with Content-Type text/html and status 200",
+              "no login, account creation or password prompt is involved and no redirect to a login page happens",
+              "the page is reachable at / so the recipe list, week plan and shopping list of the single-page app are reachable without installing extra client software",
+              "the response is returned within 1 second"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-010-AC1",
+              "REQ-012-AC1",
+              "REQ-011-AC1"
+            ]
+          }
+        },
+        {
+          "name": "list_recipes",
+          "params": [],
+          "returns": "JSON",
+          "description": "Route GET /api/recipes - the recipe list page data.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns all recipes as JSON for the single-page app",
+              "no login, account creation or password prompt is involved anywhere",
+              "a recipe saved in another browser session is listed",
+              "the response is rendered within 1 second with up to 100 recipes"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-010-AC1",
+              "REQ-010-AC2",
+              "REQ-011-AC1",
+              "REQ-012-AC1"
+            ]
+          }
+        },
+        {
+          "name": "create_recipe",
+          "params": [
+            {
+              "name": "payload",
+              "type": "dict"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route POST /api/recipes.",
+          "contract": {
+            "pre": [
+              "payload carries title, servings, ingredients and steps"
+            ],
+            "post": [
+              "stores the recipe via RecipeService.create_recipe and returns it as JSON with 201",
+              "all three steps (create recipe, plan it, open the shopping list) are reachable through web pages only, no extra client software"
+            ],
+            "errors": [
+              "ValidationError: servings or title missing; returns 400 with a message"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC1",
+              "REQ-012-AC2"
+            ]
+          }
+        },
+        {
+          "name": "get_recipe",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route GET /api/recipes/{recipe_id}.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the recipe detail with ingredients and ordered steps"
+            ],
+            "errors": [
+              "404 when the recipe does not exist"
+            ],
+            "acceptance_criteria": [
+              "REQ-001-AC2"
+            ]
+          }
+        },
+        {
+          "name": "update_recipe",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            },
+            {
+              "name": "payload",
+              "type": "dict"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route PUT /api/recipes/{recipe_id}.",
+          "contract": {
+            "pre": [
+              "the recipe exists"
+            ],
+            "post": [
+              "returns the updated recipe; the list and detail views show the new values"
+            ],
+            "errors": [
+              "404 when the recipe does not exist"
+            ],
+            "acceptance_criteria": [
+              "REQ-002-AC1",
+              "REQ-002-AC2"
+            ]
+          }
+        },
+        {
+          "name": "delete_recipe",
+          "params": [
+            {
+              "name": "recipe_id",
+              "type": "int"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route DELETE /api/recipes/{recipe_id}.",
+          "contract": {
+            "pre": [
+              "the recipe exists"
+            ],
+            "post": [
+              "returns 204 and the recipe is gone from the list"
+            ],
+            "errors": [
+              "409 with the message that the recipe is still used in a plan when RecipeService raises RecipeInUse",
+              "404 when the recipe does not exist"
+            ],
+            "acceptance_criteria": [
+              "REQ-003-AC1",
+              "REQ-003-AC2"
+            ]
+          }
+        },
+        {
+          "name": "get_week_plan",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route GET /api/weeks/{week_start}/plan - the plan of the week plus the neighbouring weeks' Mondays.",
+          "contract": {
+            "pre": [
+              "week_start is an ISO date; it is normalised to the Monday of its week"
+            ],
+            "post": [
+              "returns 7 days Monday..Sunday with the slots breakfast, lunch and dinner and their entries",
+              "the JSON carries week_start, previous_week_start and next_week_start taken from PlanService.get_week (WeekCalendar.previous_week / next_week), so the client can request the preceding or following week through this same route",
+              "each response is rendered within 1 second with 2 concurrent users"
+            ],
+            "errors": [
+              "400 when week_start is not a valid date"
+            ],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-005-AC2",
+              "REQ-005-AC3",
+              "REQ-011-AC3",
+              "REQ-012-AC1",
+              "REQ-013-AC1"
+            ]
+          }
+        },
+        {
+          "name": "assign_recipe",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "day",
+              "type": "str"
+            },
+            {
+              "name": "slot",
+              "type": "str"
+            },
+            {
+              "name": "payload",
+              "type": "dict"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route PUT /api/weeks/{week_start}/plan/{day}/{slot} - put a recipe into a slot, or change only the servings when recipe_id is omitted.",
+          "contract": {
+            "pre": [
+              "payload carries servings > 0",
+              "payload.recipe_id is optional"
+            ],
+            "post": [
+              "when payload.recipe_id is present: PlanService.assign_recipe fills or replaces the slot and the slot shows exactly one recipe",
+              "when payload.recipe_id is absent: ApiController delegates to PlanService.set_servings and the entry keeps its recipe with the new servings number",
+              "the recipe's own stored amounts are unchanged in both branches"
+            ],
+            "errors": [
+              "404 when the recipe does not exist",
+              "400 for an unknown day or slot",
+              "400 when no recipe_id is given and the slot is empty",
+              "400 when servings is not a positive number"
+            ],
+            "acceptance_criteria": [
+              "REQ-004-AC2",
+              "REQ-016-AC4",
+              "REQ-006-AC2"
+            ]
+          }
+        },
+        {
+          "name": "clear_slot",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "day",
+              "type": "str"
+            },
+            {
+              "name": "slot",
+              "type": "str"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route DELETE /api/weeks/{week_start}/plan/{day}/{slot} - empty one meal slot.",
+          "contract": {
+            "pre": [
+              "week_start is normalised to the Monday of its week",
+              "day is one of Monday..Sunday",
+              "slot is one of breakfast, lunch, dinner"
+            ],
+            "post": [
+              "delegates to PlanService.clear_slot, returns 204 and the slot holds no recipe afterwards",
+              "the removed entry no longer contributes to the week's shopping list",
+              "the recipe of the removed entry can be deleted afterwards when it is planned nowhere else"
+            ],
+            "errors": [
+              "400 for an unknown day or slot"
+            ],
+            "acceptance_criteria": [
+              "REQ-003-AC3",
+              "REQ-016-AC5"
+            ]
+          }
+        },
+        {
+          "name": "get_shopping_list",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route GET /api/weeks/{week_start}/shopping-list.",
+          "contract": {
+            "pre": [
+              "week_start is normalised to the Monday of its week"
+            ],
+            "post": [
+              "returns the aggregated lines and the manual items as JSON",
+              "the response contains no checked/bought flag and the item markup offers no checkbox or strike-through control",
+              "a fully planned week is rendered within 1 second",
+              "clicking an item triggers no request that changes state"
+            ],
+            "errors": [
+              "400 when week_start is not a valid date"
+            ],
+            "acceptance_criteria": [
+              "REQ-011-AC2",
+              "REQ-012-AC2",
+              "REQ-017-AC1",
+              "REQ-017-AC2"
+            ]
+          }
+        },
+        {
+          "name": "add_manual_item",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "payload",
+              "type": "dict"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route POST /api/weeks/{week_start}/shopping-list/items.",
+          "contract": {
+            "pre": [
+              "payload carries the item text"
+            ],
+            "post": [
+              "the item appears on that week's list only"
+            ],
+            "errors": [
+              "400 when the text is empty"
+            ],
+            "acceptance_criteria": [
+              "REQ-008-AC1",
+              "REQ-017-AC3"
+            ]
+          }
+        },
+        {
+          "name": "delete_manual_item",
+          "params": [
+            {
+              "name": "week_start",
+              "type": "str"
+            },
+            {
+              "name": "item_id",
+              "type": "int"
+            }
+          ],
+          "returns": "JSON",
+          "description": "Route DELETE /api/weeks/{week_start}/shopping-list/items/{item_id}.",
+          "contract": {
+            "pre": [
+              "the manual item exists on the list of that week"
+            ],
+            "post": [
+              "passes week_start and item_id to ShoppingListService.delete_manual_item and returns 204, so only the item of that week is removed",
+              "no other item changes state; adding one manual item and deleting another in the same request sequence both succeed"
+            ],
+            "errors": [
+              "404 when the item does not exist on that week's list"
+            ],
+            "acceptance_criteria": [
+              "REQ-008-AC3",
+              "REQ-008-AC1",
+              "REQ-017-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "RecipeService",
+          "label": "calls"
+        },
+        {
+          "type": "dependency",
+          "target": "PlanService",
+          "label": "calls"
+        },
+        {
+          "type": "dependency",
+          "target": "ShoppingListService",
+          "label": "calls"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-05",
+        "UC-06",
+        "UC-07"
+      ],
+      "component": "web"
+    }
+  ],
+  "components": [
+    {
+      "name": "web",
+      "provides": [
+        "IHttpApi",
+        "IWebPage"
+      ],
+      "requires": [
+        "IRecipeService",
+        "IPlanService",
+        "IShoppingListService"
+      ]
+    },
+    {
+      "name": "core",
+      "provides": [
+        "IRecipeService",
+        "IPlanService",
+        "IShoppingListService"
+      ],
+      "requires": [
+        "IRecipeStore",
+        "IPlanStore",
+        "IManualItemStore"
+      ]
+    },
+    {
+      "name": "storage",
+      "provides": [
+        "IRecipeStore",
+        "IPlanStore",
+        "IManualItemStore"
+      ],
+      "requires": []
+    }
+  ],
+  "deployment_nodes": [
+    {
+      "name": "Household web server",
+      "runs": [
+        "web",
+        "core",
+        "storage"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "use_case_id": "UC-01",
+      "name": "Open the page and create a recipe",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "index_page"
+        },
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "create_recipe"
+        },
+        {
+          "from": "ApiController",
+          "to": "RecipeService",
+          "call": "create_recipe"
+        },
+        {
+          "from": "RecipeService",
+          "to": "RecipeRepository",
+          "call": "save"
+        },
+        {
+          "from": "ApiController",
+          "to": "RecipeService",
+          "call": "list_recipes"
+        },
+        {
+          "from": "RecipeService",
+          "to": "RecipeRepository",
+          "call": "find_all"
+        }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "use_case_id": "UC-02",
+      "name": "Edit a recipe",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "get_recipe"
+        },
+        {
+          "from": "ApiController",
+          "to": "RecipeService",
+          "call": "get_recipe"
+        },
+        {
+          "from": "RecipeService",
+          "to": "RecipeRepository",
+          "call": "find_by_id"
+        },
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "update_recipe"
+        },
+        {
+          "from": "ApiController",
+          "to": "RecipeService",
+          "call": "update_recipe"
+        },
+        {
+          "from": "RecipeService",
+          "to": "RecipeRepository",
+          "call": "update"
+        }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "use_case_id": "UC-03",
+      "name": "Delete a recipe that is still planned",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "delete_recipe"
+        },
+        {
+          "from": "ApiController",
+          "to": "RecipeService",
+          "call": "delete_recipe"
+        },
+        {
+          "from": "RecipeService",
+          "to": "PlanRepository",
+          "call": "is_recipe_planned"
+        },
+        {
+          "from": "RecipeService",
+          "to": "RecipeRepository",
+          "call": "delete"
+        }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "use_case_id": "UC-04",
+      "name": "Assign a recipe to a dinner slot",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "assign_recipe"
+        },
+        {
+          "from": "ApiController",
+          "to": "PlanService",
+          "call": "assign_recipe"
+        },
+        {
+          "from": "PlanService",
+          "to": "WeekCalendar",
+          "call": "week_start_of"
+        },
+        {
+          "from": "PlanService",
+          "to": "RecipeRepository",
+          "call": "find_by_id"
+        },
+        {
+          "from": "PlanService",
+          "to": "PlanRepository",
+          "call": "upsert_entry"
+        },
+        {
+          "from": "PlanService",
+          "to": "PlanRepository",
+          "call": "find_by_week"
+        }
+      ]
+    },
+    {
+      "id": "SC-05",
+      "use_case_id": "UC-05",
+      "name": "Navigate to the following week and back",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "get_week_plan"
+        },
+        {
+          "from": "ApiController",
+          "to": "PlanService",
+          "call": "get_week"
+        },
+        {
+          "from": "PlanService",
+          "to": "WeekCalendar",
+          "call": "week_start_of"
+        },
+        {
+          "from": "PlanService",
+          "to": "WeekCalendar",
+          "call": "next_week"
+        },
+        {
+          "from": "PlanService",
+          "to": "WeekCalendar",
+          "call": "previous_week"
+        },
+        {
+          "from": "PlanService",
+          "to": "WeekCalendar",
+          "call": "days"
+        },
+        {
+          "from": "PlanService",
+          "to": "PlanRepository",
+          "call": "find_by_week"
+        }
+      ]
+    },
+    {
+      "id": "SC-06",
+      "use_case_id": "UC-06",
+      "name": "Open the shopping list of a week",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "get_shopping_list"
+        },
+        {
+          "from": "ApiController",
+          "to": "ShoppingListService",
+          "call": "get_shopping_list"
+        },
+        {
+          "from": "ShoppingListService",
+          "to": "PlanRepository",
+          "call": "find_by_week"
+        },
+        {
+          "from": "ShoppingListService",
+          "to": "RecipeRepository",
+          "call": "find_by_id"
+        },
+        {
+          "from": "ShoppingListService",
+          "to": "IngredientAggregator",
+          "call": "aggregate"
+        },
+        {
+          "from": "ShoppingListService",
+          "to": "ManualItemRepository",
+          "call": "find_by_week"
+        },
+        {
+          "from": "IngredientAggregator",
+          "to": "Recipe",
+          "call": "scaled_ingredients"
+        }
+      ]
+    },
+    {
+      "id": "SC-07",
+      "use_case_id": "UC-07",
+      "name": "Add and delete a manual shopping-list item",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "add_manual_item"
+        },
+        {
+          "from": "ApiController",
+          "to": "ShoppingListService",
+          "call": "add_manual_item"
+        },
+        {
+          "from": "ShoppingListService",
+          "to": "ManualItemRepository",
+          "call": "add"
+        },
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "delete_manual_item"
+        },
+        {
+          "from": "ApiController",
+          "to": "ShoppingListService",
+          "call": "delete_manual_item"
+        },
+        {
+          "from": "ShoppingListService",
+          "to": "ManualItemRepository",
+          "call": "delete"
+        }
+      ]
+    },
+    {
+      "id": "SC-08",
+      "use_case_id": "UC-04",
+      "name": "Empty a meal slot and delete its recipe afterwards",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "clear_slot"
+        },
+        {
+          "from": "ApiController",
+          "to": "PlanService",
+          "call": "clear_slot"
+        },
+        {
+          "from": "PlanService",
+          "to": "PlanRepository",
+          "call": "delete_entry"
+        },
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "delete_recipe"
+        },
+        {
+          "from": "ApiController",
+          "to": "RecipeService",
+          "call": "delete_recipe"
+        },
+        {
+          "from": "RecipeService",
+          "to": "PlanRepository",
+          "call": "is_recipe_planned"
+        },
+        {
+          "from": "RecipeService",
+          "to": "RecipeRepository",
+          "call": "delete"
+        }
+      ]
+    },
+    {
+      "id": "SC-09",
+      "use_case_id": "UC-04",
+      "name": "Change the servings of a plan entry",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "assign_recipe"
+        },
+        {
+          "from": "ApiController",
+          "to": "PlanService",
+          "call": "set_servings"
+        },
+        {
+          "from": "PlanService",
+          "to": "PlanRepository",
+          "call": "update_servings"
+        },
+        {
+          "from": "PlanService",
+          "to": "PlanRepository",
+          "call": "find_by_week"
+        }
+      ]
+    },
+    {
+      "id": "SC-10",
+      "use_case_id": "UC-05",
+      "name": "Open the app page at / without login",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "index_page"
+        },
+        {
+          "from": "Member",
+          "to": "ApiController",
+          "call": "get_week_plan"
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT-01",
+      "use_case_id": "UC-06",
+      "name": "Build the weekly shopping list",
+      "steps": [
+        "Member opens the shopping list of a week",
+        "Normalise the requested date to the Monday of that week",
+        "ShoppingListService loads the plan entries of that Monday-to-Sunday week",
+        "ShoppingListService looks up each planned recipe and the week's manual items",
+        "ShoppingListService hands entries, recipes and manual items to IngredientAggregator.aggregate",
+        {
+          "while": "another plan entry exists",
+          "do": [
+            "Take the entry's recipe and call scaled_ingredients(entry.servings)",
+            {
+              "if": "the entry servings equal the recipe servings",
+              "then": [
+                "Take the recipe amounts unchanged"
+              ],
+              "else": [
+                "Scale each amount by entry servings / recipe servings, without rounding yet"
+              ]
+            },
+            "Key the line by trimmed and lowercased ingredient name and unit",
+            {
+              "if": "a line with that key already exists",
+              "then": [
+                "Add the unrounded amount to that line"
+              ],
+              "else": [
+                "Create a new line with that unrounded amount"
+              ]
+            }
+          ]
+        },
+        "Round every line amount once to at most 2 decimals",
+        "Append the manual items of the same week unchanged",
+        "Return the ShoppingList with no tick-off controls"
+      ]
+    },
+    {
+      "id": "ACT-02",
+      "use_case_id": "UC-04",
+      "name": "Plan a recipe into a slot",
+      "steps": [
+        "Member opens the plan of a week",
+        "Show seven days Monday to Sunday, each with breakfast, lunch and dinner",
+        "Member picks a slot, a recipe and a servings number",
+        {
+          "if": "the slot already holds a recipe",
+          "then": [
+            "Replace the existing entry with the new recipe and servings"
+          ],
+          "else": [
+            "Create the new plan entry"
+          ]
+        },
+        "Store the week as the Monday of that week",
+        "The recipe's own stored amounts stay untouched",
+        {
+          "if": "the member only changes the servings number",
+          "then": [
+            "Update the servings of the existing entry"
+          ],
+          "else": [
+            "Assign the chosen recipe to the slot"
+          ]
+        },
+        {
+          "if": "the member removes the recipe from the slot",
+          "then": [
+            "Delete the plan entry, so the recipe can be deleted if it is planned nowhere else"
+          ],
+          "else": [
+            "Keep the slot filled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ACT-03",
+      "use_case_id": "UC-05",
+      "name": "Open a page of the app without login",
+      "steps": [
+        "Visitor requests / in a standard web browser",
+        {
+          "if": "the requested path is the app page /",
+          "then": [
+            "ApiController.index_page returns the contents of src/index.html with Content-Type text/html and status 200"
+          ],
+          "else": [
+            "ApiController answers the JSON API request under /api/... as usual"
+          ]
+        },
+        "No login, account creation or password prompt is shown and no redirect to a login page happens",
+        "The browser renders the single-page app, from which the week plan, the recipe list and the shopping list are reachable"
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "API-01",
+      "method": "GET",
+      "path": "/api/recipes",
+      "summary": "List all stored recipes so the planner can pick one to put in a slot.",
+      "request": [],
+      "response": "list[Recipe]",
+      "errors": [],
+      "component": "web",
+      "use_case_ids": [
+        "UC-04"
+      ],
+      "handler": "ApiController.list_recipes"
+    },
+    {
+      "id": "API-02",
+      "method": "POST",
+      "path": "/api/recipes",
+      "summary": "Create a new recipe with its ingredients and steps.",
+      "request": [
+        {
+          "name": "title",
+          "type": "str"
+        },
+        {
+          "name": "servings",
+          "type": "int"
+        },
+        {
+          "name": "ingredients",
+          "type": "list[{name: str, amount: float, unit: str}]"
+        },
+        {
+          "name": "steps",
+          "type": "list[str]"
+        }
+      ],
+      "response": "Recipe",
+      "errors": [
+        "400 the title is empty",
+        "400 the servings number is not positive",
+        "422 the body is malformed"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-01"
+      ],
+      "handler": "ApiController.create_recipe"
+    },
+    {
+      "id": "API-03",
+      "method": "GET",
+      "path": "/api/recipes/{recipe_id}",
+      "summary": "Load one recipe with its ingredients and steps for the detail or edit view.",
+      "request": [],
+      "response": "Recipe",
+      "errors": [
+        "404 the recipe doesn't exist"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "ApiController.get_recipe"
+    },
+    {
+      "id": "API-04",
+      "method": "PUT",
+      "path": "/api/recipes/{recipe_id}",
+      "summary": "Replace the editable parts of a recipe.",
+      "request": [
+        {
+          "name": "title",
+          "type": "str"
+        },
+        {
+          "name": "servings",
+          "type": "int"
+        },
+        {
+          "name": "ingredients",
+          "type": "list[{name: str, amount: float, unit: str}]"
+        },
+        {
+          "name": "steps",
+          "type": "list[str]"
+        }
+      ],
+      "response": "Recipe",
+      "errors": [
+        "404 the recipe doesn't exist",
+        "400 the title is empty",
+        "400 the servings number is not positive",
+        "422 the body is malformed"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "ApiController.update_recipe"
+    },
+    {
+      "id": "API-05",
+      "method": "DELETE",
+      "path": "/api/recipes/{recipe_id}",
+      "summary": "Delete a recipe that no week's plan uses.",
+      "request": [],
+      "response": "none",
+      "errors": [
+        "404 the recipe doesn't exist",
+        "409 the recipe is still planned in a week"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-03"
+      ],
+      "handler": "ApiController.delete_recipe"
+    },
+    {
+      "id": "API-06",
+      "method": "GET",
+      "path": "/api/weeks/{week_start}/plan",
+      "summary": "Return the plan entries of the week whose Monday is week_start (any week, so the app can step forward and back).",
+      "request": [],
+      "response": "list[PlanEntry]",
+      "errors": [
+        "400 week_start is not a Monday ISO date"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-04",
+        "UC-05"
+      ],
+      "handler": "ApiController.get_week_plan"
+    },
+    {
+      "id": "API-07",
+      "method": "PUT",
+      "path": "/api/weeks/{week_start}/plan/{day}/{slot}",
+      "summary": "Put a recipe with a servings number into one slot of the week, or change the servings of the entry already there when recipe_id is omitted.",
+      "request": [
+        {
+          "name": "recipe_id",
+          "type": "int"
+        },
+        {
+          "name": "servings",
+          "type": "int"
+        }
+      ],
+      "response": "PlanEntry",
+      "errors": [
+        "404 the recipe doesn't exist",
+        "400 day is not a day of the week",
+        "400 slot is not a known meal slot",
+        "400 the servings number is not positive",
+        "400 no recipe_id given and the slot is empty",
+        "422 the body is malformed"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-04"
+      ],
+      "handler": "ApiController.assign_recipe"
+    },
+    {
+      "id": "API-08",
+      "method": "GET",
+      "path": "/api/weeks/{week_start}/shopping-list",
+      "summary": "Build and return one week's shopping list from the plan plus the manual items.",
+      "request": [],
+      "response": "ShoppingList",
+      "errors": [
+        "400 week_start is not a Monday ISO date"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-06"
+      ],
+      "handler": "ApiController.get_shopping_list"
+    },
+    {
+      "id": "API-09",
+      "method": "POST",
+      "path": "/api/weeks/{week_start}/shopping-list/items",
+      "summary": "Add a manual item to one week's shopping list.",
+      "request": [
+        {
+          "name": "text",
+          "type": "str"
+        }
+      ],
+      "response": "ManualItem",
+      "errors": [
+        "400 the text is empty",
+        "400 week_start is not a Monday ISO date",
+        "422 the body is malformed"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-07"
+      ],
+      "handler": "ApiController.add_manual_item"
+    },
+    {
+      "id": "API-10",
+      "method": "DELETE",
+      "path": "/api/weeks/{week_start}/shopping-list/items/{item_id}",
+      "summary": "Delete one manual shopping-list item of a week.",
+      "request": [],
+      "response": "none",
+      "errors": [
+        "404 the manual item doesn't exist in that week"
+      ],
+      "component": "web",
+      "use_case_ids": [
+        "UC-07"
+      ],
+      "handler": "ApiController.delete_manual_item"
+    }
+  ]
+}

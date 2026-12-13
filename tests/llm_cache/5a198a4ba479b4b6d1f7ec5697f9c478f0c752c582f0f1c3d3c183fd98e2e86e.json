@@ -1,0 +1,100 @@
+{
+ "saved_at": "2026-12-09T14:57:19+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Developer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "I'll start by reading the existing files to understand the current code.",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796828238-z2QDEw5BRsDLQeev0zJl"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src/member_registry.py\"}",
+    "call_id": "call-5fb1e73f-0abe-454a-aa75-8af2350ff88f",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796828238-z2QDEw5BRsDLQeev0zJl"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src/library_repository.py\"}",
+    "call_id": "call-e50bf469-24a0-4a25-9394-3df45a1ae9e8",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796828238-z2QDEw5BRsDLQeev0zJl"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 7226,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 95,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 7321,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 95,
+   "prompt_tokens": 7226,
+   "total_tokens": 7321,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.000475734,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000475734,
+    "upstream_inference_prompt_cost": 0.000426334,
+    "upstream_inference_completions_cost": 4.94e-05
+   }
+  }
+ }
+}

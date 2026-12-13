@@ -1,0 +1,66 @@
+{
+ "saved_at": "2026-12-09T12:42:35+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Orchestrator"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{\"why\":\"The message asks for a change (add the missing start page / web entry point) in the Code tab; a pure question here would go to developer_explain, but a change goes to the tool of what must change.\"}",
+    "call_id": "call-33cd6c04-d1d4-4d2e-b8f9-61af5f0def66",
+    "name": "developer_change",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796820154-rKb7WrT2b8OZ3SIvngzx"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 3851,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 3328,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 81,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 3932,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 81,
+   "prompt_tokens": 3851,
+   "total_tokens": 3932,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 3328,
+    "video_tokens": 0
+   },
+   "cost": 7.5226e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 7.5226e-05,
+    "upstream_inference_prompt_cost": 4.8496e-05,
+    "upstream_inference_completions_cost": 2.673e-05
+   }
+  }
+ }
+}

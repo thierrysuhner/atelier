@@ -1,0 +1,100 @@
+{
+ "saved_at": "2026-12-09T14:59:39+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Test Engineer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "I'll start by exploring the project structure.",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796828378-hqKTCmUaQwPHtvRolKuu"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project\"}",
+    "call_id": "call-0f6b06da-867a-4252-bb17-7ef8b6b2e177",
+    "name": "list_directory",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796828378-hqKTCmUaQwPHtvRolKuu"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src\"}",
+    "call_id": "call-c73cd0fa-de0d-4bb8-b899-831d006b6cd2",
+    "name": "list_directory",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796828378-hqKTCmUaQwPHtvRolKuu"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 4199,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 78,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 4277,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 78,
+   "prompt_tokens": 4199,
+   "total_tokens": 4277,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.00036166,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00036166,
+    "upstream_inference_prompt_cost": 0.00033592,
+    "upstream_inference_completions_cost": 2.574e-05
+   }
+  }
+ }
+}

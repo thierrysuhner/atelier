@@ -1,0 +1,12 @@
+@startuml
+title ACT-02: Start a new game (UC-03)
+start
+:Player activates the always-visible "new game" control;
+:Clear all nine squares;
+:Clear the stored highlight;
+:Remove any highlight and any result announcement;
+:Set player 1 (X) as the current player;
+:Show "X's turn";
+:Leave the running score (X wins, O wins, draws) unchanged;
+stop
+@enduml

@@ -1,0 +1,88 @@
+{
+ "saved_at": "2026-12-10T17:17:23+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Test Engineer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "All pass. Summarize.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923041-dZt0KCmpOmKszfSURmXr",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "All 27 tests pass.\n\n**What I tested**\n\nI wrote two files plus a small helper and shared fixtures. Each test gets its own SQLite file in `tmp_path`, so no test depends on another.\n\n- `tests/test_acceptance.py` — one test per acceptance criterion, driving `TaskService`/`TaskRepository`/`create_app` directly: add (\"Buy milk\" appears open; three tasks each appear once), mark done, reopen, edit open and done titles (state preserved), blank/whitespace add and edit leave nothing stored or keep the old title, 500-character title stored and rendered in full, open/done kept apart, newest-created-first ordering for open tasks (`C,B,A`), reopened task ordered by creation time not reopen time, done-section ordering, no delete/remove/destroy control on the page, persistence across a fresh service/repository on the same DB file, Flask app + real SQLite file header, no-login page load, and 1,000 tasks answered in under a second.\n- `tests/test_scenarios.py` — one test per scenario SC-01…SC-06 through the Flask test client (`POST /add`, `/tasks/<id>/done`, `/reopen`, `/edit`, `GET /`), including the restart scenario with two successive `create_app` instances, plus the \"Title is required\" message for blank add and blank edit.\n- `tests/task_helpers.py` reads the page model returned by `get_page_data()` without assuming the attribute names of `PageData` (it looks for open/done lists by name, falling back to classifying by the `done` flag), so the tests stay tied to behaviour rather than implementation details.\n\n**Bugs:** none found. The only failure during the run was in my own test (I lowercased the HTML and then checked for the mixed-case title); I fixed the test and everything passes.",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923041-dZt0KCmpOmKszfSURmXr"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 22066,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 21760,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 407,
+   "output_tokens_details": {
+    "reasoning_tokens": 9
+   },
+   "total_tokens": 22473,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 407,
+   "prompt_tokens": 22066,
+   "total_tokens": 22473,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 9,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 21760,
+    "video_tokens": 0
+   },
+   "cost": 0.00020231,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00020231,
+    "upstream_inference_prompt_cost": 6.8e-05,
+    "upstream_inference_completions_cost": 0.00013431
+   }
+  }
+ }
+}

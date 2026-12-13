@@ -1,0 +1,79 @@
+@startuml
+title Classes
+hide empty members
+skinparam packageStyle folder
+package "Core" as pkg_Core {
+  class "Game" as Game {
+    +cells: Cell[9]
+    +currentPlayer: PlayerSymbol
+    +status: GameStatus
+    +highlight: number[]
+    +Game()
+    +playMove(index: number): MoveResult
+    +reset()
+    +getCurrentPlayer(): PlayerSymbol
+    +getStatus(): GameStatus
+    +getCells(): Cell[]
+    +getHighlight(): number[]
+  }
+  class "WinChecker" as WinChecker {
+    +evaluate(cells: Cell[]): WinResult
+  }
+  class "Score" as Score {
+    +xWins: number
+    +oWins: number
+    +draws: number
+    +Score()
+    +record(result: GameResult)
+    +getXWins(): number
+    +getOWins(): number
+    +getDraws(): number
+  }
+  enum "PlayerSymbol" as PlayerSymbol {
+  }
+  enum "Cell" as Cell {
+  }
+  enum "GameStatus" as GameStatus {
+  }
+  enum "WinKind" as WinKind {
+  }
+  enum "GameResult" as GameResult {
+  }
+  class "MoveResult" as MoveResult {
+    +ignored: boolean
+    +status: GameStatus
+    +currentPlayer: PlayerSymbol
+    +highlight: number[]
+  }
+  class "WinResult" as WinResult {
+    +kind: WinKind
+    +symbol: Cell
+    +line: number[]
+  }
+}
+package "Web" as pkg_Web {
+  class "GameController" as GameController {
+    +game: Game
+    +view: GameView
+    +score: Score
+    +GameController(view: GameView)
+    +handleSquareClick(index: number)
+    +handleNewGame()
+  }
+  class "GameView" as GameView {
+    +root: HTMLElement
+    +render(cells: Cell[], indicatorText: string, highlight: number[], score: Score)
+    +bindSquareClick(index: number, handler: SquareClickHandler)
+    +bindNewGame(handler: NewGameHandler)
+  }
+}
+Game ..> WinChecker : evaluates the board
+Game --> MoveResult : returns
+Game --> PlayerSymbol : currentPlayer
+WinChecker --> WinResult : returns
+Score ..> GameResult : counts
+GameController --> Game : controls
+GameController --> GameView : renders via
+GameController --> Score : keeps the running score in
+GameView ..> Score : renders the counts
+@enduml

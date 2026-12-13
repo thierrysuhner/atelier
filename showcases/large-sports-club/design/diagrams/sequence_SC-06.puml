@@ -1,0 +1,12 @@
+@startuml
+title SC-06: Admin changes a court sport (UC-05)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "TeamCourtController" as p_TeamCourtController
+participant "CourtService" as p_CourtService
+participant "CourtRepository" as p_CourtRepository
+p_Admin -> p_TeamCourtController : saveCourt(name, sport)
+p_TeamCourtController -> p_CourtService : saveCourt(name, sport)
+p_CourtService -> p_CourtRepository : save(court)
+@enduml

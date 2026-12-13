@@ -1,0 +1,535 @@
+{
+ "ok": true,
+ "status": "passed",
+ "tests": [
+  {
+   "name": "test_uc01_fresh_board_dom_shows_x_turn",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002488834,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_rendered_indicator_matches_the_given_turn_text",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001464875,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_dom_indicator_reads_o_turn_after_a_non_ending_move",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000390792,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_dom_announces_winner_and_marks_the_winning_line",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000707625,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_dom_announces_a_draw_and_highlights_the_board",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.00059275,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_dom_final_board_and_highlight_stay_until_new_game",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001534041,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_dom_draw_stays_until_new_game",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0005415,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_dom_shows_the_running_score",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000743083,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_dom_keeps_the_score_on_the_page_after_a_new_game",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000559833,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_dom_log_records_every_render",
+   "file": "tests/dom-render.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000155,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_new_game_starts_with_empty_board_and_x",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001073667,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_fresh_board_shows_x_turn",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000551416,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_click_empty_square_places_symbol_and_passes_turn",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.00034175,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_play_move_updates_cells_and_current_player",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000240125,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_tap_registers_move_exactly_as_a_click",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000232583,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_tap_on_occupied_square_is_registered_like_a_click_on_it",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000210542,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_turn_indicator_switches_after_a_non_ending_move",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000157667,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_player_one_is_x_and_player_two_is_o",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000215,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_click_on_occupied_square_changes_nothing",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000336959,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_play_move_on_occupied_square_is_ignored",
+   "file": "tests/moves.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000154667,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_after_a_finished_game_clears_the_board",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.00165325,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_after_a_draw_clears_the_board",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000704083,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_reset_on_a_finished_game_reports_a_fresh_game",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000546209,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_during_play_clears_the_board_immediately",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000425625,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_control_is_bound_when_the_page_loads",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000127167,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_control_works_before_during_and_after_a_game",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0006895,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_shows_no_results_from_earlier_games",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000969917,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_game_keeps_no_scores_between_games",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000476209,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_reloading_the_page_gives_a_fresh_empty_game",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000369083,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_reloading_after_a_finished_game_gives_a_fresh_game",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000219375,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_game_state_is_not_shared_between_instances",
+   "file": "tests/newgame.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000112958,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_every_square_registers_a_tap_exactly_as_a_click",
+   "file": "tests/properties.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012173125,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_all_nine_squares_are_bound_for_click_and_tap",
+   "file": "tests/properties.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001043208,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_fresh_board_reads_x_turn_whichever_square_is_played",
+   "file": "tests/properties.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.004236458,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_control_is_available_after_any_opening_move",
+   "file": "tests/properties.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.007603458,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_page_reload_after_any_sequence_gives_a_fresh_game",
+   "file": "tests/properties.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005217833,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_game_plays_locally_without_a_server_for_any_opening_move",
+   "file": "tests/properties.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0066795,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_x_wins_line_is_announced_and_highlighted",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001748417,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_game_reports_ended_state_and_winning_line",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0003525,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_full_board_without_a_line_announces_a_draw",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000327625,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_draw_highlights_the_whole_board",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000162333,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_winning_move_ends_game_immediately",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000275291,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_drawing_move_ends_game_immediately",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000184209,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_result_replaces_turn_indicator_and_turn_does_not_pass",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000218042,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_final_board_and_highlight_stay_until_new_game",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.00018675,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_clicks_after_a_win_make_no_move",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000326292,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_clicks_after_a_draw_make_no_move",
+   "file": "tests/results.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000143416,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_scenario_player_makes_a_move",
+   "file": "tests/scenarios.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001349417,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_scenario_move_completes_a_line",
+   "file": "tests/scenarios.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000527,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_scenario_player_starts_a_new_game",
+   "file": "tests/scenarios.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000328542,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_scenario_page_opens_on_an_empty_board_ready_to_play",
+   "file": "tests/scenarios.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000320084,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_game_is_playable_with_only_local_objects",
+   "file": "tests/scenarios.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000200375,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_fresh_score_object_reports_zero_wins_and_draws",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001017792,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_fresh_page_shows_zero_score",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0008505,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_x_win_increments_only_the_x_count",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000684875,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_o_win_increments_only_the_o_count",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000492667,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_draw_increments_only_the_draw_count",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000191708,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_score_record_counts_each_finished_result_exactly_once",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.00871225,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_score_record_changes_exactly_one_counter_per_result",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.026961583,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_non_ending_move_leaves_the_score_unchanged",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.00019275,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_ended_game_counts_the_result_exactly_once",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000339458,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_score_adds_up_each_finished_game",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000232417,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_keeps_the_running_score",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000139041,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_new_game_during_play_keeps_the_running_score",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000128708,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_reloading_the_page_resets_the_score",
+   "file": "tests/score.test.ts",
+   "status": "passed",
+   "message": null,
+   "duration": 0.000193833,
+   "counterexample": null
+  }
+ ],
+ "passed": 65,
+ "failed": 0,
+ "errors": 0,
+ "skipped": 0,
+ "structured": true,
+ "exit_code": 0,
+ "message": "65 passed, 0 skipped.",
+ "time": "2026-12-08T09:42:19+00:00",
+ "of_the_exported_code": true
+}

@@ -1,0 +1,35 @@
+{
+ "phases": {
+  "requirements": {
+   "cost_usd": 0.026141,
+   "seconds": 278.7,
+   "calls": 15
+  },
+  "design": {
+   "cost_usd": 0.280627,
+   "seconds": 1083.3,
+   "calls": 38
+  },
+  "code": {
+   "cost_usd": 0.072313,
+   "seconds": 357.3,
+   "calls": 52
+  },
+  "tests": {
+   "cost_usd": 0.059993,
+   "seconds": 896.1,
+   "calls": 119
+  },
+  "deployment": {
+   "cost_usd": 0.277033,
+   "seconds": 2565.1,
+   "calls": 339
+  },
+  "maintenance": {
+   "cost_usd": 0.445801,
+   "seconds": 2535.8,
+   "calls": 333
+  }
+ },
+ "inferred": 0
+}

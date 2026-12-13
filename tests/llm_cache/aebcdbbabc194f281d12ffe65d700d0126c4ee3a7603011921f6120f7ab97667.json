@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-11-23T21:21:00+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Architect"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Let me look up decisions about class:Loan.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1795468858-FPawu7hJzCjkP4zG1wUW",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"element\": \"class:Loan\"}",
+    "call_id": "chatcmpl-tool-9c4644808847d0da",
+    "name": "decisions_about",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1795468858-FPawu7hJzCjkP4zG1wUW"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 5908,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 54,
+   "output_tokens_details": {
+    "reasoning_tokens": 10
+   },
+   "total_tokens": 5962,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 54,
+   "prompt_tokens": 5908,
+   "total_tokens": 5962,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 10,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.0003116,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0003116,
+    "upstream_inference_prompt_cost": 0.0002954,
+    "upstream_inference_completions_cost": 1.62e-05
+   }
+  }
+ }
+}

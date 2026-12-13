@@ -1,0 +1,17 @@
+@startuml
+title SC-02: Admin deletes a member (UC-02)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "MemberAdminController" as p_MemberAdminController
+participant "MemberAdminService" as p_MemberAdminService
+participant "BookingService" as p_BookingService
+participant "BookingRepository" as p_BookingRepository
+participant "MemberRepository" as p_MemberRepository
+p_Admin -> p_MemberAdminController : deleteMember(memberId)
+p_MemberAdminController -> p_MemberAdminService : deleteMember(memberId)
+p_MemberAdminService -> p_BookingService : cancelFutureBookingsForMember(memberId)
+p_BookingService -> p_BookingRepository : findFutureByMember(memberId)
+p_BookingService -> p_BookingRepository : save(booking)
+p_MemberAdminService -> p_MemberRepository : delete(memberId)
+@enduml

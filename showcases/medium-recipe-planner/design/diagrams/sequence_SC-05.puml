@@ -1,0 +1,17 @@
+@startuml
+title SC-05: Navigate to the following week and back (UC-05)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "ApiController" as p_ApiController
+participant "PlanService" as p_PlanService
+participant "WeekCalendar" as p_WeekCalendar
+participant "PlanRepository" as p_PlanRepository
+p_Member -> p_ApiController : get_week_plan(week_start)
+p_ApiController -> p_PlanService : get_week(week_start)
+p_PlanService -> p_WeekCalendar : week_start_of(day)
+p_PlanService -> p_WeekCalendar : next_week(week_start)
+p_PlanService -> p_WeekCalendar : previous_week(week_start)
+p_PlanService -> p_WeekCalendar : days()
+p_PlanService -> p_PlanRepository : find_by_week(week_start)
+@enduml

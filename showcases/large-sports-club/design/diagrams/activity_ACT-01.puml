@@ -1,0 +1,22 @@
+@startuml
+title ACT-01: Book a court (UC-06)
+start
+:Member opens the booking page of the web front end;
+:Member picks a court from the dropdown of court names and a start time;
+if (the 60-minute slot does not lie entirely inside 08:00-22:00 [last permitted start 21:00] or lies more than 14 days ahead?) then (yes)
+  :Show the booking rule violation and reject the booking (REQ-007-AC3);
+else (no)
+  if (the member already holds 3 open bookings?) then (yes)
+    :Reject the booking (REQ-007-AC2);
+  else (no)
+    if (the court already has an overlapping open booking?) then (yes)
+      :Reject the booking (REQ-008-AC1);
+    else (no)
+      :Store the booking for this member alone with a 60-minute slot (REQ-007-AC1, REQ-007-AC4);
+      :The member's fee status is not checked, an overdue fee does not block (REQ-025-AC1);
+      :Show the confirmation and the updated open booking count;
+    endif
+  endif
+endif
+stop
+@enduml

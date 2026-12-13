@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-10T17:25:59+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Developer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Good. No requirements.txt exists (Flask dependency), but it isn't part of the change request; design mentions requirements.txt in FILE LAYOUT. It doesn't exist yet — check_structure may complain. I'll not add unless check says so. Let's run check_structure.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923558-gs7t08f9iHRtZKPWjgTd",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{}",
+    "call_id": "call-b7a9703d-96c3-44a2-893d-71f04b0d968b",
+    "name": "check_structure",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923558-gs7t08f9iHRtZKPWjgTd"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 21500,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 20736,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 83,
+   "output_tokens_details": {
+    "reasoning_tokens": 83
+   },
+   "total_tokens": 21583,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 83,
+   "prompt_tokens": 21500,
+   "total_tokens": 21583,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 83,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 20736,
+    "video_tokens": 0
+   },
+   "cost": 0.000129982,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000129982,
+    "upstream_inference_prompt_cost": 0.000102592,
+    "upstream_inference_completions_cost": 2.739e-05
+   }
+  }
+ }
+}

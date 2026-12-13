@@ -1,0 +1,88 @@
+{
+ "saved_at": "2026-12-10T17:10:10+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Requirements Analyst"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "The developer asks to add a requirement: export catalogue to CSV with columns title, author, on loan (yes/no). I should add REQ-NEW-1 with acceptance criteria, keep everything else unchanged, return complete list.\n\nAlso answered_questions: empty (no prior questions asked). new_open_questions: none really needed. Maybe not add.\n\nSource: \"description\"? The source should be the question IDs the requirement is based on, or \"description\". This came from a developer message, not a question. Use \"description\".\n\nAdd requirement REQ-NEW-1, criteria REQ-NEW-1-AC-NEW-1, REQ-NEW-1-AC-NEW-2.\n\nPriority: must? Developer didn't specify; it's a feature request. Use \"should\"? Hmm. Better to be safe: \"must\" seems presumptuous. I'd choose \"should\" but that's a guess. The developer said \"add requirement: export to CSV\" — no priority. I could put \"should\". Fine.\n\nAcceptance criteria: Given a catalogue with books, when the librarian exports, then a CSV file is produced with header row title, author, on loan, and one row per book, \"yes\" if on loan, \"no\" otherwise. Given a book on loan, when exported, then its on loan column is \"yes\".\n\nOutput the full requirements list plus new one. No questions needed — the request is clear enough.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922601-TDmppI4qaZsvbiXwC1CW",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\n  \"message\": \"Added REQ-NEW-1 for the CSV export of the whole catalogue, with the three columns you named. All existing requirements are unchanged.\",\n  \"questions\": [],\n  \"draft\": {\n    \"requirements\": [\n      {\n        \"id\": \"REQ-001\",\n        \"title\": \"Add a book\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall let a librarian add a book with a title and an author.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-001-AC1\",\n            \"text\": \"Given a title and an author, when the librarian adds the book, then it is in the catalogue and available.\"\n          },\n          {\n            \"id\": \"REQ-001-AC2\",\n            \"text\": \"Given an empty title, when the librarian adds the book, then the system refuses with \\\"Title is required\\\".\"\n          }\n        ],\n        \"source\": \"description\"\n      },\n      {\n        \"id\": \"REQ-002\",\n        \"title\": \"Register a member\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall let a librarian register a member with a name and an email address.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-002-AC1\",\n            \"text\": \"Given a name and a new email address, when the librarian registers the member, then the member gets a member number.\"\n          },\n          {\n            \"id\": \"REQ-002-AC2\",\n            \"text\": \"Given an email address that is already registered, when the librarian registers a member with it, then the system refuses.\"\n          }\n        ],\n        \"source\": \"description\"\n      },\n      {\n        \"id\": \"REQ-003\",\n        \"title\": \"Borrow a book\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall let a member borrow an available book for 14 days.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-003-AC1\",\n            \"text\": \"Given an available book, when a member borrows it, then the book is on loan to that member with a due date 14 days later.\"\n          },\n          {\n            \"id\": \"REQ-003-AC2\",\n            \"text\": \"Given a book that is on loan, when another member tries to borrow it, then the system refuses with \\\"Not available\\\".\"\n          },\n          {\n            \"id\": \"REQ-003-AC3\",\n            \"text\": \"Given a member with 3 open loans, when the member tries to borrow a fourth book, then the system refuses with \\\"Loan limit reached\\\".\"\n          }\n        ],\n        \"source\": \"description\"\n      },\n      {\n        \"id\": \"REQ-004\",\n        \"title\": \"Return a book\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall let a member return a borrowed book and charge a fee if it is late.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-004-AC1\",\n            \"text\": \"Given a book on loan, when the member returns it, then the book is available again.\"\n          },\n          {\n            \"id\": \"REQ-004-AC2\",\n            \"text\": \"Given a book returned 3 days after its due date, when it is returned, then a late fee of 1.50 (0.50 per day) is charged.\"\n          }\n        ],\n        \"source\": \"description\"\n      },\n      {\n        \"id\": \"REQ-005\",\n        \"title\": \"Search the catalogue\",\n        \"type\": \"functional\",\n        \"priority\": \"should\",\n        \"description\": \"The system shall let anyone search books by a part of the title.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-005-AC1\",\n            \"text\": \"Given a book titled \\\"The Hobbit\\\", when someone searches for \\\"hob\\\", then the book is in the results (case is ignored).\"\n          },\n          {\n            \"id\": \"REQ-005-AC2\",\n            \"text\": \"Given no title contains the search text, when someone searches, then the result is an empty list.\"\n          }\n        ],\n        \"source\": \"description\"\n      },\n      {\n        \"id\": \"REQ-006\",\n        \"title\": \"Search response time\",\n        \"type\": \"non-functional\",\n        \"priority\": \"could\",\n        \"description\": \"The system shall answer a search within 1 second for a catalogue of 10,000 books.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-006-AC1\",\n            \"text\": \"Given a catalogue of 10,000 books, when someone searches, then the results arrive within 1 second.\"\n          }\n        ],\n        \"source\": \"description\"\n      },\n      {\n        \"id\": \"REQ-NEW-1\",\n        \"title\": \"Export the catalogue to CSV\",\n        \"type\": \"functional\",\n        \"priority\": \"should\",\n        \"description\": \"The system shall let the librarian export the whole catalogue as a CSV file with the columns title, author, and on loan (yes or no).\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-NEW-1-AC-NEW-1\",\n            \"text\": \"Given a catalogue with books, when the librarian exports it, then a CSV file is produced whose header row is title, author, on loan and which has one row per book.\"\n          },\n          {\n            \"id\": \"REQ-NEW-1-AC-NEW-2\",\n            \"text\": \"Given a book that is on loan and a book that is not, when the librarian exports the catalogue, then the on loan column contains \\\"yes\\\" for the first book and \\\"no\\\" for the second.\"\n          }\n        ],\n        \"source\": \"description\"\n      }\n    ],\n    \"new_open_questions\": [],\n    \"deletions\": []\n  },\n  \"answered_questions\": []\n}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922601-TDmppI4qaZsvbiXwC1CW"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 1843,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 1633,
+   "output_tokens_details": {
+    "reasoning_tokens": 312
+   },
+   "total_tokens": 3476,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 1633,
+   "prompt_tokens": 1843,
+   "total_tokens": 3476,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 312,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.000628125,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000628125,
+    "upstream_inference_prompt_cost": 0.000138225,
+    "upstream_inference_completions_cost": 0.0004899
+   }
+  }
+ }
+}

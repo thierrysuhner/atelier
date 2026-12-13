@@ -1,0 +1,116 @@
+@startuml
+title Atelier: UI, API, agents, tools, and storage
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam ArrowColor #555555
+left to right direction
+
+actor Developer
+actor "Claude Code\n(or another MCP client)" as claude
+
+package "Web UI (frontend/, React)" as ui {
+  [Chat\n(voice input)] as chat
+  [Phases P1–P7\nartefact views · approvals] as tabs
+  [Change plan · tickets · drift\nrun · recorded sessions] as panels
+}
+
+package "Web API (app/api, FastAPI) and services (app/services)" as api {
+  [Routes · Server-Sent Events\n(127.0.0.1 only)] as routes
+  [Services\nprojects · chat · phases · change · tickets · tests\ndeployment · cloud deploy · run · sessions · voice] as services
+  [Gardener\n(cleans up what's left over:\nbranches, folders, Docker)] as gardener
+}
+
+package "Our code: control and checks (app/core)" as core {
+  [Job runner\n(one job per project, R12)] as jobs
+  [Phase controller\n(approve, start, stale: R1, R9)] as phases
+  [Deterministic checks\nrequirements · design · structure\ncoverage · deploy · drift] as checks
+  [Change plans\n(step by step, or the whole change at once;\nBug Fixer → design change: escalation)] as plans
+  [LLM layer\nretries · cost log · cap · record/replay] as llm
+}
+
+package "Agents (app/agents, OpenAI Agents SDK)" as agents {
+  [Orchestrator\nlight] as orch
+  [Requirements Analyst\nthinking] as ra
+  [Requirements Reviewer\nthinking] as rrev
+  [Architect\nthinking] as arch
+  [Design Reviewer\nthinking] as rev
+  [Developer\nworking] as dev
+  [Test Engineer\nworking] as te
+  [Bug Fixer\nworking] as bf
+  [DevOps\nworking] as ops
+  [Consistency Keeper\nthinking] as keeper
+  [Explorer\nworking] as exp
+}
+
+package "Tools" as tools {
+  [PlantUML MCP server\nrender_svg · validate] as pumcp
+  [File-system MCP server\n(official, one folder per job)] as fsmcp
+  [Docker sandbox\ntests · build · compose · smoke test\n(also as an MCP server)] as sandbox
+  [tree-sitter\nlanguage adapters] as ts
+  [Run gateway\n(container, 127.0.0.1 only)\nrecords requests and page events] as gateway
+  [Projects MCP server\n(read-only, app/tools/project_mcp.py)] as projmcp
+}
+
+database "Workspace (own git repo per project)" as ws {
+  [requirements/ · design/\nsrc/ · tests/ · deploy/] as files
+  [state.json · trace.json\nevents.jsonl · chat.jsonl] as state
+  [.proposals/\n(git worktrees)] as props
+}
+
+cloud "OpenRouter\ndeepseek-v4.1-flash" as or
+cloud "GitHub (images)\nAzure Container Apps (azd)" as cloudtarget
+
+Developer --> chat
+Developer --> tabs
+Developer --> panels
+chat --> routes
+tabs --> routes
+panels --> routes
+routes ..> ui : live updates
+routes --> services
+services --> jobs
+services --> phases
+services --> plans
+services --> sandbox : run the software ·\nsystem tests
+Developer --> gateway : tries the\nrunning software
+sandbox --> gateway : starts
+gateway ..> services : session events
+claude --> projmcp
+projmcp --> files : reads only
+projmcp --> state : reads only
+jobs --> orch : every chat message
+orch ..> jobs : chosen specialist\n(our code runs it)
+jobs --> ra
+jobs --> rrev
+rrev ..> ra : findings to fix
+jobs --> exp
+exp --> gateway : drives a browser\nagainst the running app
+services --> cloudtarget : deploy on request
+services --> gardener
+gardener --> props : removes leftovers
+jobs --> arch
+jobs --> dev
+jobs --> te
+jobs --> bf
+jobs --> ops
+plans --> keeper
+keeper ..> plans : plan steps
+plans --> jobs : one step = one agent job
+arch --> rev : review of every change
+rev ..> arch : high findings
+arch --> pumcp
+dev --> fsmcp
+te --> fsmcp
+bf --> fsmcp
+ops --> fsmcp
+te --> sandbox
+ops --> sandbox
+checks --> ts
+agents --> llm
+llm --> or
+fsmcp --> props
+agents ..> checks : output checked,\nsent back if wrong
+core --> state : status · trace · events
+props --> files : Accept (merge)
+@enduml

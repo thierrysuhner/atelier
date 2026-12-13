@@ -1,0 +1,17 @@
+@startuml
+title SC-18: Booking form and club-match list load the court and team lists (UC-05)
+autonumber
+hide footbox
+participant "IndexPage" as p_IndexPage
+participant "TeamCourtController" as p_TeamCourtController
+participant "CourtService" as p_CourtService
+participant "CourtRepository" as p_CourtRepository
+participant "TeamService" as p_TeamService
+participant "MemberRepository" as p_MemberRepository
+p_IndexPage -> p_TeamCourtController : listCourts()
+p_TeamCourtController -> p_CourtService : listCourts()
+p_CourtService -> p_CourtRepository : findAll()
+p_IndexPage -> p_TeamCourtController : listTeams()
+p_TeamCourtController -> p_TeamService : listTeams()
+p_TeamService -> p_MemberRepository : findById(memberId)
+@enduml

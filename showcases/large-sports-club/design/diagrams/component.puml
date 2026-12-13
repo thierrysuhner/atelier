@@ -1,0 +1,45 @@
+@startuml
+title Components
+left to right direction
+component "Web Front End" as comp_Web_Front_End
+component "Members and Teams Service" as comp_Members_and_Teams_Service
+component "Court Booking Service" as comp_Court_Booking_Service
+component "Live Score Service" as comp_Live_Score_Service
+component "Reminder Job" as comp_Reminder_Job
+component "Backup Job" as comp_Backup_Job
+component "Database" as comp_Database
+interface "Backup API" as if_Backup_API
+interface "Booking API" as if_Booking_API
+interface "Database" as if_Database
+interface "Fee API" as if_Fee_API
+interface "Members API" as if_Members_API
+interface "Reminder API" as if_Reminder_API
+interface "Score API" as if_Score_API
+interface "Web UI" as if_Web_UI
+comp_Web_Front_End -- if_Web_UI
+comp_Web_Front_End ..> if_Members_API : use
+comp_Web_Front_End ..> if_Fee_API : use
+comp_Web_Front_End ..> if_Booking_API : use
+comp_Web_Front_End ..> if_Score_API : use
+comp_Web_Front_End ..> if_Reminder_API : use
+comp_Web_Front_End ..> if_Backup_API : use
+comp_Members_and_Teams_Service -- if_Members_API
+comp_Members_and_Teams_Service -- if_Fee_API
+comp_Members_and_Teams_Service ..> if_Database : use
+comp_Members_and_Teams_Service ..> if_Booking_API : use
+comp_Court_Booking_Service -- if_Booking_API
+comp_Court_Booking_Service ..> if_Database : use
+comp_Court_Booking_Service ..> if_Members_API : use
+comp_Live_Score_Service -- if_Score_API
+comp_Live_Score_Service ..> if_Database : use
+comp_Live_Score_Service ..> if_Booking_API : use
+comp_Live_Score_Service ..> if_Members_API : use
+comp_Reminder_Job -- if_Reminder_API
+comp_Reminder_Job ..> if_Database : use
+comp_Reminder_Job ..> if_Fee_API : use
+comp_Backup_Job -- if_Backup_API
+comp_Backup_Job ..> if_Database : use
+comp_Database -- if_Database
+interface "HTTP API\nAPI-69 GET /\nAPI-34 GET /login\nAPI-35 POST /login\nAPI-36 GET /password\nAPI-37 POST /password\nAPI-38 GET /members\nAPI-39 GET /members/new\nAPI-40 POST /members\nAPI-41 GET /members/{memberId}/edit\nAPI-42 POST /members/{memberId}\nAPI-43 POST /members/{memberId}/admin\nAPI-44 POST /members/{memberId}/delete\nAPI-45 GET /teams/new\nAPI-46 POST /teams\nAPI-47 GET /courts/new\nAPI-48 POST /courts\nAPI-70 GET /api/courts\nAPI-71 GET /api/teams\nAPI-72 GET /api/matches\nAPI-49 GET /bookings/new\nAPI-50 POST /bookings\nAPI-51 POST /bookings/{bookingId}/cancel\nAPI-52 GET /matches/new\nAPI-53 POST /matches\nAPI-54 GET /matches/{matchId}/booking\nAPI-55 POST /matches/{matchId}/booking\nAPI-56 POST /matches/{matchId}/start\nAPI-57 POST /matches/{matchId}/points\nAPI-58 POST /matches/{matchId}/undo\nAPI-59 POST /matches/{matchId}/result\nAPI-60 GET /scoreboard\nAPI-61 GET /api/scoreboard\nAPI-62 GET /fees/schedule\nAPI-63 POST /fees/schedule\nAPI-64 GET /fees/{memberId}/{year}\nAPI-65 POST /fees/{memberId}/{year}/paid\nAPI-66 GET /reminders\nAPI-67 GET /backup\nAPI-68 POST /backup/restore" as if__http_Web_Front_End
+comp_Web_Front_End -- if__http_Web_Front_End
+@enduml

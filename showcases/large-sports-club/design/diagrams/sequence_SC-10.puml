@@ -1,0 +1,19 @@
+@startuml
+title SC-10: Admin schedules a club match (UC-09)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "MatchAdminController" as p_MatchAdminController
+participant "MatchService" as p_MatchService
+participant "TeamService" as p_TeamService
+participant "MatchRepository" as p_MatchRepository
+participant "BookingService" as p_BookingService
+participant "BookingRepository" as p_BookingRepository
+p_Admin -> p_MatchAdminController : scheduleMatch(adminId, dateTime, sport, homeTeamId, awayTeamId, courtId)
+p_MatchAdminController -> p_MatchService : scheduleMatch(adminId, dateTime, sport, homeTeamId, awayTeamId, courtId)
+p_MatchService -> p_TeamService : getTeam(teamId)
+p_MatchService -> p_MatchRepository : save(match)
+p_MatchService -> p_BookingService : bookCourtForMatch(adminId, courtId, start, matchId)
+p_BookingService -> p_BookingRepository : findByCourtAndRange(courtId, start, end)
+p_BookingService -> p_BookingRepository : save(booking)
+@enduml

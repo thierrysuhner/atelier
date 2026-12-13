@@ -1,0 +1,121 @@
+# Our own tests on every push (step 31; docs/testing.md). No API key: the model's answers
+# replay from tests/llm_cache/, so CI costs nothing and gives the same result every time.
+# Every job that runs agents needs Java and PlantUML: the Architect gets the `validate` tool
+# only when PlantUML runs, and its tools are part of each recorded call (found in the first
+# CI run: the whole-project flow didn't replay without them).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LLM_CACHE_MODE: replay
+  PLANTUML_VERSION: "1.2026.9"
+
+jobs:
+  python:
+    name: Python (lint, unit, integration)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: PlantUML (draws the diagrams)
+        run: |
+          mkdir -p tools
+          curl -sSL -o tools/plantuml.jar \
+            "https://github.com/plantuml/plantuml/releases/download/v${PLANTUML_VERSION}/plantuml-mit-${PLANTUML_VERSION}.jar"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -m "not docker and not slow"
+
+  docker:
+    name: Python with Docker (sandbox, runs, system tests, whole-project flow)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: PlantUML (the Architect's validate tool is part of its recorded calls)
+        run: |
+          mkdir -p tools
+          curl -sSL -o tools/plantuml.jar \
+            "https://github.com/plantuml/plantuml/releases/download/v${PLANTUML_VERSION}/plantuml-mit-${PLANTUML_VERSION}.jar"
+      - run: pip install -e ".[dev]"
+      - run: docker info
+      - run: pytest -m "docker and not e2e"
+      - run: pytest -m e2e
+
+  frontend:
+    name: Frontend (lint, types, Vitest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx prettier --check src e2e
+      - run: npx tsc -b --noEmit
+      - run: npm test
+
+  end-to-end:
+    name: End to end (Playwright drives the UI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: PlantUML (the Architect's validate tool is part of its recorded calls)
+        run: |
+          mkdir -p tools
+          curl -sSL -o tools/plantuml.jar \
+            "https://github.com/plantuml/plantuml/releases/download/v${PLANTUML_VERSION}/plantuml-mit-${PLANTUML_VERSION}.jar"
+      - run: python -m venv .venv && .venv/bin/pip install -e ".[dev]"
+      - run: npm ci
+        working-directory: frontend
+      # The tests use the runner's Google Chrome (channel: 'chrome'): no browser download.
+      - run: npx playwright test
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: frontend/test-results/

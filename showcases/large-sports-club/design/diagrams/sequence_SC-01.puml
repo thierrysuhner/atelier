@@ -1,0 +1,12 @@
+@startuml
+title SC-01: Member logs in (UC-01)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "AuthController" as p_AuthController
+participant "AuthService" as p_AuthService
+participant "MemberRepository" as p_MemberRepository
+p_Member -> p_AuthController : login(email, password)
+p_AuthController -> p_AuthService : login(email, password)
+p_AuthService -> p_MemberRepository : findByEmail(email)
+@enduml

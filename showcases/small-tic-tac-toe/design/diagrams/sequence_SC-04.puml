@@ -1,0 +1,19 @@
+@startuml
+title SC-04: Player opens the page locally (UC-04)
+autonumber
+hide footbox
+actor "Player" as p_Player
+participant "GameController" as p_GameController
+participant "Game" as p_Game
+participant "Score" as p_Score
+participant "GameView" as p_GameView
+p_Player -> p_GameController : GameController(view)
+p_GameController -> p_Game : Game()
+p_GameController -> p_Score : Score()
+p_GameController -> p_GameView : bindSquareClick(index, handler)
+p_GameController -> p_GameView : bindNewGame(handler)
+p_GameController -> p_Game : getCells()
+p_GameController -> p_Game : getCurrentPlayer()
+p_GameController -> p_Game : getHighlight()
+p_GameController -> p_GameView : render(cells, indicatorText, highlight, score)
+@enduml

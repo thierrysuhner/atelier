@@ -1,0 +1,66 @@
+{
+ "saved_at": "2026-12-13T18:01:11+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Design Reviewer"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{}",
+    "call_id": "call-379458ca-ea86-4ef8-947f-71dad341ba4e",
+    "name": "check_design",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1797184871-VyzBxn3AVt999WhDqiKL"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 8094,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 25,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 8119,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 25,
+   "prompt_tokens": 8094,
+   "total_tokens": 8119,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.00065002,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00065002,
+    "upstream_inference_prompt_cost": 0.00064752,
+    "upstream_inference_completions_cost": 2.5e-06
+   }
+  }
+ }
+}

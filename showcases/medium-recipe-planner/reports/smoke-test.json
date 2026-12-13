@@ -1,0 +1,95 @@
+{
+ "ok": true,
+ "steps": [
+  {
+   "step": "Deployment check",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "Build and start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "GET http://household-web-server:8000/",
+   "ok": true,
+   "detail": "answered 200"
+  },
+  {
+   "step": "Every endpoint of the API contract answers (10 of 10 called)",
+   "ok": true,
+   "detail": "",
+   "endpoints": [
+    {
+     "id": "API-01",
+     "route": "GET /api/recipes",
+     "ok": true,
+     "detail": "answered 200"
+    },
+    {
+     "id": "API-03",
+     "route": "GET /api/recipes/{recipe_id}",
+     "ok": true,
+     "detail": "answered 404"
+    },
+    {
+     "id": "API-06",
+     "route": "GET /api/weeks/{week_start}/plan",
+     "ok": true,
+     "detail": "answered 400"
+    },
+    {
+     "id": "API-08",
+     "route": "GET /api/weeks/{week_start}/shopping-list",
+     "ok": true,
+     "detail": "answered 400"
+    },
+    {
+     "id": "API-02",
+     "route": "POST /api/recipes",
+     "ok": true,
+     "detail": "answered 400"
+    },
+    {
+     "id": "API-04",
+     "route": "PUT /api/recipes/{recipe_id}",
+     "ok": true,
+     "detail": "answered 400"
+    },
+    {
+     "id": "API-07",
+     "route": "PUT /api/weeks/{week_start}/plan/{day}/{slot}",
+     "ok": true,
+     "detail": "answered 400"
+    },
+    {
+     "id": "API-09",
+     "route": "POST /api/weeks/{week_start}/shopping-list/items",
+     "ok": true,
+     "detail": "answered 400"
+    },
+    {
+     "id": "API-05",
+     "route": "DELETE /api/recipes/{recipe_id}",
+     "ok": true,
+     "detail": "answered 404"
+    },
+    {
+     "id": "API-10",
+     "route": "DELETE /api/weeks/{week_start}/shopping-list/items/{item_id}",
+     "ok": true,
+     "detail": "answered 400"
+    }
+   ]
+  },
+  {
+   "step": "All services run without a crash",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "message": "It builds, starts, and works.",
+ "log": "#1 [internal] load local bake definitions\n#1 reading from stdin 738B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 1.05kB 0.0s done\n#2 DONE 0.1s\n\n#3 [internal] load metadata for docker.io/library/python:3.12-slim\n#3 DONE 1.2s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 151B done\n#4 DONE 0.0s\n\n#5 [1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done\n#5 DONE 0.0s\n\n#6 [internal] load build context\n#6 transferring context: 73.50kB done\n#6 DONE 0.0s\n\n#7 [2/7] RUN groupadd --system --gid 1001 app     && useradd --system --uid 1001 --gid app --create-home --home-dir /home/app app     && mkdir -p /app /data     && chown -R app:app /app /data\n#7 CACHED\n\n#8 [3/7] WORKDIR /app\n#8 CACHED\n\n#9 [4/7] COPY requirements.txt /app/requirements.txt\n#9 CACHED\n\n#10 [5/7] RUN pip install --no-cache-dir -r /app/requirements.txt\n#10 CACHED\n\n#11 [6/7] COPY src/ /app/src/\n#11 DONE 0.0s\n\n#12 [7/7] RUN chown -R app:app /app\n#12 DONE 0.5s\n\n#13 exporting to image\n#13 exporting layers 0.1s done\n#13 exporting manifest sha256:00d252a6a1e9b1088c7b33b2961b6e5dda87f703c0b4f1b21a3b50a4c5da3a2a done\n#13 exporting config sha256:f22d54add40d06a4597be3bd12f2540dce14f5de1696c0b2ba9c1c07cb504dc9 done\n#13 exporting attestation manifest sha256:84fff3c1d43d59a2cc1d9c17066fc311796310515f6a6702a27f30b5f43aec1d 0.0s done\n#13 exporting manifest list sha256:056b1a781f25964804937f88a106bce376fc8e98b8dcea617d5f983950057d0b done\n#13 naming to docker.io/library/se-sandbox-83e333b5017d-household-web-server:latest done\n#13 unpacking to docker.io/library/se-sandbox-83e333b5017d-household-web-server:latest\n#13 unpacking to docker.io/library/se-sandbox-83e333b5017d-household-web-server:latest 0.7s done\n#13 DONE 0.8s\n\n#14 resolving provenance for metadata file\n#14 DONE 0.0s\n se-sandbox-83e333b5017d-household-web-server  Built\n Network se-sandbox-83e333b5017d_sandbox  Creating\n Network se-sandbox-83e333b5017d_sandbox  Created\n Volume se-sandbox-83e333b5017d_planner-data  Creating\n Volume se-sandbox-83e333b5017d_planner-data  Created\n Container se-sandbox-83e333b5017d-household-web-server-1  Creating\n Container se-sandbox-83e333b5017d-household-web-server-1  Created\n Container se-sandbox-83e333b5017d-household-web-server-1  Starting\n Container se-sandbox-83e333b5017d-household-web-server-1  Started\n Container se-sandbox-83e333b5017d-household-web-server-1  Waiting\n Container se-sandbox-83e333b5017d-household-web-server-1  Healthy\n",
+ "time": "2026-12-13T17:09:24+00:00"
+}

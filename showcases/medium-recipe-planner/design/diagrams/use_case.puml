@@ -1,0 +1,29 @@
+@startuml
+title Use cases
+left to right direction
+skinparam packageStyle rectangle
+actor "Member" as A_member
+rectangle "medium-recipe-planner" {
+  usecase "Create a recipe\n<size:10>UC-01</size>" as UC_01
+  usecase "Edit a recipe\n<size:10>UC-02</size>" as UC_02
+  usecase "Delete a recipe\n<size:10>UC-03</size>" as UC_03
+  usecase "Plan meals for a week\n<size:10>UC-04</size>" as UC_04
+  usecase "Navigate between weeks\n<size:10>UC-05</size>" as UC_05
+  usecase "View the weekly shopping list\n<size:10>UC-06</size>" as UC_06
+  usecase "Manage manual shopping-list items\n<size:10>UC-07</size>" as UC_07
+}
+A_member -- UC_01
+A_member -- UC_02
+A_member -- UC_03
+A_member -- UC_04
+A_member -- UC_05
+A_member -- UC_06
+A_member -- UC_07
+note right of UC_01 : REQ-001, REQ-014, REQ-009, REQ-010, REQ-011, REQ-012
+note right of UC_02 : REQ-002, REQ-014, REQ-009, REQ-011
+note right of UC_03 : REQ-003, REQ-011
+note right of UC_04 : REQ-004, REQ-016, REQ-013, REQ-006, REQ-009, REQ-011, REQ-003
+note right of UC_05 : REQ-005, REQ-013, REQ-011, REQ-010, REQ-012
+note right of UC_06 : REQ-006, REQ-007, REQ-013, REQ-015, REQ-016, REQ-009, REQ-011, REQ-017
+note right of UC_07 : REQ-008, REQ-017, REQ-009, REQ-011
+@enduml

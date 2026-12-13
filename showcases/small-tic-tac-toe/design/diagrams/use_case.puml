@@ -1,0 +1,20 @@
+@startuml
+title Use cases
+left to right direction
+skinparam packageStyle rectangle
+actor "Player" as A_player
+rectangle "small-tic-tac-toe" {
+  usecase "Make a move\n<size:10>UC-01</size>" as UC_01
+  usecase "Announce win or draw\n<size:10>UC-02</size>" as UC_02
+  usecase "Start a new game\n<size:10>UC-03</size>" as UC_03
+  usecase "Open the game locally in the browser\n<size:10>UC-04</size>" as UC_04
+}
+A_player -- UC_01
+A_player -- UC_02
+A_player -- UC_03
+A_player -- UC_04
+note right of UC_01 : REQ-001, REQ-002, REQ-004
+note right of UC_02 : REQ-003, REQ-008
+note right of UC_03 : REQ-005, REQ-006, REQ-008
+note right of UC_04 : REQ-007
+@enduml

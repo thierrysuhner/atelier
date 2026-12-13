@@ -1,0 +1,15 @@
+@startuml
+title SC-02: Edit a recipe (UC-02)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "ApiController" as p_ApiController
+participant "RecipeService" as p_RecipeService
+participant "RecipeRepository" as p_RecipeRepository
+p_Member -> p_ApiController : get_recipe(recipe_id)
+p_ApiController -> p_RecipeService : get_recipe(recipe_id)
+p_RecipeService -> p_RecipeRepository : find_by_id(recipe_id)
+p_Member -> p_ApiController : update_recipe(recipe_id, payload)
+p_ApiController -> p_RecipeService : update_recipe(recipe_id, title, servings, ingredients, steps)
+p_RecipeService -> p_RecipeRepository : update(recipe)
+@enduml

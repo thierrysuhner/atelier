@@ -1,0 +1,20 @@
+@startuml
+title SC-02: Move completes a line or fills the board (UC-02)
+autonumber
+hide footbox
+actor "Player" as p_Player
+participant "GameController" as p_GameController
+participant "Game" as p_Game
+participant "WinChecker" as p_WinChecker
+participant "Score" as p_Score
+participant "GameView" as p_GameView
+p_Player -> p_GameController : handleSquareClick(index)
+p_GameController -> p_Game : playMove(index)
+p_Game -> p_WinChecker : evaluate(cells)
+p_GameController -> p_Game : getCells()
+p_GameController -> p_Game : getCurrentPlayer()
+p_GameController -> p_Game : getStatus()
+p_GameController -> p_Game : getHighlight()
+p_GameController -> p_Score : record(result)
+p_GameController -> p_GameView : render(cells, indicatorText, highlight, score)
+@enduml

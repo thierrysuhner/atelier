@@ -1,0 +1,41 @@
+{
+ "time": "2026-12-08T14:16:13+00:00",
+ "session": "S3",
+ "use_cases": [
+  "UC-01",
+  "UC-02",
+  "UC-03",
+  "UC-04",
+  "UC-05",
+  "UC-06",
+  "UC-07",
+  "UC-08"
+ ],
+ "steps": 673,
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "request-failed",
+   "title": "A request failed: /api/scoreboard net::ERR_ABORTED",
+   "use_case": "UC-05",
+   "criterion": null,
+   "expected": null,
+   "actual": null,
+   "started": 1796739187.205945,
+   "ended": 1796739191.476754,
+   "steps": [
+    "opened /login",
+    "entered 'admin@example.com' in E-mail",
+    "entered 'admin' in Password",
+    "clicked Log in",
+    "opened /courts/new"
+   ],
+   "session": "S3",
+   "first": 495,
+   "last": 506,
+   "reference": "@S3#495-506",
+   "bug_report": "Bug: @S3#495-506 — A request failed: /api/scoreboard net::ERR_ABORTED"
+  }
+ ],
+ "note": null
+}

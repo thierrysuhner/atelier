@@ -1,0 +1,88 @@
+{
+ "saved_at": "2026-12-10T17:24:25+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Consistency Keeper"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Now produce the change plan. Kind: new_requirement (due date is new; REQ-008 ordering changes as a consequence — that's a changed requirement criterion). The dominant classification: new_requirement (the feature). But it also changes REQ-008-AC1/AC2. Instructions: one classify. I'll say new_requirement, noting it also changes REQ-008.\n\nSteps: requirements update, design update, code update, tests update, deployment keep.\n\nWrite precise instructions.\n\nRequirements: add REQ-015 (should? must?). Developer wants it. I'll make it must? The developer said \"can also have a due date\". Hmm, optional due date. Requirement: \"The system shall let the person give a task an optional due date when adding it, and shall show it with the task.\" Criteria:\n- REQ-015-AC1: Given the person enters title \"Buy milk\" and due date \"2024-10-31\" and submits, when the page is shown again, then \"Buy milk\" appears in open tasks with its due date \"2024-10-31\".\n- REQ-015-AC2: Given the person adds a task without a due date, when the page is shown, then the task is created and shown without a due date.\n- REQ-015-AC3: Given a task with a due date, when it is marked done, then the done list still shows the due date. (maybe too much? It's reasonable and cheap; but \"never add features the developer didn't ask for\". Showing due date on done tasks is a natural consequence. I'll include it—minimal risk. Actually sorting applies to open tasks only; done tasks unchanged. Showing due date in done list — hmm. To keep small, I'll include AC3 but it's arguably scope creep. I'll include it as it's just display consistency, and mention it's part of \"a task can have a due date\".)\n\nActually, keep it as AC3 could force done-task display changes; that's fine and small. I'll keep.\n\nREQ-015 must or should? Due date is optional per task but the feature requested. I'll mark (must)... Given project: I'll mark it (must). Hmm — safer as (must) since developer asked for it. Yes.\n\nChange REQ-008 wording and criteria:\nREQ-008 (must) Ordering of open tasks: The system shall list open tasks by due date, earliest first; open tasks without a due date come after those with one.\n- REQ-008-AC1: Given open tasks with due dates 2024-10-05, 2024-10-01, 2024-10-03, when the page is shown, then they are listed 2024-10-01, 2024-10-03, 2024-10-05. Also undated tasks after them.\n- REQ-008-AC2: Given an open task that is reopened, when the page is shown, then it is placed by its due date, not by the time it was reopened.\n- REQ-008-AC3: Given open tasks with equal due dates, when the page is shown, then the newest created comes first. Hmm — is a tie-break needed? Keep minimal: I had planned tie-break by creation newest first. I'll include AC3 as the tie-break and undated ordering. Let me write AC3: \"Given two open tasks with the same due date, when the page is shown, then the one created later is listed first.\" And undated after dated — fold into REQ-008 statement.\n\nDesign changes:\n- Task class: add attribute due_date (date, nullable).\n- TaskService.add_task(title, due_date) — due_date optional (None). Implements REQ-015-AC1, AC2, REQ-001-AC1.\n- TaskRepository.insert(title, created_at, due_date) — persist due_date; schema column due_date (date, nullable).\n- TaskService.get_page_data()/[TaskRepository.list_tasks()] ordering: open tasks sorted by due_date ascending, undated last, tie-break created_at descending; done tasks unchanged (created_at desc). implements REQ-008-AC1..AC3.\n- TaskController.add_task(title, due_date) — read due date from form; empty string -> None.\n- TaskController.index passes due_date to template rendering of open tasks (and done tasks).\n- UC-01 covers REQ-015; UC-05 covers REQ-008 (updated).\n- SC-01 updated: add due date \"2024-10-31\" to the scenario.\n- SC-05 updated: show open tasks ordered by due date.\n\nCode: implement in src/task.py (due_date attr), src/task_service.py add_task/get_page_data, src/task_repository.py insert/list_tasks + schema migration (ALTER TABLE / CREATE TABLE with due_date), src/task_controller.py add_task/index + template. Trace tags.\n\nDeployment: keep — no ports, services, Dockerfile, compose, RUNNING.md changes. Caveat: schema change on existing DB — I could mention migration happens in code, not deployment. Good, keep with reason.\n\nTests: \n- New: test_uc01_add_task_with_due_date_shows_due_date (REQ-015-AC1), test_uc01_add_task_without_due_date_shows_none (REQ-015-AC2), test_uc05_done_task_keeps_shown_due_date (REQ-015-AC3).\n- Changed: test_uc05_open_tasks_listed_newest_first → rewritten as test_uc05_open_tasks_listed_by_due_date (REQ-008-AC1) + test_uc05_open_tasks_same_due_date_newest_first (REQ-008-AC3) + undated-last.\n- test_uc03_reopened_task_ordered_by_creation_time → test_uc03_reopened_task_ordered_by_due_date (REQ-008-AC2).\n- Update test_sc01 (SC-01 with due date), test_sc05 (SC-05 due-date ordering).\n- Tests that call add_task with new signature/HTTP form field: many acceptance tests via HTTP—if they post only title, still valid (due date optional); but those asserting exact lists/order might. Keep instruction: verify existing add-flow tests still pass with due_date optional None; update only those that assert ordering or construct tasks with the repository insert signature (insert now takes due_date) — property test test_uc05_page_data_partitions_every_task_exactly_once.\n\nGood. Write it.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923446-43Y3EjlLe15UWFYTRv6a",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\n  \"message\": \"Due dates are a capability no requirement covers today, and sorting the open list by due date changes the existing ordering rule, so this is a new requirement (with REQ-008 rewritten as a consequence). Plan goes requirements → design → code → tests; deployment is untouched.\",\n  \"kind\": \"new_requirement\",\n  \"summary\": \"Add an optional due date to a task and sort open tasks by due date (earliest first, undated last) instead of only by creation time. Requirements change (new REQ-015, REQ-008 rewritten), design follows (Task, TaskService.add_task/get_page_data, TaskRepository.insert/list_tasks, TaskController.add_task/index, UC-01/UC-05, SC-01/SC-05), code implements it, tests for REQ-015 and REQ-008 are added/rewritten.\",\n  \"steps\": [\n    {\n      \"artefact\": \"requirements\",\n      \"action\": \"update\",\n      \"instruction\": \"1) ADD requirement REQ-015 (must) Due date on a task: \\\"The system shall let the person give a task an optional due date when adding it, and shall show that due date with the task.\\\"\\n   REQ-015-AC1: Given the person enters the title \\\"Buy milk\\\" and the due date \\\"2024-10-31\\\" and submits it, when the page is shown again, then \\\"Buy milk\\\" appears in the list of open tasks with the due date \\\"2024-10-31\\\".\\n   REQ-015-AC2: Given the person adds a task and leaves the due date empty, when the page is shown, then the task is created and is shown without a due date.\\n   REQ-015-AC3: Given a task with a due date, when the person marks it as done, then the done tasks list shows the task together with its due date.\\n2) REWRITE REQ-008 so it reads: \\\"REQ-008 (must) Ordering of open tasks: The system shall list open tasks by due date, earliest due date first; open tasks without a due date are listed after those with one.\\\"\\n   REPLACE REQ-008-AC1 with: \\\"Given open tasks with due dates 2024-10-05, 2024-10-01 and 2024-10-03, when the page is shown, then they are listed as 2024-10-01, 2024-10-03, 2024-10-05.\\\"\\n   REPLACE REQ-008-AC2 with: \\\"Given an open task with due date 2024-10-02 that is reopened, when the page is shown, then it is placed by its due date, not by the time it was reopened.\\\"\\n   ADD REQ-008-AC3: \\\"Given open tasks with the same due date and one open task without a due date, when the page is shown, then the two dated tasks come first, the one created later first among them, and the undated task is listed last.\\\"\\n3) Do not touch REQ-009: done tasks keep newest-created-first ordering. Do not add any other field to a task (no due date editing, no reminders).\"\n    ,\n      \"affects\": [\"REQ-015\", \"REQ-008\", \"REQ-008-AC1\", \"REQ-008-AC2\", \"REQ-008-AC3\"]\n    },\n    {\n      \"artefact\": \"design\",\n      \"action\": \"update\",\n      \"instruction\": \"1) class Task: add the attribute due_date (date, nullable, no default).\\n2) TaskService.add_task(title, due_date=None) — new optional parameter; stores due_date with the task. Trace tag adds REQ-015-AC1, REQ-015-AC2.\\n3) TaskRepository.insert(title, created_at, due_date) — new third parameter; the tasks table gets a column due_date (DATE, nullable). Trace tag adds REQ-015-AC1, REQ-015-AC2. Keep TaskRepository.find_by_id and TaskRepository.update unchanged in contract, but the Task they load/store carries due_date.\\n4) Ordering: TaskRepository.list_tasks() and TaskService.get_page_data() now return open tasks ordered by due_date ascending, tasks with due_date NULL last, ties by created_at descending; done tasks keep created_at descending. Update the trace tags of list_tasks() and get_page_data() to REQ-008-AC1, REQ-008-AC2, REQ-008-AC3, REQ-009-AC1, REQ-011-AC1, REQ-014-AC1. TaskController.index() trace tag adds REQ-008-AC1, REQ-008-AC2, REQ-008-AC3.\\n5) TaskController.add_task(title, due_date) — reads the due date from the form; an empty value becomes None. Trace tag adds REQ-015-AC1, REQ-015-AC2. TaskController.index() and the task page show the due date next to each open and done task that has one (done tasks: REQ-015-AC3).\\n6) Use cases: UC-01 Add a task now also covers REQ-015 (new criterion AC1, AC2); UC-05 View open and done tasks covers the rewritten REQ-008 and REQ-015-AC3.\\n7) Scenarios: SC-01 Add the task \\\"Buy milk\\\" now enters due date \\\"2024-10-31\\\" and shows it in the list. SC-05 Show the page with open and done tasks now has the open tasks ordered by due date, with one undated open task listed last.\\n8) Nothing else changes: no due date editing, no new classes, no new endpoints.\"\n    ,\n      \"affects\": [\"class:Task\", \"method:TaskService.add_task\", \"method:TaskService.get_page_data\", \"method:TaskRepository.insert\", \"method:TaskRepository.list_tasks\", \"method:TaskController.add_task\", \"method:TaskController.index\", \"UC-01\", \"UC-05\", \"SC-01\", \"SC-05\"]\n    },\n    {\n      \"artefact\": \"code\",\n      \"action\": \"update\",\n      \"instruction\": \"Implement the design above, following the design (not the requirements) as the source:\\n1) src/task.py — class Task gets the attribute due_date (nullable).\\n2) src/task_service.py — TaskService.add_task(title, due_date=None) passes due_date on to the repository; TaskService.get_page_data() sorts the open tasks by due_date ascending with undated tasks last and created_at descending as tie-break, done tasks stay created_at descending.\\n3) src/task_repository.py — tasks table gets a nullable due_date column (create it in the schema and, for an already existing database file, add the column if it is missing); TaskRepository.insert(title, created_at, due_date) writes it; list_tasks() selects it and returns open tasks in the order above; find_by_id()/update() carry due_date through unchanged.\\n4) src/task_controller.py — TaskController.add_task(title, due_date) reads the due date from the add form (empty -> None); TaskController.index() renders the due date for each task that has one, in both the open and the done section.\\n5) Keep the trace tags on every method/class in sync with the design (REQ-015-AC1..AC3 on the new/changed paths, REQ-008-AC1..AC3 on the ordering paths).\\n6) No other behaviour changes: no delete, no due date editing, no new routes.\"\n    ,\n      \"affects\": [\"file:src/task.py\", \"file:src/task_service.py\", \"file:src/task_repository.py\", \"file:src/task_controller.py\"]\n    },\n    {\n      \"artefact\": \"tests\",\n      \"action\": \"update\",\n      \"instruction\": \"1) New tests for REQ-015:\\n   - test_uc01_add_task_with_due_date_shows_due_date verifies REQ-015-AC1 (add \\\"Buy milk\\\" with due date 2024-10-31, page shows the task in open tasks with that due date).\\n   - test_uc01_add_task_without_due_date_is_shown_without_due_date verifies REQ-015-AC2.\\n   - test_uc05_done_task_still_shows_its_due_date verifies REQ-015-AC3.\\n2) Rewrite/add tests for the changed REQ-008:\\n   - replace test_uc05_open_tasks_listed_newest_first with test_uc05_open_tasks_listed_by_due_date verifying REQ-008-AC1 (dates 2024-10-05, 2024-10-01, 2024-10-03 listed as 01, 03, 05).\\n   - replace test_uc03_reopened_task_ordered_by_creation_time with test_uc03_reopened_task_ordered_by_due_date verifying REQ-008-AC2.\\n   - add test_uc05_open_tasks_same_due_date_newest_first_and_undated_last verifying REQ-008-AC3.\\n   - test_uc05_done_tasks_listed_newest_first (REQ-009-AC1) stays as it is.\\n3) Update test_uc05_page_data_partitions_every_task_exactly_once to the new TaskRepository.insert(title, created_at, due_date) signature and to the new open-task ordering, still verifying REQ-007-AC1, REQ-008-AC1, REQ-008-AC2, REQ-008-AC3, REQ-009-AC1, REQ-014-AC1.\\n4) Update the add-flow tests that post a due date field: test_sc01_add_the_task_buy_milk (SC-01, now with due date 2024-10-31) and test_sc05_show_page_with_open_and_done_tasks (SC-05, due-date ordering with an undated task last).\\n5) Check the remaining add/edit/mark-done/reopen/page tests (test_uc01_*, test_uc02_*, test_uc03_reopen_moves_task_from_done_to_open, test_uc04_*, test_uc05_page_keeps_open_and_done_tasks_apart, test_uc05_page_loads_all_tasks_without_login, test_uc05_page_offers_no_delete_control, test_uc05_page_with_1000_tasks_answered_within_one_second, test_uc05_web_layer_is_flask_and_data_layer_is_sqlite, test_uc06_tasks_survive_application_restart, test_sc02..test_sc04, test_sc06): they must still pass with an optional, absent due date; update only those that construct tasks through the changed insert/add_task signature or that assert the old creation-time order of the open list.\"\n    ,\n      \"affects\": [\"test:tests/test_acceptance.py::test_uc01_add_task_with_due_date_shows_due_date\", \"test:tests/test_acceptance.py::test_uc01_add_task_without_due_date_is_shown_without_due_date\", \"test:tests/test_acceptance.py::test_uc05_done_task_still_shows_its_due_date\", \"test:tests/test_acceptance.py::test_uc05_open_tasks_listed_by_due_date\", \"test:tests/test_acceptance.py::test_uc03_reopened_task_ordered_by_due_date\", \"test:tests/test_acceptance.py::test_uc05_open_tasks_same_due_date_newest_first_and_undated_last\", \"test:tests/test_property_page_data.py::test_uc05_page_data_partitions_every_task_exactly_once\", \"test:tests/test_scenarios.py::test_sc01_add_the_task_buy_milk\", \"test:tests/test_scenarios.py::test_sc05_show_page_with_open_and_done_tasks\"]\n    },\n    {\n      \"artefact\": \"deployment\",\n      \"action\": \"keep\",\n      \"instruction\": \"Nothing to do: no new service, port, environment variable or start command. The Dockerfile, compose file, RUNNING.md and everything under deploy/ stay as they are. The added due_date column is created by the application itself in TaskRepository (see the code step), so an existing SQLite file needs no deployment-side migration.\"\n    ,\n      \"affects\": []\n    }\n  ]\n}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923446-43Y3EjlLe15UWFYTRv6a"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 8188,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 640,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 4215,
+   "output_tokens_details": {
+    "reasoning_tokens": 1425
+   },
+   "total_tokens": 12403,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 4215,
+   "prompt_tokens": 8188,
+   "total_tokens": 12403,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 1425,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 640,
+    "video_tokens": 0
+   },
+   "cost": 0.00164382,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00164382,
+    "upstream_inference_prompt_cost": 0.00037932,
+    "upstream_inference_completions_cost": 0.0012645
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-10T17:26:29+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Test Engineer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Now scenarios file.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923586-F6NZEImqsSmeJ6Jk5RSp",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"content\":\"\\\"\\\"\\\"Scenario tests: every scenario goes through the Flask test client.\\\"\\\"\\\"\\n\\nfrom datetime import date\\n\\nfrom main import create_app\\nfrom task_helpers import page_lists, titles\\nfrom task_repository import TaskRepository\\nfrom task_service import TaskService\\n\\n\\ndef test_sc01_add_the_task_buy_milk(client, repository):\\n    \\\"\\\"\\\"Verifies: SC-01, REQ-001-AC1, REQ-015-AC1\\\"\\\"\\\"\\n    resp = client.post(\\n        \\\"/add\\\",\\n        data={\\\"title\\\": \\\"Buy milk\\\", \\\"due_date\\\": \\\"2024-10-31\\\"},\\n        follow_redirects=True,\\n    )\\n    body = resp.get_data(as_text=True)\\n\\n    assert resp.status_code == 200\\n    assert \\\"Buy milk\\\" in body\\n    assert \\\"2024-10-31\\\" in body\\n\\n    stored = repository.list_tasks()\\n    assert titles(stored) == [\\\"Buy milk\\\"]\\n    assert stored[0].done is False\\n    assert stored[0].due_date == date(2024, 10, 31)\\n\\n\\ndef test_sc02_mark_buy_milk_as_done(client, service):\\n    \\\"\\\"\\\"Verifies: SC-02, REQ-002-AC1\\\"\\\"\\\"\\n    task = service.add_task(\\\"Buy milk\\\", None)\\n\\n    resp = client.post(\\\"/tasks/%d/done\\\" % task.id, follow_redirects=True)\\n    body = resp.get_data(as_text=True)\\n\\n    assert resp.status_code == 200\\n    assert \\\"Buy milk\\\" in body\\n\\n    open_tasks, done_tasks = page_lists(service)\\n    assert titles(open_tasks) == []\\n    assert titles(done_tasks) == [\\\"Buy milk\\\"]\\n\\n\\ndef test_sc03_reopen_the_done_task_buy_milk(client, service):\\n    \\\"\\\"\\\"Verifies: SC-03, REQ-003-AC1\\\"\\\"\\\"\\n    task = service.add_task(\\\"Buy milk\\\", None)\\n    service.mark_done(task.id)\\n\\n    resp = client.post(\\\"/tasks/%d/reopen\\\" % task.id, follow_redirects=True)\\n    body = resp.get_data(as_text=True)\\n\\n    assert resp.status_code == 200\\n    assert \\\"Buy milk\\\" in body\\n\\n    open_tasks, done_tasks = page_lists(service)\\n    assert titles(open_tasks) == [\\\"Buy milk\\\"]\\n    assert titles(done_tasks) == []\\n\\n\\ndef test_sc04_change_title_of_open_task_to_buy_bread(client, service):\\n    \\\"\\\"\\\"Verifies: SC-04, REQ-004-AC1\\\"\\\"\\\"\\n    task = service.add_task(\\\"Buy milk\\\", None)\\n\\n    resp = client.post(\\n        \\\"/tasks/%d/edit\\\" % task.id, data={\\\"title\\\": \\\"Buy bread\\\"}, follow_redirects=True\\n    )\\n    body = resp.get_data(as_text=True)\\n\\n    assert resp.status_code == 200\\n    assert \\\"Buy bread\\\" in body\\n    assert \\\"Buy milk\\\" not in body\\n\\n    open_tasks, done_tasks = page_lists(service)\\n    assert titles(open_tasks) == [\\\"Buy bread\\\"]\\n    assert done_tasks == []\\n\\n\\ndef test_sc05_show_page_with_open_and_done_tasks(client, service):\\n    \\\"\\\"\\\"Verifies: SC-05, REQ-007-AC1, REQ-008-AC1, REQ-013-AC1\\\"\\\"\\\"\\n    service.add_task(\\\"Write report\\\", date(2024, 10, 5))\\n    service.add_task(\\\"Buy milk\\\", date(2024, 10, 1))\\n    service.add_task(\\\"Undated chore\\\", None)\\n    finished = service.add_task(\\\"Old chore\\\", date(2024, 10, 3))\\n    service.mark_done(finished.id)\\n\\n    resp = client.get(\\\"/\\\")\\n    body = resp.get_data(as_text=True)\\n\\n    assert resp.status_code == 200\\n    earliest = body.find(\\\"Buy milk\\\")\\n    latest = body.find(\\\"Write report\\\")\\n    undated = body.find(\\\"Undated chore\\\")\\n    done_task = body.find(\\\"Old chore\\\")\\n    assert min(earliest, latest, undated, done_task) != -1\\n    # open tasks ordered by due date, undated one last\\n    assert earliest < latest < undated\\n    # open tasks appear above the done task\\n    assert undated < done_task\\n\\n\\ndef test_sc06_see_same_tasks_after_restart(db_path):\\n    \\\"\\\"\\\"Verifies: SC-06, REQ-011-AC1\\\"\\\"\\\"\\n    first_app = create_app(db_path)\\n    first_client = first_app.test_client()\\n    first_client.post(\\\"/add\\\", data={\\\"title\\\": \\\"Buy milk\\\"}, follow_redirects=True)\\n    first_client.post(\\\"/add\\\", data={\\\"title\\\": \\\"Write report\\\"}, follow_redirects=True)\\n\\n    stored = TaskRepository(db_path).list_tasks()\\n    report = [task for task in stored if task.title == \\\"Write report\\\"][0]\\n    first_client.post(\\\"/tasks/%d/done\\\" % report.id, follow_redirects=True)\\n\\n    restarted_app = create_app(db_path)\\n    restarted_client = restarted_app.test_client()\\n    resp = restarted_client.get(\\\"/\\\")\\n    body = resp.get_data(as_text=True)\\n\\n    assert resp.status_code == 200\\n    assert \\\"Buy milk\\\" in body\\n    assert \\\"Write report\\\" in body\\n\\n    open_tasks, done_tasks = page_lists(TaskService(TaskRepository(db_path)))\\n    assert titles(open_tasks) == [\\\"Buy milk\\\"]\\n    assert titles(done_tasks) == [\\\"Write report\\\"]\\n\\n\\ndef test_uc01_add_blank_title_tells_title_required(client, service):\\n    \\\"\\\"\\\"Verifies: REQ-005-AC1\\\"\\\"\\\"\\n    resp = client.post(\\\"/add\\\", data={\\\"title\\\": \\\"   \\\"}, follow_redirects=True)\\n    body = resp.get_data(as_text=True)\\n\\n    assert \\\"Title is required\\\" in body\\n\\n    open_tasks, done_tasks = page_lists(service)\\n    assert open_tasks == []\\n    assert done_tasks == []\\n\\n\\ndef test_uc04_edit_to_blank_title_keeps_title_and_tells_title_required(client, service):\\n    \\\"\\\"\\\"Verifies: REQ-005-AC2\\\"\\\"\\\"\\n    task = service.add_task(\\\"Buy milk\\\", None)\\n\\n    resp = client.post(\\n        \\\"/tasks/%d/edit\\\" % task.id, data={\\\"title\\\": \\\"   \\\"}, follow_redirects=True\\n    )\\n    body = resp.get_data(as_text=True)\\n\\n    assert \\\"Title is required\\\" in body\\n\\n    open_tasks, _ = page_lists(service)\\n    assert titles(open_tasks) == [\\\"Buy milk\\\"]\\n\",\"path\":\"/project/tests/test_scenarios.py\"}",
+    "call_id": "call-c69b9089-eb82-4978-8e7f-4afefecde102",
+    "name": "write_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923586-F6NZEImqsSmeJ6Jk5RSp"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 18947,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 12544,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 1469,
+   "output_tokens_details": {
+    "reasoning_tokens": 1453
+   },
+   "total_tokens": 20416,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 1469,
+   "prompt_tokens": 18947,
+   "total_tokens": 20416,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 1453,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 12544,
+    "video_tokens": 0
+   },
+   "cost": 0.001022098,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.001022098,
+    "upstream_inference_prompt_cost": 0.000537328,
+    "upstream_inference_completions_cost": 0.00048477
+   }
+  }
+ }
+}

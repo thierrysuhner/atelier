@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-10T17:26:35+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Test Engineer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "I notice I wrote a typo in test_scenarios.py? Let me check: \"assert earliest < latest < undated\" — that's how I wrote it, ok. But in the written content I see \"assert earliest < latest < undated\" — I wrote \"assert earliest < latest < undated\"? I typed \"assert earliest < latest < undated\". Let me re-read the written content: \"assert earliest < latest < undated\" — actual file content shows \"assert earliest < latest < undated\"? The content I sent had `assert earliest < latest < undated`. Yes.\n\nHmm, wait, in my content string I see \"assert earliest < latest < undated\" ... Actually I wrote: `assert earliest < latest < undated`. Fine.\n\nNow run tests.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923593-rH1tkGMquLysnMzKwpdT",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{}",
+    "call_id": "call-bfc03cb9-1a89-4c0d-81b3-caf23a9c9116",
+    "name": "run_tests",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923593-rH1tkGMquLysnMzKwpdT"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 21910,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 19968,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 186,
+   "output_tokens_details": {
+    "reasoning_tokens": 186
+   },
+   "total_tokens": 22096,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 186,
+   "prompt_tokens": 21910,
+   "total_tokens": 22096,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 186,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 19968,
+    "video_tokens": 0
+   },
+   "cost": 0.000256676,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000256676,
+    "upstream_inference_prompt_cost": 0.000195296,
+    "upstream_inference_completions_cost": 6.138e-05
+   }
+  }
+ }
+}

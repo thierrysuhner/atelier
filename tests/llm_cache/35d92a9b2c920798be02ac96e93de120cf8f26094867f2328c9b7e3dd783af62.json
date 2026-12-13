@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-10T17:09:00+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Consistency Keeper"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "This is a changed requirement. REQ-004-AC2 changes wording. Let me call impact on REQ-004-AC2.\n\nFee: 3 days late at 0.50/day = 1.50. New: 1.00 per day, so 3 days = 3.00.\n\nLet me call impact.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922539-bwUync1UmSlsieT7yQoN",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"ids\": [\"REQ-004-AC2\", \"method:LoanService.return_book\", \"class:Loan\"]}",
+    "call_id": "chatcmpl-tool-b23f641ecd66fda2",
+    "name": "impact",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922539-bwUync1UmSlsieT7yQoN"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 2535,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 131,
+   "output_tokens_details": {
+    "reasoning_tokens": 71
+   },
+   "total_tokens": 2666,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 131,
+   "prompt_tokens": 2535,
+   "total_tokens": 2666,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 71,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.00016605,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00016605,
+    "upstream_inference_prompt_cost": 0.00012675,
+    "upstream_inference_completions_cost": 3.93e-05
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+@startuml
+title SC-06: Open the shopping list of a week (UC-06)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "ApiController" as p_ApiController
+participant "ShoppingListService" as p_ShoppingListService
+participant "PlanRepository" as p_PlanRepository
+participant "RecipeRepository" as p_RecipeRepository
+participant "IngredientAggregator" as p_IngredientAggregator
+participant "ManualItemRepository" as p_ManualItemRepository
+participant "Recipe" as p_Recipe
+p_Member -> p_ApiController : get_shopping_list(week_start)
+p_ApiController -> p_ShoppingListService : get_shopping_list(week_start)
+p_ShoppingListService -> p_PlanRepository : find_by_week(week_start)
+p_ShoppingListService -> p_RecipeRepository : find_by_id(recipe_id)
+p_ShoppingListService -> p_IngredientAggregator : aggregate(plan_entries, recipes_by_id, manual_items)
+p_ShoppingListService -> p_ManualItemRepository : find_by_week(week_start)
+p_IngredientAggregator -> p_Recipe : scaled_ingredients(entry_servings)
+@enduml

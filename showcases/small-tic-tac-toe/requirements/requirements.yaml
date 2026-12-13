@@ -1,0 +1,250 @@
+project: small-tic-tac-toe
+initial_description: A tic-tac-toe game that two people can play against each other
+  on the same computer, in the browser. It should show whose turn it is, say who won
+  or that it's a draw, and let them start a new game.
+requirements:
+- id: REQ-001
+  title: Local two-player board
+  type: functional
+  priority: must
+  description: The system shall provide a browser tic-tac-toe board where two players
+    on the same computer take turns by clicking or tapping an empty square.
+  acceptance_criteria:
+  - id: REQ-001-AC1
+    text: Given a game in progress, when a player clicks an empty square, then that
+      square shows the current player's symbol and, if the move does not end the game,
+      the turn passes to the other player.
+  - id: REQ-001-AC2
+    text: Given an empty square, when a player taps it, then the move is registered
+      exactly as a click would be.
+  - id: REQ-001-AC3
+    text: Given a new game, when it starts, then the board is empty and player 1 (X)
+      moves first.
+  source: Q-003, Q-002, description
+- id: REQ-002
+  title: Fixed symbols, turn indicator and result indicator
+  type: functional
+  priority: must
+  description: The system shall always assign X to player 1 and O to player 2, display
+    whose turn it is as "X's turn" or "O's turn" while the game is in progress, and
+    display the game result instead of a turn once the game has ended.
+  acceptance_criteria:
+  - id: REQ-002-AC1
+    text: Given a fresh game, when the board is displayed, then the indicator reads
+      "X's turn".
+  - id: REQ-002-AC2
+    text: Given X has just played a move that does not end the game, when the board
+      updates, then the indicator reads "O's turn".
+  - id: REQ-002-AC3
+    text: Given any game in progress, when a player makes a move, then the placed
+      symbol is X for player 1 and O for player 2.
+  - id: REQ-002-AC4
+    text: Given a move that ends the game, when the board updates, then the turn does
+      not pass and the indicator shows the game result (winner or draw) instead of
+      "X's turn"/"O's turn".
+  source: Q-006, developer message (conflict resolution)
+- id: REQ-003
+  title: Win and draw detection with announcement
+  type: functional
+  priority: must
+  description: The system shall detect when a player has three symbols in a row and
+    announce the winner, or announce a draw when the board is full with no winner,
+    ending the game at that move and keeping the board visible and the winning line
+    (or draw) highlighted until a new game is started.
+  acceptance_criteria:
+  - id: REQ-003-AC1
+    text: Given X occupies three squares in a row, when X places the third symbol,
+      then the system announces X as the winner and highlights the winning line.
+  - id: REQ-003-AC2
+    text: Given the board becomes full with no three in a row, when the last move
+      is made, then the system announces a draw and highlights it.
+  - id: REQ-003-AC3
+    text: Given a game has ended in a win or draw, when the player looks at the board,
+      then the final board and the highlight remain visible until a new game is started.
+  - id: REQ-003-AC4
+    text: Given a move that completes three in a row or fills the board, when the
+      move is made, then the game ends immediately on that move and no further turn
+      is passed to the other player.
+  source: description, Q-007, developer message (conflict resolution)
+- id: REQ-004
+  title: Ignore invalid moves
+  type: functional
+  priority: must
+  description: The system shall ignore clicks or taps on already occupied squares
+    and on any square after the game has ended.
+  acceptance_criteria:
+  - id: REQ-004-AC1
+    text: Given a square already holding X or O, when a player clicks it, then the
+      board does not change and the turn indicator does not change.
+  - id: REQ-004-AC2
+    text: Given a game that ended in a win or draw, when a player clicks any empty
+      square, then no move is made and the result announcement stays unchanged.
+  source: Q-004
+- id: REQ-005
+  title: Start a new game
+  type: functional
+  priority: must
+  description: The system shall provide a "new game" control that is always available
+    and clears the board, with player 1 (X) always starting.
+  acceptance_criteria:
+  - id: REQ-005-AC1
+    text: Given a finished game, when the player activates "new game", then the board
+      is empty and the indicator reads "X's turn".
+  - id: REQ-005-AC2
+    text: Given a game still in progress, when the player activates "new game", then
+      the board is cleared immediately and the indicator reads "X's turn".
+  - id: REQ-005-AC3
+    text: Given a game in progress, when the player looks at the screen, then the
+      "new game" control is available at all times.
+  source: Q-002, Q-008
+- id: REQ-006
+  title: No history or persistence
+  type: functional
+  priority: must
+  description: The system shall not keep any per-game results, game history, or state
+    between games or browser sessions, other than the running page-session score defined
+    in REQ-008.
+  acceptance_criteria:
+  - id: REQ-006-AC1
+    text: Given several finished games, when a new game is started, then no per-game
+      results, history or scores from earlier games are shown; only the running score
+      of REQ-008 is kept.
+  - id: REQ-006-AC2
+    text: Given a game in progress, when the browser page is reloaded, then the board
+      comes up empty as a fresh game.
+  source: Q-001, developer message (C-001)
+- id: REQ-007
+  title: Runs locally in the browser
+  type: non-functional
+  priority: must
+  description: The system shall run locally in a web browser with no specific browser
+    or response-time requirements.
+  acceptance_criteria:
+  - id: REQ-007-AC1
+    text: Given the game files on a local machine, when the page is opened in a browser,
+      then the game is playable without a network connection to a server.
+  source: Q-005
+- id: REQ-008
+  title: Running score for the page session
+  type: functional
+  priority: must
+  description: The system shall display, while the page is open, how many games X
+    has won, how many games O has won, and how many games ended in a draw; the "new
+    game" control shall keep the score and reloading the page shall reset it to 0
+    wins for X, 0 wins for O and 0 draws.
+  acceptance_criteria:
+  - id: REQ-008-AC1
+    text: Given a freshly loaded page, when the board is displayed, then the score
+      shows 0 wins for X, 0 wins for O and 0 draws.
+  - id: REQ-008-AC2
+    text: Given a game in progress, when a move ends the game with X as the winner,
+      then the X win count increases by exactly one and the O win count and the draw
+      count are unchanged.
+  - id: REQ-008-AC3
+    text: Given a game in progress, when a move ends the game with O as the winner,
+      then the O win count increases by exactly one and the X win count and the draw
+      count are unchanged.
+  - id: REQ-008-AC4
+    text: Given a game in progress, when a move fills the board with no winner, then
+      the draw count increases by exactly one and both win counts are unchanged.
+  source: developer message (C-001)
+open_questions:
+- id: Q-001
+  question: Should the game keep any history or score between games or sessions?
+  why: Determines whether any data must be stored and whether persistence is a requirement
+    at all.
+  suggested_answers:
+  - No history at all — each new game starts fresh
+  - Show a running score for the current browser session (wins/draws), reset when
+    the page is reloaded
+  - Keep the score even after closing the browser (stored locally in the browser)
+  - Keep a full history of past games even after closing the browser
+  round: 1
+  status: answered
+  answer: No history at all — each new game starts fresh
+- id: Q-002
+  question: What exactly should 'start a new game' do?
+  why: Distinguishes resetting the board from clearing scores, and whether the move
+    order can change.
+  suggested_answers:
+  - Just clear the board; the same player always starts
+  - Clear the board and keep the score; the starting player alternates each game
+  - Clear the board and clear the score as well
+  - Clear the board and let players choose who starts
+  round: 1
+  status: answered
+  answer: Just clear the board; the same player always starts
+- id: Q-003
+  question: How do the two players make their moves?
+  why: The interface is not described; I need to know what interaction the acceptance
+    criteria should check.
+  suggested_answers:
+  - Click (or tap) an empty square on the board
+  - Click an empty square; keyboard input not needed
+  - Click, and also use the keyboard (e.g. number keys for the squares)
+  - Type a move like 'row column' into a text field
+  round: 1
+  status: answered
+  answer: Click (or tap) an empty square on the board
+- id: Q-004
+  question: What should happen when someone tries to play a square that is already
+    taken, or after the game has ended?
+  why: Defines the rules and limits the system must enforce, and what a test should
+    verify.
+  suggested_answers:
+  - Nothing happens; taken squares and finished games ignore further clicks
+  - Show a short message that the move is not allowed
+  - Taken squares are visually disabled once played
+  - Let players fix a misclick with an undo button
+  round: 1
+  status: answered
+  answer: Nothing happens; taken squares and finished games ignore further clicks
+- id: Q-005
+  question: Which browsers and devices must be supported, and is there a requirement
+    for how fast the game responds?
+  why: Gives concrete non-functional targets (compatibility, responsiveness) that
+    can be tested.
+  suggested_answers:
+  - Current Chrome, Firefox, Edge and Safari on desktop; response within 0.1 s, no
+    number of users requirement
+  - Desktop only, any modern browser; response within 0.5 s
+  - Desktop and mobile browsers (responsive layout); response within 0.1 s
+  - No specific browser or speed requirement — it just has to work locally
+  round: 1
+  status: answered
+  answer: No specific browser or speed requirement — it just has to work locally
+- id: Q-006
+  question: How are the two players distinguished on screen?
+  why: The turn indicator and result message must name the players somehow — this
+    decides the wording and whether any input field is needed.
+  suggested_answers:
+  - 'Fixed symbols: player 1 is X, player 2 is O; the indicator says ''X''s turn''
+    / ''O''s turn'''
+  - Players type their names before/while playing, and the indicator uses the names
+  - 'Neutral labels: ''Player 1'' and ''Player 2'''
+  round: 2
+  status: answered
+  answer: 'Fixed symbols: player 1 is X, player 2 is O; the indicator says ''X''s
+    turn'' / ''O''s turn'''
+- id: Q-007
+  question: After a win or a draw, what stays on screen until a new game is started?
+  why: Decides whether the final board position must remain visible together with
+    the result message.
+  suggested_answers:
+  - The completed board stays visible, with the result message next to it
+  - The board stays visible and the winning line (or draw) is highlighted
+  - The board is cleared and only the result message remains
+  round: 2
+  status: answered
+  answer: The board stays visible and the winning line (or draw) is highlighted
+- id: Q-008
+  question: Can a new game be started while a game is still in progress?
+  why: Determines whether the 'new game' control is always active or only appears
+    when a game has ended.
+  suggested_answers:
+  - Yes, 'new game' is always available and clears the board mid-game
+  - No, 'new game' is only available/active once the game has ended
+  - Yes, but it first asks for confirmation
+  round: 2
+  status: answered
+  answer: Yes, 'new game' is always available and clears the board mid-game

@@ -1,0 +1,13 @@
+@startuml
+title SC-08: Member cancels an own booking (UC-07)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "BookingController" as p_BookingController
+participant "BookingService" as p_BookingService
+participant "BookingRepository" as p_BookingRepository
+p_Member -> p_BookingController : cancelBooking(bookingId)
+p_BookingController -> p_BookingService : cancelBooking(memberId, bookingId)
+p_BookingService -> p_BookingRepository : findById(bookingId)
+p_BookingService -> p_BookingRepository : save(booking)
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+title Artefact flow P1 to P7 (each arrow: approved input → agent → proposal → developer approves)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam ArrowColor #555555
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+}
+left to right direction
+
+rectangle "Initial description\n(project.md)" as desc
+rectangle "Requirements\nREQ-001 + acceptance criteria\nrequirements.yaml" as req #E8F0FE
+rectangle "Design model + decisions\nuse cases · classes · contracts\nscenarios · activities\ncomponents · nodes\ndesign.json" as design #E8F0FE
+rectangle "UML diagrams\n(generated, PlantUML)" as uml
+rectangle "Code\nsrc/ with trace tags" as code #E8F0FE
+rectangle "Tests\ntests/ + last results" as tests #E8F0FE
+rectangle "Deployment\nDockerfile · compose\nrun.sh · smoke test" as deploy #E8F0FE
+rectangle "Trace graph\ntrace.json" as trace #FFF4D6
+rectangle "Change plan\n+ CHANGELOG.md" as change #FFF4D6
+
+desc --> req : P1 Requirements Analyst\n(asks, then drafts)
+req --> design : P2 Architect\nP3 Design Reviewer
+design --> uml : our code
+design --> code : P4 Developer\n(design only)
+req --> tests : P5 Test Engineer\n(+ design, code signatures)
+design --> tests
+code --> tests : run in Docker;\nBug Fixer on failures
+design --> deploy : P6 DevOps\n(deployment nodes)
+code --> deploy
+
+req ..> trace
+design ..> trace
+code ..> trace
+tests ..> trace
+deploy ..> trace
+trace --> change : P7 Consistency Keeper\n(impact → plan)
+change ..> req : step by step,\nto each artefact's agent
+code ..> design : drift: update design from code\nor change code to match
+@enduml

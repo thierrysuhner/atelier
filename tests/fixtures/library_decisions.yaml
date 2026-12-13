@@ -1,0 +1,20 @@
+# Hand-written example (step 9): the decisions behind library_design.json.
+decisions:
+  - id: D-001
+    topic: Technology stack
+    choice: Python with Flask and SQLite, a web interface
+    alternatives: [Command line in Python, TypeScript with Express]
+    rationale: Librarians and members use a browser; Python is fully supported by the environment; SQLite needs no server for a small library.
+    affected: [component:web, component:storage]
+  - id: D-002
+    topic: Separate Loan class
+    choice: A loan is its own class (Loan) with a due date and a return date, linking a Book and a Member
+    alternatives: [Fields on Book (borrower, due date)]
+    rationale: A book is lent many times; the history of loans, the due date (REQ-003-AC1) and the late fee on return (REQ-004-AC2) belong to one loan, not to the book. It also makes the loan limit per member (REQ-003-AC3) a simple count.
+    affected: [class:Loan, class:LoanService, UC-03, UC-04]
+  - id: D-003
+    topic: One repository for all data
+    choice: LibraryRepository stores books, members, and loans
+    alternatives: [One repository per class]
+    rationale: The library is small; one repository keeps the storage component simple.
+    affected: [class:LibraryRepository, component:storage]

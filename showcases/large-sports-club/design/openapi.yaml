@@ -1,0 +1,1229 @@
+openapi: 3.0.3
+info:
+  title: API
+  version: 1.0.0
+  description: 'Generated from design/design.json by the environment. Don''t edit:
+    change the design instead.'
+paths:
+  /:
+    get:
+      operationId: API_69
+      summary: Serves the single start page with the login block and all member and
+        admin sections.
+      tags:
+      - Web Front End
+      x-handler: IndexPage.render
+      x-use-cases:
+      - UC-01
+      - UC-02
+      - UC-03
+      - UC-04
+      - UC-05
+      - UC-06
+      - UC-07
+      - UC-08
+      - UC-09
+      - UC-10
+      - UC-11
+      - UC-12
+      - UC-13
+      - UC-14
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+  /login:
+    get:
+      operationId: API_34
+      summary: Shows the login page with the credential form.
+      tags:
+      - Web Front End
+      x-handler: AuthController.login
+      x-use-cases:
+      - UC-01
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+    post:
+      operationId: API_35
+      summary: Checks the submitted credentials and starts a session.
+      tags:
+      - Web Front End
+      x-handler: AuthController.login
+      x-use-cases:
+      - UC-01
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: email or password is empty
+        '401':
+          description: unknown email or wrong password
+  /password:
+    get:
+      operationId: API_36
+      summary: Shows the change-own-password form for the logged-in member.
+      tags:
+      - Web Front End
+      x-handler: AuthController.changePassword
+      x-use-cases:
+      - UC-03
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+    post:
+      operationId: API_37
+      summary: Changes the password of the logged-in member.
+      tags:
+      - Web Front End
+      x-handler: AuthController.changePassword
+      x-use-cases:
+      - UC-03
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                newPassword:
+                  type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                newPassword:
+                  type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: new password is empty
+        '401':
+          description: not logged in
+  /members:
+    get:
+      operationId: API_38
+      summary: Lists all members for the admin.
+      tags:
+      - Web Front End
+      x-handler: MemberAdminController.listMembers
+      x-use-cases:
+      - UC-02
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+    post:
+      operationId: API_40
+      summary: Creates a member account with an initial password.
+      tags:
+      - Web Front End
+      x-handler: MemberAdminController.createMember
+      x-use-cases:
+      - UC-02
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                initialPassword:
+                  type: string
+                adminFlag:
+                  type: boolean
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                initialPassword:
+                  type: string
+                adminFlag:
+                  type: boolean
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: name, email or initial password is empty
+        '409':
+          description: the email is already used
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /members/new:
+    get:
+      operationId: API_39
+      summary: Shows the form to create a member account.
+      tags:
+      - Web Front End
+      x-handler: MemberAdminController.createMember
+      x-use-cases:
+      - UC-02
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /members/{memberId}/edit:
+    get:
+      operationId: API_41
+      summary: Shows the edit form of one member.
+      tags:
+      - Web Front End
+      x-handler: MemberAdminController.updateMember
+      x-use-cases:
+      - UC-02
+      parameters:
+      - name: memberId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the member doesn't exist
+  /members/{memberId}:
+    post:
+      operationId: API_42
+      summary: Saves the edited data of a member.
+      tags:
+      - Web Front End
+      x-handler: MemberAdminController.updateMember
+      x-use-cases:
+      - UC-02
+      parameters:
+      - name: memberId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                adminFlag:
+                  type: boolean
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                adminFlag:
+                  type: boolean
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: name or email is empty
+        '409':
+          description: the email is already used
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the member doesn't exist
+  /members/{memberId}/admin:
+    post:
+      operationId: API_43
+      summary: Sets or clears the admin flag of a member.
+      tags:
+      - Web Front End
+      x-handler: MemberAdminController.setAdminFlag
+      x-use-cases:
+      - UC-02
+      parameters:
+      - name: memberId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adminFlag:
+                  type: boolean
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                adminFlag:
+                  type: boolean
+      responses:
+        '303':
+          description: Redirects to a page
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the member doesn't exist
+  /members/{memberId}/delete:
+    post:
+      operationId: API_44
+      summary: Deletes a member and cancels their future bookings.
+      tags:
+      - Web Front End
+      x-handler: MemberAdminController.deleteMember
+      x-use-cases:
+      - UC-02
+      parameters:
+      - name: memberId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the member doesn't exist
+  /teams/new:
+    get:
+      operationId: API_45
+      summary: Shows the form to create or edit a team with its players.
+      tags:
+      - Web Front End
+      x-handler: TeamCourtController.saveTeam
+      x-use-cases:
+      - UC-04
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /teams:
+    post:
+      operationId: API_46
+      summary: Creates or edits a team with sport and assigned players.
+      tags:
+      - Web Front End
+      x-handler: TeamCourtController.saveTeam
+      x-use-cases:
+      - UC-04
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                sport:
+                  type: string
+                playerIds:
+                  type: array
+                  items:
+                    type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                sport:
+                  type: string
+                playerIds:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: name or sport is empty
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /courts/new:
+    get:
+      operationId: API_47
+      summary: Shows the form to create or edit a court.
+      tags:
+      - Web Front End
+      x-handler: TeamCourtController.saveCourt
+      x-use-cases:
+      - UC-05
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /courts:
+    post:
+      operationId: API_48
+      summary: Creates or edits a court with exactly one sport.
+      tags:
+      - Web Front End
+      x-handler: TeamCourtController.saveCourt
+      x-use-cases:
+      - UC-05
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                sport:
+                  type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                sport:
+                  type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: name is empty or sport is not a single valid sport
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /api/courts:
+    get:
+      operationId: API_70
+      summary: Returns all courts as read-only JSON for the court picker and admin
+        court list.
+      tags:
+      - Web Front End
+      x-handler: TeamCourtController.listCourts
+      x-use-cases:
+      - UC-05
+      - UC-06
+      - UC-08
+      responses:
+        '200':
+          description: list[Court]
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Court'
+  /api/teams:
+    get:
+      operationId: API_71
+      summary: Returns all teams with their players as read-only JSON for team lists
+        and names.
+      tags:
+      - Web Front End
+      x-handler: TeamCourtController.listTeams
+      x-use-cases:
+      - UC-04
+      - UC-09
+      - UC-11
+      responses:
+        '200':
+          description: list[Team]
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Team'
+  /api/matches:
+    get:
+      operationId: API_72
+      summary: Returns all matches with team names, sport and status as read-only
+        JSON.
+      tags:
+      - Web Front End
+      x-handler: MatchAdminController.listMatches
+      x-use-cases:
+      - UC-09
+      - UC-10
+      - UC-11
+      responses:
+        '200':
+          description: list[dict]
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+  /api/bookings/mine:
+    get:
+      operationId: API_73
+      summary: Returns the logged-in member's own open bookings (court name, start,
+        end) as read-only JSON.
+      tags:
+      - Web Front End
+      x-handler: BookingController.listMyBookings
+      x-use-cases:
+      - UC-07
+      responses:
+        '200':
+          description: list[dict]
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '403':
+          description: not logged in
+  /bookings/new:
+    get:
+      operationId: API_49
+      summary: Shows the court-booking page with free 60-minute slots.
+      tags:
+      - Web Front End
+      x-handler: BookingController.bookCourt
+      x-use-cases:
+      - UC-06
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+  /bookings:
+    post:
+      operationId: API_50
+      summary: Books a free 60-minute court slot for the logged-in member.
+      tags:
+      - Web Front End
+      x-handler: BookingController.bookCourt
+      x-use-cases:
+      - UC-06
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                courtId:
+                  type: string
+                start:
+                  type: string
+                  format: date-time
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                courtId:
+                  type: string
+                start:
+                  type: string
+                  format: date-time
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: start is not a valid slot time
+        '409':
+          description: the slot is not available
+        '401':
+          description: not logged in
+  /bookings/{bookingId}/cancel:
+    post:
+      operationId: API_51
+      summary: Cancels one of the logged-in member's future bookings.
+      tags:
+      - Web Front End
+      x-handler: BookingController.cancelBooking
+      x-use-cases:
+      - UC-07
+      parameters:
+      - name: bookingId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '401':
+          description: not logged in
+        '403':
+          description: the booking belongs to another member
+        '404':
+          description: the booking doesn't exist
+        '409':
+          description: the booking is already cancelled or has started
+  /matches/new:
+    get:
+      operationId: API_52
+      summary: Shows the form to schedule a club match.
+      tags:
+      - Web Front End
+      x-handler: MatchAdminController.scheduleMatch
+      x-use-cases:
+      - UC-09
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /matches:
+    post:
+      operationId: API_53
+      summary: Creates a scheduled club match on a court.
+      tags:
+      - Web Front End
+      x-handler: MatchAdminController.scheduleMatch
+      x-use-cases:
+      - UC-09
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                dateTime:
+                  type: string
+                  format: date-time
+                sport:
+                  type: string
+                homeTeamId:
+                  type: string
+                awayTeamId:
+                  type: string
+                courtId:
+                  type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                dateTime:
+                  type: string
+                  format: date-time
+                sport:
+                  type: string
+                homeTeamId:
+                  type: string
+                awayTeamId:
+                  type: string
+                courtId:
+                  type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: dateTime or sport is invalid, or home and away team are the
+            same
+        '404':
+          description: the home team, away team or court doesn't exist
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /matches/{matchId}/booking:
+    get:
+      operationId: API_54
+      summary: Shows the form to book a court for a club match.
+      tags:
+      - Web Front End
+      x-handler: BookingController.bookCourtForMatch
+      x-use-cases:
+      - UC-08
+      parameters:
+      - name: matchId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the match doesn't exist
+    post:
+      operationId: API_55
+      summary: Books a court slot for a club match on behalf of the club.
+      tags:
+      - Web Front End
+      x-handler: BookingController.bookCourtForMatch
+      x-use-cases:
+      - UC-08
+      parameters:
+      - name: matchId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                courtId:
+                  type: string
+                start:
+                  type: string
+                  format: date-time
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                courtId:
+                  type: string
+                start:
+                  type: string
+                  format: date-time
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: start is not a valid slot time
+        '404':
+          description: the match or court doesn't exist
+        '409':
+          description: the slot is not available
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /matches/{matchId}/start:
+    post:
+      operationId: API_56
+      summary: Starts scoring a scheduled match as referee.
+      tags:
+      - Web Front End
+      x-handler: ScoreController.startMatch
+      x-use-cases:
+      - UC-10
+      parameters:
+      - name: matchId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '201':
+          description: MatchScore
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchScore'
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the match doesn't exist
+        '409':
+          description: the match is already in progress or finished
+  /matches/{matchId}/points:
+    post:
+      operationId: API_57
+      summary: Enters one point for the given side of a match in progress.
+      tags:
+      - Web Front End
+      x-handler: ScoreController.enterPoint
+      x-use-cases:
+      - UC-10
+      parameters:
+      - name: matchId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                side:
+                  type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                side:
+                  type: string
+      responses:
+        '201':
+          description: MatchScore
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchScore'
+        '400':
+          description: side is neither home nor away
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the match doesn't exist
+        '409':
+          description: the match is not in progress
+  /matches/{matchId}/undo:
+    post:
+      operationId: API_58
+      summary: Undoes the last score entry of a match.
+      tags:
+      - Web Front End
+      x-handler: ScoreController.undoLastEntry
+      x-use-cases:
+      - UC-10
+      parameters:
+      - name: matchId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '201':
+          description: MatchScore
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchScore'
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the match doesn't exist
+        '409':
+          description: there is no entry to undo
+  /matches/{matchId}/result:
+    post:
+      operationId: API_59
+      summary: Corrects the result of a finished match as admin.
+      tags:
+      - Web Front End
+      x-handler: ScoreController.correctResult
+      x-use-cases:
+      - UC-10
+      parameters:
+      - name: matchId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                correctedResult:
+                  type: object
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                correctedResult:
+                  type: object
+      responses:
+        '201':
+          description: MatchScore
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchScore'
+        '400':
+          description: the corrected result is not valid for the sport
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the match doesn't exist
+        '409':
+          description: the match is not finished
+  /scoreboard:
+    get:
+      operationId: API_60
+      summary: Shows the public live scoreboard page that polls the JSON endpoint.
+      tags:
+      - Web Front End
+      x-handler: ScoreboardController.getScoreboard
+      x-use-cases:
+      - UC-11
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+  /api/scoreboard:
+    get:
+      operationId: API_61
+      summary: Returns live and finished scores as JSON for the polling scoreboard.
+      tags:
+      - Web Front End
+      x-handler: ScoreboardController.getScoreboard
+      x-use-cases:
+      - UC-11
+      responses:
+        '200':
+          description: dict
+          content:
+            application/json:
+              schema:
+                type: object
+  /fees/schedule:
+    get:
+      operationId: API_62
+      summary: Shows the form to set the club-wide yearly fee.
+      tags:
+      - Web Front End
+      x-handler: FeeController.setYearlyFee
+      x-use-cases:
+      - UC-12
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+    post:
+      operationId: API_63
+      summary: Sets the club-wide fee amount for a year and applies it to that year's
+        fee records.
+      tags:
+      - Web Front End
+      x-handler: FeeController.setYearlyFee
+      x-use-cases:
+      - UC-12
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                year:
+                  type: integer
+                amount:
+                  type: number
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                year:
+                  type: integer
+                amount:
+                  type: number
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: year is invalid or amount is negative
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /fees/{memberId}/{year}:
+    get:
+      operationId: API_64
+      summary: Shows a member's fee record for a year.
+      tags:
+      - Web Front End
+      x-handler: FeeController.getFeeRecord
+      x-use-cases:
+      - UC-12
+      parameters:
+      - name: memberId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: year
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the member or fee record doesn't exist
+  /fees/{memberId}/{year}/paid:
+    post:
+      operationId: API_65
+      summary: Marks a member's fee for a year as paid.
+      tags:
+      - Web Front End
+      x-handler: FeeController.markPaid
+      x-use-cases:
+      - UC-12
+      parameters:
+      - name: memberId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: year
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: year is invalid
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the member or fee record doesn't exist
+  /reminders:
+    get:
+      operationId: API_66
+      summary: Shows the list of written overdue-fee reminders to the board.
+      tags:
+      - Web Front End
+      x-handler: ReminderController.getReminders
+      x-use-cases:
+      - UC-13
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /backup:
+    get:
+      operationId: API_67
+      summary: Shows the form to restore stored data from a backup.
+      tags:
+      - Web Front End
+      x-handler: BackupController.restore
+      x-use-cases:
+      - UC-14
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+  /backup/restore:
+    post:
+      operationId: API_68
+      summary: Restores the stored data from the chosen daily backup.
+      tags:
+      - Web Front End
+      x-handler: BackupController.restore
+      x-use-cases:
+      - UC-14
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                backupPath:
+                  type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                backupPath:
+                  type: string
+      responses:
+        '303':
+          description: Redirects to a page
+        '400':
+          description: backup path is empty
+        '401':
+          description: not logged in
+        '403':
+          description: not an admin
+        '404':
+          description: the backup doesn't exist
+components:
+  schemas:
+    Court:
+      type: object
+      properties:
+        name:
+          type: string
+        sport:
+          type: string
+    MatchScore:
+      type: object
+      properties:
+        matchId:
+          type: string
+        sport:
+          type: string
+        status:
+          type: string
+        winnerSide:
+          type: string
+        points:
+          type: array
+          items:
+            type: integer
+        games:
+          type: array
+          items:
+            type: integer
+        finishedSets:
+          type: array
+          items:
+            type: array
+            items:
+              type: integer
+        finishedGames:
+          type: array
+          items:
+            type: array
+            items:
+              type: integer
+        history:
+          type: array
+          items:
+            type: object
+    Team:
+      type: object
+      properties:
+        name:
+          type: string
+        sport:
+          type: string
+        playerIds:
+          type: array
+          items:
+            type: string
+        playerNames:
+          type: array
+          items:
+            type: string

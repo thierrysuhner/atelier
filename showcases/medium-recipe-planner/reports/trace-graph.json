@@ -1,0 +1,5015 @@
+{
+ "nodes": {
+  "ACT-01": {
+   "kind": "activity",
+   "label": "Build the weekly shopping list"
+  },
+  "ACT-02": {
+   "kind": "activity",
+   "label": "Plan a recipe into a slot"
+  },
+  "ACT-03": {
+   "kind": "activity",
+   "label": "Open a page of the app without login"
+  },
+  "API-01": {
+   "kind": "endpoint",
+   "label": "GET /api/recipes"
+  },
+  "API-02": {
+   "kind": "endpoint",
+   "label": "POST /api/recipes"
+  },
+  "API-03": {
+   "kind": "endpoint",
+   "label": "GET /api/recipes/{recipe_id}"
+  },
+  "API-04": {
+   "kind": "endpoint",
+   "label": "PUT /api/recipes/{recipe_id}"
+  },
+  "API-05": {
+   "kind": "endpoint",
+   "label": "DELETE /api/recipes/{recipe_id}"
+  },
+  "API-06": {
+   "kind": "endpoint",
+   "label": "GET /api/weeks/{week_start}/plan"
+  },
+  "API-07": {
+   "kind": "endpoint",
+   "label": "PUT /api/weeks/{week_start}/plan/{day}/{slot}"
+  },
+  "API-08": {
+   "kind": "endpoint",
+   "label": "GET /api/weeks/{week_start}/shopping-list"
+  },
+  "API-09": {
+   "kind": "endpoint",
+   "label": "POST /api/weeks/{week_start}/shopping-list/items"
+  },
+  "API-10": {
+   "kind": "endpoint",
+   "label": "DELETE /api/weeks/{week_start}/shopping-list/items/{item_id}"
+  },
+  "REQ-001": {
+   "kind": "requirement",
+   "label": "Store recipes with ingredients and steps"
+  },
+  "REQ-001-AC1": {
+   "kind": "criterion",
+   "label": "Given the recipe form, When the user saves a recipe with a title, 4 servings, 5 ingredients and 3 steps, Then the recipe appears in the recipe list with exactly those ingredients and steps."
+  },
+  "REQ-001-AC2": {
+   "kind": "criterion",
+   "label": "Given a saved recipe, When the user opens its detail view, Then every ingredient is shown with its name, amount and unit, and the steps are shown in the order they were entered."
+  },
+  "REQ-001-AC3": {
+   "kind": "criterion",
+   "label": "Given a saved recipe, When the app is restarted and the recipe is opened again, Then title, servings, ingredients and steps are unchanged."
+  },
+  "REQ-002": {
+   "kind": "requirement",
+   "label": "Edit an existing recipe"
+  },
+  "REQ-002-AC1": {
+   "kind": "criterion",
+   "label": "Given an existing recipe with 4 servings, When the user changes the servings to 6 and saves, Then the recipe list and the recipe detail view show 6 servings."
+  },
+  "REQ-002-AC2": {
+   "kind": "criterion",
+   "label": "Given an existing recipe, When the user adds an ingredient, removes a step and saves, Then reopening the recipe shows the changed ingredient list and step list."
+  },
+  "REQ-002-AC3": {
+   "kind": "criterion",
+   "label": "Given an edited recipe, When the app is restarted, Then the recipe still shows the edited values."
+  },
+  "REQ-003": {
+   "kind": "requirement",
+   "label": "Delete a recipe, blocked while it is planned"
+  },
+  "REQ-003-AC1": {
+   "kind": "criterion",
+   "label": "Given a recipe that is not used in any week's plan, When the user deletes it, Then it no longer appears in the recipe list."
+  },
+  "REQ-003-AC2": {
+   "kind": "criterion",
+   "label": "Given a recipe that is planned in any week, When the user tries to delete it, Then the deletion is refused and a message states that the recipe is still used in a plan."
+  },
+  "REQ-003-AC3": {
+   "kind": "criterion",
+   "label": "Given a recipe whose plan entries have all been removed, When the user deletes it, Then the deletion succeeds."
+  },
+  "REQ-004": {
+   "kind": "requirement",
+   "label": "Weekly meal plan with breakfast, lunch and dinner"
+  },
+  "REQ-004-AC1": {
+   "kind": "criterion",
+   "label": "Given a week view, When it is displayed, Then it shows 7 days, each with exactly the slots breakfast, lunch and dinner."
+  },
+  "REQ-004-AC2": {
+   "kind": "criterion",
+   "label": "Given an empty dinner slot, When the user assigns the recipe \"Pasta\" to it, Then that slot displays \"Pasta\"."
+  },
+  "REQ-004-AC3": {
+   "kind": "criterion",
+   "label": "Given a week with several filled slots, When the app is restarted, Then all plan entries are still in their original day and slot."
+  },
+  "REQ-005": {
+   "kind": "requirement",
+   "label": "Navigate to any week"
+  },
+  "REQ-005-AC1": {
+   "kind": "criterion",
+   "label": "Given the plan of the current week, When the user navigates forward one week, Then the plan of the following week is shown."
+  },
+  "REQ-005-AC2": {
+   "kind": "criterion",
+   "label": "Given the plan of any week, When the user navigates backward one week, Then the plan of the preceding week is shown."
+  },
+  "REQ-005-AC3": {
+   "kind": "criterion",
+   "label": "Given a week far in the past or future that has no entries, When the user navigates to it, Then the empty plan for that week is shown and recipes can be assigned to it."
+  },
+  "REQ-006": {
+   "kind": "requirement",
+   "label": "Scale portions per plan entry"
+  },
+  "REQ-006-AC1": {
+   "kind": "criterion",
+   "label": "Given a recipe with 4 servings containing 200 g of rice, When it is planned with 6 servings, Then the shopping list contains 300 g of rice for that week."
+  },
+  "REQ-006-AC2": {
+   "kind": "criterion",
+   "label": "Given a plan entry with 6 servings, When the user changes it to 2 servings, Then the shopping list amounts for that recipe change accordingly."
+  },
+  "REQ-006-AC3": {
+   "kind": "criterion",
+   "label": "Given a recipe planned with the same servings number that the recipe stores, When the shopping list is generated, Then its amounts equal the recipe's amounts."
+  },
+  "REQ-006-AC4": {
+   "kind": "criterion",
+   "label": "Given a recipe planned with a different servings number, When the recipe is opened in the recipe list, Then the recipe's own stored amounts are unchanged."
+  },
+  "REQ-007": {
+   "kind": "requirement",
+   "label": "Weekly shopping list aggregates ingredients"
+  },
+  "REQ-007-AC1": {
+   "kind": "criterion",
+   "label": "Given a week with two planned recipes that both contain the ingredient \"  Flour \" in grams with 200 g and 300 g, When the shopping list is opened, Then it shows a single line for flour with 500 g."
+  },
+  "REQ-007-AC2": {
+   "kind": "criterion",
+   "label": "Given a week where the same ingredient appears once in grams and once in cups, When the shopping list is opened, Then it shows two separate lines, one per unit, each with its own summed amount."
+  },
+  "REQ-007-AC3": {
+   "kind": "criterion",
+   "label": "Given a week with three recipes planned, When the shopping list is opened, Then it contains exactly the aggregated ingredients of those three recipes."
+  },
+  "REQ-007-AC4": {
+   "kind": "criterion",
+   "label": "Given a week with no planned recipes, When the shopping list is opened, Then it contains no aggregated ingredient lines."
+  },
+  "REQ-007-AC5": {
+   "kind": "criterion",
+   "label": "Given one recipe with 200 \"g\" of flour and another with 300 \" G \" of flour, When the shopping list of a week containing both is opened, Then a single line shows 500 for that ingredient."
+  },
+  "REQ-007-AC6": {
+   "kind": "criterion",
+   "label": "Given one recipe with the unit \"g\" and another with the unit \"grams\" for the same ingredient, When the shopping list is opened, Then two separate lines are shown."
+  },
+  "REQ-008": {
+   "kind": "requirement",
+   "label": "Manually added shopping list items per week"
+  },
+  "REQ-008-AC1": {
+   "kind": "criterion",
+   "label": "Given the shopping list of a week, When the user adds the item \"Paper towels\", Then the item appears on that week's list and on no other week's list."
+  },
+  "REQ-008-AC2": {
+   "kind": "criterion",
+   "label": "Given a manual item on a week's list, When the user adds, changes or removes planned recipes of that week, Then the manual item is still on the list."
+  },
+  "REQ-008-AC3": {
+   "kind": "criterion",
+   "label": "Given a manual item, When the user deletes it by hand and the app is restarted, Then it is still absent from the list."
+  },
+  "REQ-009": {
+   "kind": "requirement",
+   "label": "Data survives an app restart"
+  },
+  "REQ-009-AC1": {
+   "kind": "criterion",
+   "label": "Given 100 recipes, 3 planned weeks and 10 manual shopping-list items, When the app is stopped and started again, Then all 100 recipes, all plan entries and all 10 manual items are present and unchanged."
+  },
+  "REQ-009-AC2": {
+   "kind": "criterion",
+   "label": "Given data created in the app, When the server process is restarted without warning, Then no saved recipe or plan entry is lost."
+  },
+  "REQ-010": {
+   "kind": "requirement",
+   "label": "No login, one shared household"
+  },
+  "REQ-010-AC1": {
+   "kind": "criterion",
+   "label": "Given a user opening any page of the app, When the page loads, Then no login, account creation or password prompt appears."
+  },
+  "REQ-010-AC2": {
+   "kind": "criterion",
+   "label": "Given a recipe created in one browser session, When a second browser session opens the recipe list, Then the same recipe is listed."
+  },
+  "REQ-011": {
+   "kind": "requirement",
+   "label": "Page loads under one second"
+  },
+  "REQ-011-AC1": {
+   "kind": "criterion",
+   "label": "Given 100 stored recipes, When a user opens the recipe list, Then the page is fully rendered within 1 second."
+  },
+  "REQ-011-AC2": {
+   "kind": "criterion",
+   "label": "Given a week with all 21 meal slots filled, When a user opens that week's shopping list, Then it is fully rendered within 1 second."
+  },
+  "REQ-011-AC3": {
+   "kind": "criterion",
+   "label": "Given 2 users loading pages at the same time, When both request the week plan, Then each response is rendered within 1 second."
+  },
+  "REQ-012": {
+   "kind": "requirement",
+   "label": "Usable through a web browser"
+  },
+  "REQ-012-AC1": {
+   "kind": "criterion",
+   "label": "Given a standard web browser, When the user opens the app's URL, Then the week plan, recipe list and shopping list are reachable without installing extra software."
+  },
+  "REQ-012-AC2": {
+   "kind": "criterion",
+   "label": "Given the app open in a browser, When the user creates a recipe, plans it and opens the shopping list, Then all three steps are completed through web pages only."
+  },
+  "REQ-013": {
+   "kind": "requirement",
+   "label": "Week starts on Monday"
+  },
+  "REQ-013-AC1": {
+   "kind": "criterion",
+   "label": "Given the week view, When it is displayed, Then the days are ordered Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday."
+  },
+  "REQ-013-AC2": {
+   "kind": "criterion",
+   "label": "Given a recipe assigned to a Sunday slot, When the user navigates one week forward and then one week backward, Then that recipe is shown again in the Sunday slot of the original week and never in the Monday slot of the next week."
+  },
+  "REQ-013-AC3": {
+   "kind": "criterion",
+   "label": "Given recipes planned on the Monday through the Sunday of a week, When that week's shopping list is opened, Then exactly those recipes' ingredients are included, and no recipe planned on the neighbouring Sunday or Monday is included."
+  },
+  "REQ-014": {
+   "kind": "requirement",
+   "label": "Ingredient units are free text"
+  },
+  "REQ-014-AC1": {
+   "kind": "criterion",
+   "label": "Given the ingredient form, When the user enters the amount 2 and the unit \"handful\" and saves the recipe, Then the ingredient is stored and displayed with the unit \"handful\"."
+  },
+  "REQ-014-AC2": {
+   "kind": "criterion",
+   "label": "Given a saved ingredient with the unit \"g\", When the user edits the unit to \"grams\" and saves, Then the recipe shows the unit \"grams\" and the app accepted the change without offering only predefined units."
+  },
+  "REQ-015": {
+   "kind": "requirement",
+   "label": "Scaled amounts rounded to at most two decimals"
+  },
+  "REQ-015-AC1": {
+   "kind": "criterion",
+   "label": "Given a recipe with 3 servings containing 200 g of rice, When it is planned with 2 servings and the week's shopping list is opened, Then the rice line shows 133.33 g."
+  },
+  "REQ-015-AC2": {
+   "kind": "criterion",
+   "label": "Given a recipe with 4 servings containing 200 g of rice, When it is planned with 6 servings, Then the shopping list shows 300 g with no decimal places."
+  },
+  "REQ-015-AC3": {
+   "kind": "criterion",
+   "label": "Given any week's shopping list with scaled amounts, When it is displayed, Then no amount on the list shows more than 2 decimal places."
+  },
+  "REQ-016": {
+   "kind": "requirement",
+   "label": "One recipe per meal slot"
+  },
+  "REQ-016-AC1": {
+   "kind": "criterion",
+   "label": "Given a week plan with all 21 slots filled, When the week is displayed, Then each slot shows exactly one recipe."
+  },
+  "REQ-016-AC2": {
+   "kind": "criterion",
+   "label": "Given a dinner slot holding the recipe \"Pasta\", When the plan is saved and reopened, Then that slot holds only \"Pasta\" and no second recipe."
+  },
+  "REQ-016-AC3": {
+   "kind": "criterion",
+   "label": "Given a week in which each slot holds one recipe, When the shopping list is opened, Then it contains the ingredients of exactly 21 plan entries at most, one per slot."
+  },
+  "REQ-016-AC4": {
+   "kind": "criterion",
+   "label": "Given a dinner slot holding the recipe \"Pasta\", When the user assigns the recipe \"Soup\" to that slot, Then the slot shows only \"Soup\"."
+  },
+  "REQ-016-AC5": {
+   "kind": "criterion",
+   "label": "Given a dinner slot where \"Pasta\" was replaced by \"Soup\", When that week's shopping list is opened, Then it contains Soup's ingredients and none of Pasta's ingredients."
+  },
+  "REQ-017": {
+   "kind": "requirement",
+   "label": "No ticking off on the shopping list"
+  },
+  "REQ-017-AC1": {
+   "kind": "criterion",
+   "label": "Given a week's shopping list with aggregated and manual items, When it is displayed, Then no item shows a checkbox, strike-through control or other tick control."
+  },
+  "REQ-017-AC2": {
+   "kind": "criterion",
+   "label": "Given a shopping list item, When the user clicks or taps the item, Then its state does not change, no item is marked as bought and no data is stored."
+  },
+  "REQ-017-AC3": {
+   "kind": "criterion",
+   "label": "Given a week's shopping list, When the user adds a manual item and deletes another manual item, Then both changes succeed and are shown on the list, while no item is marked as bought."
+  },
+  "SC-01": {
+   "kind": "scenario",
+   "label": "Open the page and create a recipe"
+  },
+  "SC-02": {
+   "kind": "scenario",
+   "label": "Edit a recipe"
+  },
+  "SC-03": {
+   "kind": "scenario",
+   "label": "Delete a recipe that is still planned"
+  },
+  "SC-04": {
+   "kind": "scenario",
+   "label": "Assign a recipe to a dinner slot"
+  },
+  "SC-05": {
+   "kind": "scenario",
+   "label": "Navigate to the following week and back"
+  },
+  "SC-06": {
+   "kind": "scenario",
+   "label": "Open the shopping list of a week"
+  },
+  "SC-07": {
+   "kind": "scenario",
+   "label": "Add and delete a manual shopping-list item"
+  },
+  "SC-08": {
+   "kind": "scenario",
+   "label": "Empty a meal slot and delete its recipe afterwards"
+  },
+  "SC-09": {
+   "kind": "scenario",
+   "label": "Change the servings of a plan entry"
+  },
+  "SC-10": {
+   "kind": "scenario",
+   "label": "Open the app page at / without login"
+  },
+  "UC-01": {
+   "kind": "use_case",
+   "label": "Create a recipe"
+  },
+  "UC-02": {
+   "kind": "use_case",
+   "label": "Edit a recipe"
+  },
+  "UC-03": {
+   "kind": "use_case",
+   "label": "Delete a recipe"
+  },
+  "UC-04": {
+   "kind": "use_case",
+   "label": "Plan meals for a week"
+  },
+  "UC-05": {
+   "kind": "use_case",
+   "label": "Navigate between weeks"
+  },
+  "UC-06": {
+   "kind": "use_case",
+   "label": "View the weekly shopping list"
+  },
+  "UC-07": {
+   "kind": "use_case",
+   "label": "Manage manual shopping-list items"
+  },
+  "class:ApiController": {
+   "kind": "class",
+   "label": "ApiController"
+  },
+  "class:Database": {
+   "kind": "class",
+   "label": "Database"
+  },
+  "class:Ingredient": {
+   "kind": "class",
+   "label": "Ingredient"
+  },
+  "class:IngredientAggregator": {
+   "kind": "class",
+   "label": "IngredientAggregator"
+  },
+  "class:ManualItem": {
+   "kind": "class",
+   "label": "ManualItem"
+  },
+  "class:ManualItemRepository": {
+   "kind": "class",
+   "label": "ManualItemRepository"
+  },
+  "class:PlanEntry": {
+   "kind": "class",
+   "label": "PlanEntry"
+  },
+  "class:PlanRepository": {
+   "kind": "class",
+   "label": "PlanRepository"
+  },
+  "class:PlanService": {
+   "kind": "class",
+   "label": "PlanService"
+  },
+  "class:Recipe": {
+   "kind": "class",
+   "label": "Recipe"
+  },
+  "class:RecipeRepository": {
+   "kind": "class",
+   "label": "RecipeRepository"
+  },
+  "class:RecipeService": {
+   "kind": "class",
+   "label": "RecipeService"
+  },
+  "class:ShoppingLine": {
+   "kind": "class",
+   "label": "ShoppingLine"
+  },
+  "class:ShoppingList": {
+   "kind": "class",
+   "label": "ShoppingList"
+  },
+  "class:ShoppingListService": {
+   "kind": "class",
+   "label": "ShoppingListService"
+  },
+  "class:Step": {
+   "kind": "class",
+   "label": "Step"
+  },
+  "class:WeekCalendar": {
+   "kind": "class",
+   "label": "WeekCalendar"
+  },
+  "class:WeekPlan": {
+   "kind": "class",
+   "label": "WeekPlan"
+  },
+  "component:core": {
+   "kind": "component",
+   "label": "core"
+  },
+  "component:storage": {
+   "kind": "component",
+   "label": "storage"
+  },
+  "component:web": {
+   "kind": "component",
+   "label": "web"
+  },
+  "deploy:Household web server": {
+   "kind": "deploy",
+   "label": "Household web server"
+  },
+  "file:src/api_controller.py": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:102": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:118": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:126": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:140": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:150": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:179": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:217": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:226": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:248": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:259": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:88": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/api_controller.py:94": {
+   "kind": "file",
+   "label": "src/api_controller.py"
+  },
+  "file:src/database.py": {
+   "kind": "file",
+   "label": "src/database.py"
+  },
+  "file:src/database.py:61": {
+   "kind": "file",
+   "label": "src/database.py"
+  },
+  "file:src/database.py:74": {
+   "kind": "file",
+   "label": "src/database.py"
+  },
+  "file:src/ingredient.py": {
+   "kind": "file",
+   "label": "src/ingredient.py"
+  },
+  "file:src/ingredient_aggregator.py": {
+   "kind": "file",
+   "label": "src/ingredient_aggregator.py"
+  },
+  "file:src/ingredient_aggregator.py:13": {
+   "kind": "file",
+   "label": "src/ingredient_aggregator.py"
+  },
+  "file:src/manual_item.py": {
+   "kind": "file",
+   "label": "src/manual_item.py"
+  },
+  "file:src/manual_item_repository.py": {
+   "kind": "file",
+   "label": "src/manual_item_repository.py"
+  },
+  "file:src/manual_item_repository.py:18": {
+   "kind": "file",
+   "label": "src/manual_item_repository.py"
+  },
+  "file:src/manual_item_repository.py:29": {
+   "kind": "file",
+   "label": "src/manual_item_repository.py"
+  },
+  "file:src/manual_item_repository.py:42": {
+   "kind": "file",
+   "label": "src/manual_item_repository.py"
+  },
+  "file:src/plan_entry.py": {
+   "kind": "file",
+   "label": "src/plan_entry.py"
+  },
+  "file:src/plan_repository.py": {
+   "kind": "file",
+   "label": "src/plan_repository.py"
+  },
+  "file:src/plan_repository.py:109": {
+   "kind": "file",
+   "label": "src/plan_repository.py"
+  },
+  "file:src/plan_repository.py:18": {
+   "kind": "file",
+   "label": "src/plan_repository.py"
+  },
+  "file:src/plan_repository.py:47": {
+   "kind": "file",
+   "label": "src/plan_repository.py"
+  },
+  "file:src/plan_repository.py:68": {
+   "kind": "file",
+   "label": "src/plan_repository.py"
+  },
+  "file:src/plan_repository.py:77": {
+   "kind": "file",
+   "label": "src/plan_repository.py"
+  },
+  "file:src/plan_service.py": {
+   "kind": "file",
+   "label": "src/plan_service.py"
+  },
+  "file:src/plan_service.py:29": {
+   "kind": "file",
+   "label": "src/plan_service.py"
+  },
+  "file:src/plan_service.py:45": {
+   "kind": "file",
+   "label": "src/plan_service.py"
+  },
+  "file:src/plan_service.py:70": {
+   "kind": "file",
+   "label": "src/plan_service.py"
+  },
+  "file:src/plan_service.py:83": {
+   "kind": "file",
+   "label": "src/plan_service.py"
+  },
+  "file:src/recipe.py": {
+   "kind": "file",
+   "label": "src/recipe.py"
+  },
+  "file:src/recipe.py:26": {
+   "kind": "file",
+   "label": "src/recipe.py"
+  },
+  "file:src/recipe_repository.py": {
+   "kind": "file",
+   "label": "src/recipe_repository.py"
+  },
+  "file:src/recipe_repository.py:111": {
+   "kind": "file",
+   "label": "src/recipe_repository.py"
+  },
+  "file:src/recipe_repository.py:130": {
+   "kind": "file",
+   "label": "src/recipe_repository.py"
+  },
+  "file:src/recipe_repository.py:32": {
+   "kind": "file",
+   "label": "src/recipe_repository.py"
+  },
+  "file:src/recipe_repository.py:44": {
+   "kind": "file",
+   "label": "src/recipe_repository.py"
+  },
+  "file:src/recipe_repository.py:81": {
+   "kind": "file",
+   "label": "src/recipe_repository.py"
+  },
+  "file:src/recipe_service.py": {
+   "kind": "file",
+   "label": "src/recipe_service.py"
+  },
+  "file:src/recipe_service.py:33": {
+   "kind": "file",
+   "label": "src/recipe_service.py"
+  },
+  "file:src/recipe_service.py:52": {
+   "kind": "file",
+   "label": "src/recipe_service.py"
+  },
+  "file:src/recipe_service.py:76": {
+   "kind": "file",
+   "label": "src/recipe_service.py"
+  },
+  "file:src/recipe_service.py:87": {
+   "kind": "file",
+   "label": "src/recipe_service.py"
+  },
+  "file:src/recipe_service.py:91": {
+   "kind": "file",
+   "label": "src/recipe_service.py"
+  },
+  "file:src/shopping_line.py": {
+   "kind": "file",
+   "label": "src/shopping_line.py"
+  },
+  "file:src/shopping_list.py": {
+   "kind": "file",
+   "label": "src/shopping_list.py"
+  },
+  "file:src/shopping_list_service.py": {
+   "kind": "file",
+   "label": "src/shopping_list_service.py"
+  },
+  "file:src/shopping_list_service.py:29": {
+   "kind": "file",
+   "label": "src/shopping_list_service.py"
+  },
+  "file:src/shopping_list_service.py:46": {
+   "kind": "file",
+   "label": "src/shopping_list_service.py"
+  },
+  "file:src/shopping_list_service.py:51": {
+   "kind": "file",
+   "label": "src/shopping_list_service.py"
+  },
+  "file:src/step.py": {
+   "kind": "file",
+   "label": "src/step.py"
+  },
+  "file:src/week_calendar.py": {
+   "kind": "file",
+   "label": "src/week_calendar.py"
+  },
+  "file:src/week_calendar.py:25": {
+   "kind": "file",
+   "label": "src/week_calendar.py"
+  },
+  "file:src/week_calendar.py:29": {
+   "kind": "file",
+   "label": "src/week_calendar.py"
+  },
+  "file:src/week_calendar.py:34": {
+   "kind": "file",
+   "label": "src/week_calendar.py"
+  },
+  "file:src/week_calendar.py:38": {
+   "kind": "file",
+   "label": "src/week_calendar.py"
+  },
+  "file:src/week_plan.py": {
+   "kind": "file",
+   "label": "src/week_plan.py"
+  },
+  "method:ApiController.add_manual_item": {
+   "kind": "method",
+   "label": "ApiController.add_manual_item"
+  },
+  "method:ApiController.assign_recipe": {
+   "kind": "method",
+   "label": "ApiController.assign_recipe"
+  },
+  "method:ApiController.clear_slot": {
+   "kind": "method",
+   "label": "ApiController.clear_slot"
+  },
+  "method:ApiController.create_recipe": {
+   "kind": "method",
+   "label": "ApiController.create_recipe"
+  },
+  "method:ApiController.delete_manual_item": {
+   "kind": "method",
+   "label": "ApiController.delete_manual_item"
+  },
+  "method:ApiController.delete_recipe": {
+   "kind": "method",
+   "label": "ApiController.delete_recipe"
+  },
+  "method:ApiController.get_recipe": {
+   "kind": "method",
+   "label": "ApiController.get_recipe"
+  },
+  "method:ApiController.get_shopping_list": {
+   "kind": "method",
+   "label": "ApiController.get_shopping_list"
+  },
+  "method:ApiController.get_week_plan": {
+   "kind": "method",
+   "label": "ApiController.get_week_plan"
+  },
+  "method:ApiController.index_page": {
+   "kind": "method",
+   "label": "ApiController.index_page"
+  },
+  "method:ApiController.list_recipes": {
+   "kind": "method",
+   "label": "ApiController.list_recipes"
+  },
+  "method:ApiController.update_recipe": {
+   "kind": "method",
+   "label": "ApiController.update_recipe"
+  },
+  "method:Database.connection": {
+   "kind": "method",
+   "label": "Database.connection"
+  },
+  "method:Database.initialize": {
+   "kind": "method",
+   "label": "Database.initialize"
+  },
+  "method:IngredientAggregator.aggregate": {
+   "kind": "method",
+   "label": "IngredientAggregator.aggregate"
+  },
+  "method:ManualItemRepository.add": {
+   "kind": "method",
+   "label": "ManualItemRepository.add"
+  },
+  "method:ManualItemRepository.delete": {
+   "kind": "method",
+   "label": "ManualItemRepository.delete"
+  },
+  "method:ManualItemRepository.find_by_week": {
+   "kind": "method",
+   "label": "ManualItemRepository.find_by_week"
+  },
+  "method:PlanRepository.delete_entry": {
+   "kind": "method",
+   "label": "PlanRepository.delete_entry"
+  },
+  "method:PlanRepository.find_by_week": {
+   "kind": "method",
+   "label": "PlanRepository.find_by_week"
+  },
+  "method:PlanRepository.is_recipe_planned": {
+   "kind": "method",
+   "label": "PlanRepository.is_recipe_planned"
+  },
+  "method:PlanRepository.update_servings": {
+   "kind": "method",
+   "label": "PlanRepository.update_servings"
+  },
+  "method:PlanRepository.upsert_entry": {
+   "kind": "method",
+   "label": "PlanRepository.upsert_entry"
+  },
+  "method:PlanService.assign_recipe": {
+   "kind": "method",
+   "label": "PlanService.assign_recipe"
+  },
+  "method:PlanService.clear_slot": {
+   "kind": "method",
+   "label": "PlanService.clear_slot"
+  },
+  "method:PlanService.get_week": {
+   "kind": "method",
+   "label": "PlanService.get_week"
+  },
+  "method:PlanService.set_servings": {
+   "kind": "method",
+   "label": "PlanService.set_servings"
+  },
+  "method:Recipe.scaled_ingredients": {
+   "kind": "method",
+   "label": "Recipe.scaled_ingredients"
+  },
+  "method:RecipeRepository.delete": {
+   "kind": "method",
+   "label": "RecipeRepository.delete"
+  },
+  "method:RecipeRepository.find_all": {
+   "kind": "method",
+   "label": "RecipeRepository.find_all"
+  },
+  "method:RecipeRepository.find_by_id": {
+   "kind": "method",
+   "label": "RecipeRepository.find_by_id"
+  },
+  "method:RecipeRepository.save": {
+   "kind": "method",
+   "label": "RecipeRepository.save"
+  },
+  "method:RecipeRepository.update": {
+   "kind": "method",
+   "label": "RecipeRepository.update"
+  },
+  "method:RecipeService.create_recipe": {
+   "kind": "method",
+   "label": "RecipeService.create_recipe"
+  },
+  "method:RecipeService.delete_recipe": {
+   "kind": "method",
+   "label": "RecipeService.delete_recipe"
+  },
+  "method:RecipeService.get_recipe": {
+   "kind": "method",
+   "label": "RecipeService.get_recipe"
+  },
+  "method:RecipeService.list_recipes": {
+   "kind": "method",
+   "label": "RecipeService.list_recipes"
+  },
+  "method:RecipeService.update_recipe": {
+   "kind": "method",
+   "label": "RecipeService.update_recipe"
+  },
+  "method:ShoppingListService.add_manual_item": {
+   "kind": "method",
+   "label": "ShoppingListService.add_manual_item"
+  },
+  "method:ShoppingListService.delete_manual_item": {
+   "kind": "method",
+   "label": "ShoppingListService.delete_manual_item"
+  },
+  "method:ShoppingListService.get_shopping_list": {
+   "kind": "method",
+   "label": "ShoppingListService.get_shopping_list"
+  },
+  "method:WeekCalendar.days": {
+   "kind": "method",
+   "label": "WeekCalendar.days"
+  },
+  "method:WeekCalendar.next_week": {
+   "kind": "method",
+   "label": "WeekCalendar.next_week"
+  },
+  "method:WeekCalendar.previous_week": {
+   "kind": "method",
+   "label": "WeekCalendar.previous_week"
+  },
+  "method:WeekCalendar.week_start_of": {
+   "kind": "method",
+   "label": "WeekCalendar.week_start_of"
+  },
+  "test:tests/system/test_system_uc01.py::test_system_uc01_blank_title_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc01_blank_title_is_rejected"
+  },
+  "test:tests/system/test_system_uc01.py::test_system_uc01_created_recipe_appears_in_list_with_its_ingredients_and_steps": {
+   "kind": "test",
+   "label": "test_system_uc01_created_recipe_appears_in_list_with_its_ingredients_and_steps"
+  },
+  "test:tests/system/test_system_uc01.py::test_system_uc01_detail_view_shows_every_ingredient_and_steps_in_order": {
+   "kind": "test",
+   "label": "test_system_uc01_detail_view_shows_every_ingredient_and_steps_in_order"
+  },
+  "test:tests/system/test_system_uc01.py::test_system_uc01_empty_title_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc01_empty_title_is_rejected"
+  },
+  "test:tests/system/test_system_uc01.py::test_system_uc01_malformed_body_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc01_malformed_body_is_rejected"
+  },
+  "test:tests/system/test_system_uc01.py::test_system_uc01_non_positive_servings_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc01_non_positive_servings_is_rejected"
+  },
+  "test:tests/system/test_system_uc01.py::test_system_uc01_recipe_is_listed_for_another_visitor_without_login": {
+   "kind": "test",
+   "label": "test_system_uc01_recipe_is_listed_for_another_visitor_without_login"
+  },
+  "test:tests/system/test_system_uc02.py::test_system_uc02_added_ingredient_and_removed_step_are_saved": {
+   "kind": "test",
+   "label": "test_system_uc02_added_ingredient_and_removed_step_are_saved"
+  },
+  "test:tests/system/test_system_uc02.py::test_system_uc02_changed_servings_show_in_list_and_detail": {
+   "kind": "test",
+   "label": "test_system_uc02_changed_servings_show_in_list_and_detail"
+  },
+  "test:tests/system/test_system_uc02.py::test_system_uc02_editing_an_unknown_recipe_returns_404": {
+   "kind": "test",
+   "label": "test_system_uc02_editing_an_unknown_recipe_returns_404"
+  },
+  "test:tests/system/test_system_uc02.py::test_system_uc02_empty_title_on_edit_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc02_empty_title_on_edit_is_rejected"
+  },
+  "test:tests/system/test_system_uc02.py::test_system_uc02_malformed_edit_body_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc02_malformed_edit_body_is_rejected"
+  },
+  "test:tests/system/test_system_uc02.py::test_system_uc02_non_positive_servings_on_edit_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc02_non_positive_servings_on_edit_is_rejected"
+  },
+  "test:tests/system/test_system_uc02.py::test_system_uc02_unit_can_be_changed_to_any_text": {
+   "kind": "test",
+   "label": "test_system_uc02_unit_can_be_changed_to_any_text"
+  },
+  "test:tests/system/test_system_uc03.py::test_system_uc03_clearing_one_of_two_plan_entries_still_blocks_deletion": {
+   "kind": "test",
+   "label": "test_system_uc03_clearing_one_of_two_plan_entries_still_blocks_deletion"
+  },
+  "test:tests/system/test_system_uc03.py::test_system_uc03_delete_after_all_plan_entries_removed_succeeds": {
+   "kind": "test",
+   "label": "test_system_uc03_delete_after_all_plan_entries_removed_succeeds"
+  },
+  "test:tests/system/test_system_uc03.py::test_system_uc03_delete_recipe_planned_in_a_distant_week_is_refused": {
+   "kind": "test",
+   "label": "test_system_uc03_delete_recipe_planned_in_a_distant_week_is_refused"
+  },
+  "test:tests/system/test_system_uc03.py::test_system_uc03_delete_recipe_planned_in_a_week_is_refused": {
+   "kind": "test",
+   "label": "test_system_uc03_delete_recipe_planned_in_a_week_is_refused"
+  },
+  "test:tests/system/test_system_uc03.py::test_system_uc03_delete_unknown_recipe_returns_404": {
+   "kind": "test",
+   "label": "test_system_uc03_delete_unknown_recipe_returns_404"
+  },
+  "test:tests/system/test_system_uc03.py::test_system_uc03_delete_unplanned_recipe_removes_it_from_list": {
+   "kind": "test",
+   "label": "test_system_uc03_delete_unplanned_recipe_removes_it_from_list"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_a_filled_slot_holds_only_the_newly_assigned_recipe": {
+   "kind": "test",
+   "label": "test_system_uc04_a_filled_slot_holds_only_the_newly_assigned_recipe"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_a_recipe_shows_it_in_the_slot": {
+   "kind": "test",
+   "label": "test_system_uc04_assigning_a_recipe_shows_it_in_the_slot"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_an_unknown_recipe_returns_404": {
+   "kind": "test",
+   "label": "test_system_uc04_assigning_an_unknown_recipe_returns_404"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_to_an_unknown_day_returns_400": {
+   "kind": "test",
+   "label": "test_system_uc04_assigning_to_an_unknown_day_returns_400"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_to_an_unknown_slot_returns_400": {
+   "kind": "test",
+   "label": "test_system_uc04_assigning_to_an_unknown_slot_returns_400"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_changing_servings_of_an_empty_slot_is_refused": {
+   "kind": "test",
+   "label": "test_system_uc04_changing_servings_of_an_empty_slot_is_refused"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_malformed_slot_body_is_refused": {
+   "kind": "test",
+   "label": "test_system_uc04_malformed_slot_body_is_refused"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_non_positive_servings_on_a_slot_is_refused": {
+   "kind": "test",
+   "label": "test_system_uc04_non_positive_servings_on_a_slot_is_refused"
+  },
+  "test:tests/system/test_system_uc04.py::test_system_uc04_seven_days_hold_breakfast_lunch_and_dinner": {
+   "kind": "test",
+   "label": "test_system_uc04_seven_days_hold_breakfast_lunch_and_dinner"
+  },
+  "test:tests/system/test_system_uc05.py::test_system_uc05_date_inside_a_week_names_the_whole_week": {
+   "kind": "test",
+   "label": "test_system_uc05_date_inside_a_week_names_the_whole_week"
+  },
+  "test:tests/system/test_system_uc05.py::test_system_uc05_empty_week_in_the_past_and_future_shows_and_takes_entries": {
+   "kind": "test",
+   "label": "test_system_uc05_empty_week_in_the_past_and_future_shows_and_takes_entries"
+  },
+  "test:tests/system/test_system_uc05.py::test_system_uc05_plan_names_the_neighbouring_week_mondays": {
+   "kind": "test",
+   "label": "test_system_uc05_plan_names_the_neighbouring_week_mondays"
+  },
+  "test:tests/system/test_system_uc05.py::test_system_uc05_sunday_entry_stays_in_its_own_week_after_navigation": {
+   "kind": "test",
+   "label": "test_system_uc05_sunday_entry_stays_in_its_own_week_after_navigation"
+  },
+  "test:tests/system/test_system_uc05.py::test_system_uc05_week_start_that_is_not_a_date_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc05_week_start_that_is_not_a_date_is_rejected"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_amounts_follow_the_servings_of_the_plan_entry": {
+   "kind": "test",
+   "label": "test_system_uc06_amounts_follow_the_servings_of_the_plan_entry"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_date_inside_a_week_gives_that_weeks_shopping_list": {
+   "kind": "test",
+   "label": "test_system_uc06_date_inside_a_week_gives_that_weeks_shopping_list"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_empty_week_has_no_aggregated_lines": {
+   "kind": "test",
+   "label": "test_system_uc06_empty_week_has_no_aggregated_lines"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_g_and_grams_stay_two_separate_lines": {
+   "kind": "test",
+   "label": "test_system_uc06_g_and_grams_stay_two_separate_lines"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_recipe_keeps_its_own_amounts_when_planned_scaled": {
+   "kind": "test",
+   "label": "test_system_uc06_recipe_keeps_its_own_amounts_when_planned_scaled"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_replaced_recipe_only_contributes_the_new_recipe": {
+   "kind": "test",
+   "label": "test_system_uc06_replaced_recipe_only_contributes_the_new_recipe"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_same_ingredient_is_summed_case_and_space_insensitively": {
+   "kind": "test",
+   "label": "test_system_uc06_same_ingredient_is_summed_case_and_space_insensitively"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_scaled_amounts_are_rounded_to_two_decimals": {
+   "kind": "test",
+   "label": "test_system_uc06_scaled_amounts_are_rounded_to_two_decimals"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_shopping_list_items_carry_no_tick_off_state": {
+   "kind": "test",
+   "label": "test_system_uc06_shopping_list_items_carry_no_tick_off_state"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_three_planned_recipes_give_exactly_their_ingredients": {
+   "kind": "test",
+   "label": "test_system_uc06_three_planned_recipes_give_exactly_their_ingredients"
+  },
+  "test:tests/system/test_system_uc06.py::test_system_uc06_week_start_that_is_not_a_date_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc06_week_start_that_is_not_a_date_is_rejected"
+  },
+  "test:tests/system/test_system_uc07.py::test_system_uc07_deleting_an_unknown_manual_item_returns_404": {
+   "kind": "test",
+   "label": "test_system_uc07_deleting_an_unknown_manual_item_returns_404"
+  },
+  "test:tests/system/test_system_uc07.py::test_system_uc07_empty_manual_item_text_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc07_empty_manual_item_text_is_rejected"
+  },
+  "test:tests/system/test_system_uc07.py::test_system_uc07_malformed_manual_item_body_is_rejected": {
+   "kind": "test",
+   "label": "test_system_uc07_malformed_manual_item_body_is_rejected"
+  },
+  "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_belongs_to_one_week_only": {
+   "kind": "test",
+   "label": "test_system_uc07_manual_item_belongs_to_one_week_only"
+  },
+  "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_is_deleted_by_hand": {
+   "kind": "test",
+   "label": "test_system_uc07_manual_item_is_deleted_by_hand"
+  },
+  "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_needs_a_week_start_that_is_a_date": {
+   "kind": "test",
+   "label": "test_system_uc07_manual_item_needs_a_week_start_that_is_a_date"
+  },
+  "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_of_a_date_inside_a_week_lands_on_that_week": {
+   "kind": "test",
+   "label": "test_system_uc07_manual_item_of_a_date_inside_a_week_lands_on_that_week"
+  },
+  "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_survives_plan_changes": {
+   "kind": "test",
+   "label": "test_system_uc07_manual_item_survives_plan_changes"
+  },
+  "test:tests/test_performance.py::test_uc01_recipe_list_renders_under_one_second": {
+   "kind": "test",
+   "label": "test_uc01_recipe_list_renders_under_one_second"
+  },
+  "test:tests/test_performance.py::test_uc05_two_users_load_week_plan_under_one_second": {
+   "kind": "test",
+   "label": "test_uc05_two_users_load_week_plan_under_one_second"
+  },
+  "test:tests/test_performance.py::test_uc06_shopping_list_renders_under_one_second": {
+   "kind": "test",
+   "label": "test_uc06_shopping_list_renders_under_one_second"
+  },
+  "test:tests/test_persistence.py::test_uc01_data_survives_unexpected_restart": {
+   "kind": "test",
+   "label": "test_uc01_data_survives_unexpected_restart"
+  },
+  "test:tests/test_persistence.py::test_uc01_full_dataset_survives_restart": {
+   "kind": "test",
+   "label": "test_uc01_full_dataset_survives_restart"
+  },
+  "test:tests/test_persistence.py::test_uc01_recipe_shared_between_sessions": {
+   "kind": "test",
+   "label": "test_uc01_recipe_shared_between_sessions"
+  },
+  "test:tests/test_plan.py::test_uc04_all_slots_hold_exactly_one_recipe": {
+   "kind": "test",
+   "label": "test_uc04_all_slots_hold_exactly_one_recipe"
+  },
+  "test:tests/test_plan.py::test_uc04_assign_recipe_to_empty_dinner_slot": {
+   "kind": "test",
+   "label": "test_uc04_assign_recipe_to_empty_dinner_slot"
+  },
+  "test:tests/test_plan.py::test_uc04_assigning_another_recipe_replaces_the_slot": {
+   "kind": "test",
+   "label": "test_uc04_assigning_another_recipe_replaces_the_slot"
+  },
+  "test:tests/test_plan.py::test_uc04_dinner_slot_keeps_only_pasta_after_reopen": {
+   "kind": "test",
+   "label": "test_uc04_dinner_slot_keeps_only_pasta_after_reopen"
+  },
+  "test:tests/test_plan.py::test_uc04_plan_entries_survive_restart": {
+   "kind": "test",
+   "label": "test_uc04_plan_entries_survive_restart"
+  },
+  "test:tests/test_plan.py::test_uc04_week_days_are_monday_to_sunday": {
+   "kind": "test",
+   "label": "test_uc04_week_days_are_monday_to_sunday"
+  },
+  "test:tests/test_plan.py::test_uc04_week_shows_seven_days_with_three_slots": {
+   "kind": "test",
+   "label": "test_uc04_week_shows_seven_days_with_three_slots"
+  },
+  "test:tests/test_plan.py::test_uc05_far_future_empty_week_is_usable": {
+   "kind": "test",
+   "label": "test_uc05_far_future_empty_week_is_usable"
+  },
+  "test:tests/test_plan.py::test_uc05_navigate_backward_one_week": {
+   "kind": "test",
+   "label": "test_uc05_navigate_backward_one_week"
+  },
+  "test:tests/test_plan.py::test_uc05_navigate_forward_one_week": {
+   "kind": "test",
+   "label": "test_uc05_navigate_forward_one_week"
+  },
+  "test:tests/test_plan.py::test_uc05_sunday_entry_stays_in_original_week": {
+   "kind": "test",
+   "label": "test_uc05_sunday_entry_stays_in_original_week"
+  },
+  "test:tests/test_plan.py::test_uc06_replaced_recipe_leaves_shopping_list": {
+   "kind": "test",
+   "label": "test_uc06_replaced_recipe_leaves_shopping_list"
+  },
+  "test:tests/test_plan.py::test_uc06_shopping_list_has_at_most_one_entry_per_slot": {
+   "kind": "test",
+   "label": "test_uc06_shopping_list_has_at_most_one_entry_per_slot"
+  },
+  "test:tests/test_plan.py::test_uc06_shopping_list_uses_only_this_weeks_days": {
+   "kind": "test",
+   "label": "test_uc06_shopping_list_uses_only_this_weeks_days"
+  },
+  "test:tests/test_properties.py::test_uc03_is_recipe_planned_follows_the_entries_of_any_week": {
+   "kind": "test",
+   "label": "test_uc03_is_recipe_planned_follows_the_entries_of_any_week"
+  },
+  "test:tests/test_properties.py::test_uc04_assign_recipe_replaces_the_entry_of_a_filled_slot": {
+   "kind": "test",
+   "label": "test_uc04_assign_recipe_replaces_the_entry_of_a_filled_slot"
+  },
+  "test:tests/test_properties.py::test_uc04_database_enforces_one_entry_per_slot": {
+   "kind": "test",
+   "label": "test_uc04_database_enforces_one_entry_per_slot"
+  },
+  "test:tests/test_properties.py::test_uc04_find_by_week_returns_at_most_21_entries": {
+   "kind": "test",
+   "label": "test_uc04_find_by_week_returns_at_most_21_entries"
+  },
+  "test:tests/test_properties.py::test_uc04_get_week_never_reports_two_entries_in_one_slot": {
+   "kind": "test",
+   "label": "test_uc04_get_week_never_reports_two_entries_in_one_slot"
+  },
+  "test:tests/test_properties.py::test_uc04_upsert_entry_uses_the_slot_as_unique_key": {
+   "kind": "test",
+   "label": "test_uc04_upsert_entry_uses_the_slot_as_unique_key"
+  },
+  "test:tests/test_properties.py::test_uc04_week_start_of_always_returns_the_monday_of_that_week": {
+   "kind": "test",
+   "label": "test_uc04_week_start_of_always_returns_the_monday_of_that_week"
+  },
+  "test:tests/test_properties.py::test_uc06_shopping_list_scales_and_aggregates_every_entry": {
+   "kind": "test",
+   "label": "test_uc06_shopping_list_scales_and_aggregates_every_entry"
+  },
+  "test:tests/test_properties.py::test_uc07_delete_manual_item_never_touches_another_week": {
+   "kind": "test",
+   "label": "test_uc07_delete_manual_item_never_touches_another_week"
+  },
+  "test:tests/test_recipes.py::test_uc01_create_recipe_appears_in_list": {
+   "kind": "test",
+   "label": "test_uc01_create_recipe_appears_in_list"
+  },
+  "test:tests/test_recipes.py::test_uc01_free_text_unit_is_stored_and_displayed": {
+   "kind": "test",
+   "label": "test_uc01_free_text_unit_is_stored_and_displayed"
+  },
+  "test:tests/test_recipes.py::test_uc01_recipe_detail_shows_ingredients_and_ordered_steps": {
+   "kind": "test",
+   "label": "test_uc01_recipe_detail_shows_ingredients_and_ordered_steps"
+  },
+  "test:tests/test_recipes.py::test_uc01_recipe_survives_restart": {
+   "kind": "test",
+   "label": "test_uc01_recipe_survives_restart"
+  },
+  "test:tests/test_recipes.py::test_uc02_add_ingredient_and_remove_step": {
+   "kind": "test",
+   "label": "test_uc02_add_ingredient_and_remove_step"
+  },
+  "test:tests/test_recipes.py::test_uc02_change_servings_shows_in_list_and_detail": {
+   "kind": "test",
+   "label": "test_uc02_change_servings_shows_in_list_and_detail"
+  },
+  "test:tests/test_recipes.py::test_uc02_edit_survives_restart": {
+   "kind": "test",
+   "label": "test_uc02_edit_survives_restart"
+  },
+  "test:tests/test_recipes.py::test_uc02_free_text_unit_can_be_edited": {
+   "kind": "test",
+   "label": "test_uc02_free_text_unit_can_be_edited"
+  },
+  "test:tests/test_recipes.py::test_uc03_delete_after_plan_entries_removed": {
+   "kind": "test",
+   "label": "test_uc03_delete_after_plan_entries_removed"
+  },
+  "test:tests/test_recipes.py::test_uc03_delete_planned_recipe_is_refused": {
+   "kind": "test",
+   "label": "test_uc03_delete_planned_recipe_is_refused"
+  },
+  "test:tests/test_recipes.py::test_uc03_delete_unplanned_recipe": {
+   "kind": "test",
+   "label": "test_uc03_delete_unplanned_recipe"
+  },
+  "test:tests/test_scenarios.py::test_sc01_create_recipe_then_list": {
+   "kind": "test",
+   "label": "test_sc01_create_recipe_then_list"
+  },
+  "test:tests/test_scenarios.py::test_sc02_get_then_update_recipe": {
+   "kind": "test",
+   "label": "test_sc02_get_then_update_recipe"
+  },
+  "test:tests/test_scenarios.py::test_sc03_delete_planned_recipe_is_refused": {
+   "kind": "test",
+   "label": "test_sc03_delete_planned_recipe_is_refused"
+  },
+  "test:tests/test_scenarios.py::test_sc04_assign_recipe_to_dinner_slot": {
+   "kind": "test",
+   "label": "test_sc04_assign_recipe_to_dinner_slot"
+  },
+  "test:tests/test_scenarios.py::test_sc05_navigate_forward_and_back": {
+   "kind": "test",
+   "label": "test_sc05_navigate_forward_and_back"
+  },
+  "test:tests/test_scenarios.py::test_sc06_open_shopping_list": {
+   "kind": "test",
+   "label": "test_sc06_open_shopping_list"
+  },
+  "test:tests/test_scenarios.py::test_sc07_add_and_delete_manual_item": {
+   "kind": "test",
+   "label": "test_sc07_add_and_delete_manual_item"
+  },
+  "test:tests/test_scenarios.py::test_sc08_clear_slot_then_delete_recipe": {
+   "kind": "test",
+   "label": "test_sc08_clear_slot_then_delete_recipe"
+  },
+  "test:tests/test_scenarios.py::test_sc09_change_servings_of_plan_entry": {
+   "kind": "test",
+   "label": "test_sc09_change_servings_of_plan_entry"
+  },
+  "test:tests/test_scenarios.py::test_sc10_open_app_page_without_login": {
+   "kind": "test",
+   "label": "test_sc10_open_app_page_without_login"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_aggregates_same_ingredient_and_unit": {
+   "kind": "test",
+   "label": "test_uc06_aggregates_same_ingredient_and_unit"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_changing_servings_changes_shopping_amounts": {
+   "kind": "test",
+   "label": "test_uc06_changing_servings_changes_shopping_amounts"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_empty_week_has_no_ingredient_lines": {
+   "kind": "test",
+   "label": "test_uc06_empty_week_has_no_ingredient_lines"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_g_and_grams_are_different_units": {
+   "kind": "test",
+   "label": "test_uc06_g_and_grams_are_different_units"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_no_amount_has_more_than_two_decimals": {
+   "kind": "test",
+   "label": "test_uc06_no_amount_has_more_than_two_decimals"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_plan_entry_scales_ingredient_amounts": {
+   "kind": "test",
+   "label": "test_uc06_plan_entry_scales_ingredient_amounts"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_same_ingredient_different_units_stay_separate": {
+   "kind": "test",
+   "label": "test_uc06_same_ingredient_different_units_stay_separate"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_same_servings_keeps_recipe_amounts": {
+   "kind": "test",
+   "label": "test_uc06_same_servings_keeps_recipe_amounts"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_scaled_amount_rounded_to_two_decimals": {
+   "kind": "test",
+   "label": "test_uc06_scaled_amount_rounded_to_two_decimals"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_scaling_does_not_change_stored_recipe": {
+   "kind": "test",
+   "label": "test_uc06_scaling_does_not_change_stored_recipe"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_shopping_list_contains_exactly_three_recipes": {
+   "kind": "test",
+   "label": "test_uc06_shopping_list_contains_exactly_three_recipes"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_shopping_list_items_have_no_tick_state": {
+   "kind": "test",
+   "label": "test_uc06_shopping_list_items_have_no_tick_state"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_unit_matching_is_case_insensitive": {
+   "kind": "test",
+   "label": "test_uc06_unit_matching_is_case_insensitive"
+  },
+  "test:tests/test_shopping_list.py::test_uc06_whole_amount_has_no_decimals": {
+   "kind": "test",
+   "label": "test_uc06_whole_amount_has_no_decimals"
+  },
+  "test:tests/test_shopping_list.py::test_uc07_deleted_manual_item_stays_deleted_after_restart": {
+   "kind": "test",
+   "label": "test_uc07_deleted_manual_item_stays_deleted_after_restart"
+  },
+  "test:tests/test_shopping_list.py::test_uc07_manual_item_only_on_its_own_week": {
+   "kind": "test",
+   "label": "test_uc07_manual_item_only_on_its_own_week"
+  },
+  "test:tests/test_shopping_list.py::test_uc07_manual_item_survives_plan_changes": {
+   "kind": "test",
+   "label": "test_uc07_manual_item_survives_plan_changes"
+  },
+  "test:tests/test_shopping_list_week_start.py::test_uc06_empty_week_shopping_list_normalises_a_date_inside_the_week": {
+   "kind": "test",
+   "label": "test_uc06_empty_week_shopping_list_normalises_a_date_inside_the_week"
+  },
+  "test:tests/test_shopping_list_week_start.py::test_uc06_empty_week_shopping_list_reports_its_monday": {
+   "kind": "test",
+   "label": "test_uc06_empty_week_shopping_list_reports_its_monday"
+  },
+  "test:tests/test_shopping_list_week_start.py::test_uc06_get_shopping_list_sets_monday_for_a_date_inside_an_empty_week": {
+   "kind": "test",
+   "label": "test_uc06_get_shopping_list_sets_monday_for_a_date_inside_an_empty_week"
+  },
+  "test:tests/test_shopping_list_week_start.py::test_uc06_get_shopping_list_sets_week_start_for_an_empty_week": {
+   "kind": "test",
+   "label": "test_uc06_get_shopping_list_sets_week_start_for_an_empty_week"
+  },
+  "test:tests/test_shopping_list_week_start.py::test_uc07_manual_item_on_an_empty_week_keeps_the_week_and_its_item": {
+   "kind": "test",
+   "label": "test_uc07_manual_item_on_an_empty_week_keeps_the_week_and_its_item"
+  },
+  "test:tests/test_web.py::test_uc01_app_features_reachable_in_browser": {
+   "kind": "test",
+   "label": "test_uc01_app_features_reachable_in_browser"
+  },
+  "test:tests/test_web.py::test_uc01_create_plan_and_shopping_list_via_web": {
+   "kind": "test",
+   "label": "test_uc01_create_plan_and_shopping_list_via_web"
+  },
+  "test:tests/test_web.py::test_uc01_no_login_required_to_open_pages": {
+   "kind": "test",
+   "label": "test_uc01_no_login_required_to_open_pages"
+  },
+  "test:tests/test_web.py::test_uc06_clicking_item_does_not_change_state": {
+   "kind": "test",
+   "label": "test_uc06_clicking_item_does_not_change_state"
+  },
+  "test:tests/test_web.py::test_uc06_shopping_list_has_no_tick_controls": {
+   "kind": "test",
+   "label": "test_uc06_shopping_list_has_no_tick_controls"
+  },
+  "test:tests/test_web.py::test_uc07_add_and_delete_manual_items_without_ticking": {
+   "kind": "test",
+   "label": "test_uc07_add_and_delete_manual_items_without_ticking"
+  }
+ },
+ "edges": [
+  [
+   "ACT-01",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "ACT-02",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "ACT-03",
+   "UC-05",
+   "realizes"
+  ],
+  [
+   "API-01",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "API-01",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-01",
+   "method:ApiController.list_recipes",
+   "uses"
+  ],
+  [
+   "API-02",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "API-02",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-02",
+   "method:ApiController.create_recipe",
+   "uses"
+  ],
+  [
+   "API-03",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "API-03",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-03",
+   "method:ApiController.get_recipe",
+   "uses"
+  ],
+  [
+   "API-04",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "API-04",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-04",
+   "method:ApiController.update_recipe",
+   "uses"
+  ],
+  [
+   "API-05",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "API-05",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-05",
+   "method:ApiController.delete_recipe",
+   "uses"
+  ],
+  [
+   "API-06",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "API-06",
+   "UC-05",
+   "realizes"
+  ],
+  [
+   "API-06",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-06",
+   "method:ApiController.get_week_plan",
+   "uses"
+  ],
+  [
+   "API-07",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "API-07",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-07",
+   "method:ApiController.assign_recipe",
+   "uses"
+  ],
+  [
+   "API-08",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "API-08",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-08",
+   "method:ApiController.get_shopping_list",
+   "uses"
+  ],
+  [
+   "API-09",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "API-09",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-09",
+   "method:ApiController.add_manual_item",
+   "uses"
+  ],
+  [
+   "API-10",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "API-10",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "API-10",
+   "method:ApiController.delete_manual_item",
+   "uses"
+  ],
+  [
+   "REQ-001-AC1",
+   "REQ-001",
+   "part_of"
+  ],
+  [
+   "REQ-001-AC1",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_created_recipe_appears_in_list_with_its_ingredients_and_steps",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC1",
+   "test:tests/test_recipes.py::test_uc01_create_recipe_appears_in_list",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC1",
+   "test:tests/test_scenarios.py::test_sc01_create_recipe_then_list",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC2",
+   "REQ-001",
+   "part_of"
+  ],
+  [
+   "REQ-001-AC2",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_detail_view_shows_every_ingredient_and_steps_in_order",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC2",
+   "test:tests/test_recipes.py::test_uc01_recipe_detail_shows_ingredients_and_ordered_steps",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC3",
+   "REQ-001",
+   "part_of"
+  ],
+  [
+   "REQ-001-AC3",
+   "test:tests/test_recipes.py::test_uc01_recipe_survives_restart",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "REQ-002",
+   "part_of"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_changed_servings_show_in_list_and_detail",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/test_recipes.py::test_uc02_change_servings_shows_in_list_and_detail",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/test_scenarios.py::test_sc02_get_then_update_recipe",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC2",
+   "REQ-002",
+   "part_of"
+  ],
+  [
+   "REQ-002-AC2",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_added_ingredient_and_removed_step_are_saved",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC2",
+   "test:tests/test_recipes.py::test_uc02_add_ingredient_and_remove_step",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC3",
+   "REQ-002",
+   "part_of"
+  ],
+  [
+   "REQ-002-AC3",
+   "test:tests/test_recipes.py::test_uc02_edit_survives_restart",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC1",
+   "REQ-003",
+   "part_of"
+  ],
+  [
+   "REQ-003-AC1",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_unplanned_recipe_removes_it_from_list",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC1",
+   "test:tests/test_recipes.py::test_uc03_delete_unplanned_recipe",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "REQ-003",
+   "part_of"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_clearing_one_of_two_plan_entries_still_blocks_deletion",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_recipe_planned_in_a_distant_week_is_refused",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_recipe_planned_in_a_week_is_refused",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/test_properties.py::test_uc03_is_recipe_planned_follows_the_entries_of_any_week",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/test_recipes.py::test_uc03_delete_planned_recipe_is_refused",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/test_scenarios.py::test_sc03_delete_planned_recipe_is_refused",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC3",
+   "REQ-003",
+   "part_of"
+  ],
+  [
+   "REQ-003-AC3",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_after_all_plan_entries_removed_succeeds",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC3",
+   "test:tests/test_properties.py::test_uc03_is_recipe_planned_follows_the_entries_of_any_week",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC3",
+   "test:tests/test_recipes.py::test_uc03_delete_after_plan_entries_removed",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC3",
+   "test:tests/test_scenarios.py::test_sc08_clear_slot_then_delete_recipe",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC1",
+   "REQ-004",
+   "part_of"
+  ],
+  [
+   "REQ-004-AC1",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_seven_days_hold_breakfast_lunch_and_dinner",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC1",
+   "test:tests/test_plan.py::test_uc04_week_shows_seven_days_with_three_slots",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC1",
+   "test:tests/test_properties.py::test_uc04_get_week_never_reports_two_entries_in_one_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC2",
+   "REQ-004",
+   "part_of"
+  ],
+  [
+   "REQ-004-AC2",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_a_recipe_shows_it_in_the_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC2",
+   "test:tests/test_plan.py::test_uc04_assign_recipe_to_empty_dinner_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC2",
+   "test:tests/test_properties.py::test_uc04_assign_recipe_replaces_the_entry_of_a_filled_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC2",
+   "test:tests/test_scenarios.py::test_sc04_assign_recipe_to_dinner_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC3",
+   "REQ-004",
+   "part_of"
+  ],
+  [
+   "REQ-004-AC3",
+   "test:tests/test_plan.py::test_uc04_plan_entries_survive_restart",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC3",
+   "test:tests/test_properties.py::test_uc04_get_week_never_reports_two_entries_in_one_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC3",
+   "test:tests/test_properties.py::test_uc04_upsert_entry_uses_the_slot_as_unique_key",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "REQ-005",
+   "part_of"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_plan_names_the_neighbouring_week_mondays",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_sunday_entry_stays_in_its_own_week_after_navigation",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/test_plan.py::test_uc05_navigate_forward_one_week",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/test_properties.py::test_uc04_get_week_never_reports_two_entries_in_one_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/test_scenarios.py::test_sc05_navigate_forward_and_back",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC2",
+   "REQ-005",
+   "part_of"
+  ],
+  [
+   "REQ-005-AC2",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_plan_names_the_neighbouring_week_mondays",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC2",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_sunday_entry_stays_in_its_own_week_after_navigation",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC2",
+   "test:tests/test_plan.py::test_uc05_navigate_backward_one_week",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC2",
+   "test:tests/test_properties.py::test_uc04_get_week_never_reports_two_entries_in_one_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC2",
+   "test:tests/test_scenarios.py::test_sc05_navigate_forward_and_back",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "REQ-005",
+   "part_of"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_empty_week_in_the_past_and_future_shows_and_takes_entries",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/test_plan.py::test_uc05_far_future_empty_week_is_usable",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/test_shopping_list_week_start.py::test_uc06_empty_week_shopping_list_normalises_a_date_inside_the_week",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/test_shopping_list_week_start.py::test_uc06_empty_week_shopping_list_reports_its_monday",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/test_shopping_list_week_start.py::test_uc06_get_shopping_list_sets_monday_for_a_date_inside_an_empty_week",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/test_shopping_list_week_start.py::test_uc06_get_shopping_list_sets_week_start_for_an_empty_week",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/test_shopping_list_week_start.py::test_uc07_manual_item_on_an_empty_week_keeps_the_week_and_its_item",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC1",
+   "REQ-006",
+   "part_of"
+  ],
+  [
+   "REQ-006-AC1",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_amounts_follow_the_servings_of_the_plan_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC1",
+   "test:tests/test_properties.py::test_uc06_shopping_list_scales_and_aggregates_every_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC1",
+   "test:tests/test_shopping_list.py::test_uc06_plan_entry_scales_ingredient_amounts",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC2",
+   "REQ-006",
+   "part_of"
+  ],
+  [
+   "REQ-006-AC2",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_amounts_follow_the_servings_of_the_plan_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC2",
+   "test:tests/test_scenarios.py::test_sc09_change_servings_of_plan_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC2",
+   "test:tests/test_shopping_list.py::test_uc06_changing_servings_changes_shopping_amounts",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC3",
+   "REQ-006",
+   "part_of"
+  ],
+  [
+   "REQ-006-AC3",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_amounts_follow_the_servings_of_the_plan_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC3",
+   "test:tests/test_shopping_list.py::test_uc06_same_servings_keeps_recipe_amounts",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC4",
+   "REQ-006",
+   "part_of"
+  ],
+  [
+   "REQ-006-AC4",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_recipe_keeps_its_own_amounts_when_planned_scaled",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC4",
+   "test:tests/test_properties.py::test_uc04_assign_recipe_replaces_the_entry_of_a_filled_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC4",
+   "test:tests/test_shopping_list.py::test_uc06_scaling_does_not_change_stored_recipe",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC1",
+   "REQ-007",
+   "part_of"
+  ],
+  [
+   "REQ-007-AC1",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_same_ingredient_is_summed_case_and_space_insensitively",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC1",
+   "test:tests/test_properties.py::test_uc06_shopping_list_scales_and_aggregates_every_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC1",
+   "test:tests/test_shopping_list.py::test_uc06_aggregates_same_ingredient_and_unit",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC2",
+   "REQ-007",
+   "part_of"
+  ],
+  [
+   "REQ-007-AC2",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_g_and_grams_stay_two_separate_lines",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC2",
+   "test:tests/test_properties.py::test_uc06_shopping_list_scales_and_aggregates_every_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC2",
+   "test:tests/test_shopping_list.py::test_uc06_same_ingredient_different_units_stay_separate",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC3",
+   "REQ-007",
+   "part_of"
+  ],
+  [
+   "REQ-007-AC3",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_three_planned_recipes_give_exactly_their_ingredients",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC3",
+   "test:tests/test_properties.py::test_uc06_shopping_list_scales_and_aggregates_every_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC3",
+   "test:tests/test_scenarios.py::test_sc06_open_shopping_list",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC3",
+   "test:tests/test_shopping_list.py::test_uc06_shopping_list_contains_exactly_three_recipes",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC4",
+   "REQ-007",
+   "part_of"
+  ],
+  [
+   "REQ-007-AC4",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_empty_week_has_no_aggregated_lines",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC4",
+   "test:tests/test_shopping_list.py::test_uc06_empty_week_has_no_ingredient_lines",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC4",
+   "test:tests/test_shopping_list_week_start.py::test_uc06_empty_week_shopping_list_normalises_a_date_inside_the_week",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC4",
+   "test:tests/test_shopping_list_week_start.py::test_uc06_empty_week_shopping_list_reports_its_monday",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC4",
+   "test:tests/test_shopping_list_week_start.py::test_uc06_get_shopping_list_sets_monday_for_a_date_inside_an_empty_week",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC4",
+   "test:tests/test_shopping_list_week_start.py::test_uc06_get_shopping_list_sets_week_start_for_an_empty_week",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC5",
+   "REQ-007",
+   "part_of"
+  ],
+  [
+   "REQ-007-AC5",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_same_ingredient_is_summed_case_and_space_insensitively",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC5",
+   "test:tests/test_shopping_list.py::test_uc06_unit_matching_is_case_insensitive",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC6",
+   "REQ-007",
+   "part_of"
+  ],
+  [
+   "REQ-007-AC6",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_g_and_grams_stay_two_separate_lines",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC6",
+   "test:tests/test_shopping_list.py::test_uc06_g_and_grams_are_different_units",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "REQ-008",
+   "part_of"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_belongs_to_one_week_only",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_of_a_date_inside_a_week_lands_on_that_week",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/test_properties.py::test_uc07_delete_manual_item_never_touches_another_week",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/test_scenarios.py::test_sc07_add_and_delete_manual_item",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/test_shopping_list.py::test_uc07_manual_item_only_on_its_own_week",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/test_shopping_list_week_start.py::test_uc07_manual_item_on_an_empty_week_keeps_the_week_and_its_item",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC2",
+   "REQ-008",
+   "part_of"
+  ],
+  [
+   "REQ-008-AC2",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_survives_plan_changes",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC2",
+   "test:tests/test_shopping_list.py::test_uc07_manual_item_survives_plan_changes",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC3",
+   "REQ-008",
+   "part_of"
+  ],
+  [
+   "REQ-008-AC3",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_is_deleted_by_hand",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC3",
+   "test:tests/test_properties.py::test_uc07_delete_manual_item_never_touches_another_week",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC3",
+   "test:tests/test_shopping_list.py::test_uc07_deleted_manual_item_stays_deleted_after_restart",
+   "tested_by"
+  ],
+  [
+   "REQ-009-AC1",
+   "REQ-009",
+   "part_of"
+  ],
+  [
+   "REQ-009-AC1",
+   "test:tests/test_persistence.py::test_uc01_full_dataset_survives_restart",
+   "tested_by"
+  ],
+  [
+   "REQ-009-AC1",
+   "test:tests/test_properties.py::test_uc04_database_enforces_one_entry_per_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-009-AC1",
+   "test:tests/test_properties.py::test_uc04_upsert_entry_uses_the_slot_as_unique_key",
+   "tested_by"
+  ],
+  [
+   "REQ-009-AC2",
+   "REQ-009",
+   "part_of"
+  ],
+  [
+   "REQ-009-AC2",
+   "test:tests/test_persistence.py::test_uc01_data_survives_unexpected_restart",
+   "tested_by"
+  ],
+  [
+   "REQ-009-AC2",
+   "test:tests/test_properties.py::test_uc04_database_enforces_one_entry_per_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-010-AC1",
+   "REQ-010",
+   "part_of"
+  ],
+  [
+   "REQ-010-AC1",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_recipe_is_listed_for_another_visitor_without_login",
+   "tested_by"
+  ],
+  [
+   "REQ-010-AC1",
+   "test:tests/test_scenarios.py::test_sc10_open_app_page_without_login",
+   "tested_by"
+  ],
+  [
+   "REQ-010-AC1",
+   "test:tests/test_web.py::test_uc01_no_login_required_to_open_pages",
+   "tested_by"
+  ],
+  [
+   "REQ-010-AC2",
+   "REQ-010",
+   "part_of"
+  ],
+  [
+   "REQ-010-AC2",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_created_recipe_appears_in_list_with_its_ingredients_and_steps",
+   "tested_by"
+  ],
+  [
+   "REQ-010-AC2",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_recipe_is_listed_for_another_visitor_without_login",
+   "tested_by"
+  ],
+  [
+   "REQ-010-AC2",
+   "test:tests/test_persistence.py::test_uc01_recipe_shared_between_sessions",
+   "tested_by"
+  ],
+  [
+   "REQ-011-AC1",
+   "REQ-011",
+   "part_of"
+  ],
+  [
+   "REQ-011-AC1",
+   "test:tests/test_performance.py::test_uc01_recipe_list_renders_under_one_second",
+   "tested_by"
+  ],
+  [
+   "REQ-011-AC2",
+   "REQ-011",
+   "part_of"
+  ],
+  [
+   "REQ-011-AC2",
+   "test:tests/test_performance.py::test_uc06_shopping_list_renders_under_one_second",
+   "tested_by"
+  ],
+  [
+   "REQ-011-AC2",
+   "test:tests/test_properties.py::test_uc04_find_by_week_returns_at_most_21_entries",
+   "tested_by"
+  ],
+  [
+   "REQ-011-AC3",
+   "REQ-011",
+   "part_of"
+  ],
+  [
+   "REQ-011-AC3",
+   "test:tests/test_performance.py::test_uc05_two_users_load_week_plan_under_one_second",
+   "tested_by"
+  ],
+  [
+   "REQ-012-AC1",
+   "REQ-012",
+   "part_of"
+  ],
+  [
+   "REQ-012-AC1",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_recipe_is_listed_for_another_visitor_without_login",
+   "tested_by"
+  ],
+  [
+   "REQ-012-AC1",
+   "test:tests/test_scenarios.py::test_sc10_open_app_page_without_login",
+   "tested_by"
+  ],
+  [
+   "REQ-012-AC1",
+   "test:tests/test_web.py::test_uc01_app_features_reachable_in_browser",
+   "tested_by"
+  ],
+  [
+   "REQ-012-AC2",
+   "REQ-012",
+   "part_of"
+  ],
+  [
+   "REQ-012-AC2",
+   "test:tests/test_web.py::test_uc01_create_plan_and_shopping_list_via_web",
+   "tested_by"
+  ],
+  [
+   "REQ-013-AC1",
+   "REQ-013",
+   "part_of"
+  ],
+  [
+   "REQ-013-AC1",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_empty_week_in_the_past_and_future_shows_and_takes_entries",
+   "tested_by"
+  ],
+  [
+   "REQ-013-AC1",
+   "test:tests/test_plan.py::test_uc04_week_days_are_monday_to_sunday",
+   "tested_by"
+  ],
+  [
+   "REQ-013-AC2",
+   "REQ-013",
+   "part_of"
+  ],
+  [
+   "REQ-013-AC2",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_sunday_entry_stays_in_its_own_week_after_navigation",
+   "tested_by"
+  ],
+  [
+   "REQ-013-AC2",
+   "test:tests/test_plan.py::test_uc05_sunday_entry_stays_in_original_week",
+   "tested_by"
+  ],
+  [
+   "REQ-013-AC2",
+   "test:tests/test_properties.py::test_uc04_week_start_of_always_returns_the_monday_of_that_week",
+   "tested_by"
+  ],
+  [
+   "REQ-013-AC3",
+   "REQ-013",
+   "part_of"
+  ],
+  [
+   "REQ-013-AC3",
+   "test:tests/test_plan.py::test_uc06_shopping_list_uses_only_this_weeks_days",
+   "tested_by"
+  ],
+  [
+   "REQ-013-AC3",
+   "test:tests/test_properties.py::test_uc04_find_by_week_returns_at_most_21_entries",
+   "tested_by"
+  ],
+  [
+   "REQ-013-AC3",
+   "test:tests/test_properties.py::test_uc04_week_start_of_always_returns_the_monday_of_that_week",
+   "tested_by"
+  ],
+  [
+   "REQ-014-AC1",
+   "REQ-014",
+   "part_of"
+  ],
+  [
+   "REQ-014-AC1",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_detail_view_shows_every_ingredient_and_steps_in_order",
+   "tested_by"
+  ],
+  [
+   "REQ-014-AC1",
+   "test:tests/test_recipes.py::test_uc01_free_text_unit_is_stored_and_displayed",
+   "tested_by"
+  ],
+  [
+   "REQ-014-AC2",
+   "REQ-014",
+   "part_of"
+  ],
+  [
+   "REQ-014-AC2",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_unit_can_be_changed_to_any_text",
+   "tested_by"
+  ],
+  [
+   "REQ-014-AC2",
+   "test:tests/test_recipes.py::test_uc02_free_text_unit_can_be_edited",
+   "tested_by"
+  ],
+  [
+   "REQ-015-AC1",
+   "REQ-015",
+   "part_of"
+  ],
+  [
+   "REQ-015-AC1",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_scaled_amounts_are_rounded_to_two_decimals",
+   "tested_by"
+  ],
+  [
+   "REQ-015-AC1",
+   "test:tests/test_shopping_list.py::test_uc06_scaled_amount_rounded_to_two_decimals",
+   "tested_by"
+  ],
+  [
+   "REQ-015-AC2",
+   "REQ-015",
+   "part_of"
+  ],
+  [
+   "REQ-015-AC2",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_amounts_follow_the_servings_of_the_plan_entry",
+   "tested_by"
+  ],
+  [
+   "REQ-015-AC2",
+   "test:tests/test_shopping_list.py::test_uc06_whole_amount_has_no_decimals",
+   "tested_by"
+  ],
+  [
+   "REQ-015-AC3",
+   "REQ-015",
+   "part_of"
+  ],
+  [
+   "REQ-015-AC3",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_scaled_amounts_are_rounded_to_two_decimals",
+   "tested_by"
+  ],
+  [
+   "REQ-015-AC3",
+   "test:tests/test_shopping_list.py::test_uc06_no_amount_has_more_than_two_decimals",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC1",
+   "REQ-016",
+   "part_of"
+  ],
+  [
+   "REQ-016-AC1",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_seven_days_hold_breakfast_lunch_and_dinner",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC1",
+   "test:tests/test_plan.py::test_uc04_all_slots_hold_exactly_one_recipe",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC2",
+   "REQ-016",
+   "part_of"
+  ],
+  [
+   "REQ-016-AC2",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_a_filled_slot_holds_only_the_newly_assigned_recipe",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC2",
+   "test:tests/test_plan.py::test_uc04_dinner_slot_keeps_only_pasta_after_reopen",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC2",
+   "test:tests/test_properties.py::test_uc04_assign_recipe_replaces_the_entry_of_a_filled_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC2",
+   "test:tests/test_properties.py::test_uc04_upsert_entry_uses_the_slot_as_unique_key",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC3",
+   "REQ-016",
+   "part_of"
+  ],
+  [
+   "REQ-016-AC3",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_seven_days_hold_breakfast_lunch_and_dinner",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC3",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_three_planned_recipes_give_exactly_their_ingredients",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC3",
+   "test:tests/test_plan.py::test_uc06_shopping_list_has_at_most_one_entry_per_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC3",
+   "test:tests/test_properties.py::test_uc04_find_by_week_returns_at_most_21_entries",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC4",
+   "REQ-016",
+   "part_of"
+  ],
+  [
+   "REQ-016-AC4",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_a_filled_slot_holds_only_the_newly_assigned_recipe",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC4",
+   "test:tests/test_plan.py::test_uc04_assigning_another_recipe_replaces_the_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC4",
+   "test:tests/test_properties.py::test_uc04_assign_recipe_replaces_the_entry_of_a_filled_slot",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC5",
+   "REQ-016",
+   "part_of"
+  ],
+  [
+   "REQ-016-AC5",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_replaced_recipe_only_contributes_the_new_recipe",
+   "tested_by"
+  ],
+  [
+   "REQ-016-AC5",
+   "test:tests/test_plan.py::test_uc06_replaced_recipe_leaves_shopping_list",
+   "tested_by"
+  ],
+  [
+   "REQ-017-AC1",
+   "REQ-017",
+   "part_of"
+  ],
+  [
+   "REQ-017-AC1",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_shopping_list_items_carry_no_tick_off_state",
+   "tested_by"
+  ],
+  [
+   "REQ-017-AC1",
+   "test:tests/test_shopping_list.py::test_uc06_shopping_list_items_have_no_tick_state",
+   "tested_by"
+  ],
+  [
+   "REQ-017-AC1",
+   "test:tests/test_web.py::test_uc06_shopping_list_has_no_tick_controls",
+   "tested_by"
+  ],
+  [
+   "REQ-017-AC2",
+   "REQ-017",
+   "part_of"
+  ],
+  [
+   "REQ-017-AC2",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_shopping_list_items_carry_no_tick_off_state",
+   "tested_by"
+  ],
+  [
+   "REQ-017-AC2",
+   "test:tests/test_web.py::test_uc06_clicking_item_does_not_change_state",
+   "tested_by"
+  ],
+  [
+   "REQ-017-AC3",
+   "REQ-017",
+   "part_of"
+  ],
+  [
+   "REQ-017-AC3",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_is_deleted_by_hand",
+   "tested_by"
+  ],
+  [
+   "REQ-017-AC3",
+   "test:tests/test_web.py::test_uc07_add_and_delete_manual_items_without_ticking",
+   "tested_by"
+  ],
+  [
+   "SC-01",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "SC-01",
+   "method:ApiController.create_recipe",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:ApiController.index_page",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:RecipeRepository.find_all",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:RecipeRepository.save",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:RecipeService.create_recipe",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:RecipeService.list_recipes",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_created_recipe_appears_in_list_with_its_ingredients_and_steps",
+   "tested_by"
+  ],
+  [
+   "SC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_detail_view_shows_every_ingredient_and_steps_in_order",
+   "tested_by"
+  ],
+  [
+   "SC-01",
+   "test:tests/test_scenarios.py::test_sc01_create_recipe_then_list",
+   "tested_by"
+  ],
+  [
+   "SC-02",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "SC-02",
+   "method:ApiController.get_recipe",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:ApiController.update_recipe",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:RecipeRepository.find_by_id",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:RecipeRepository.update",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:RecipeService.get_recipe",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:RecipeService.update_recipe",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_added_ingredient_and_removed_step_are_saved",
+   "tested_by"
+  ],
+  [
+   "SC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_changed_servings_show_in_list_and_detail",
+   "tested_by"
+  ],
+  [
+   "SC-02",
+   "test:tests/test_scenarios.py::test_sc02_get_then_update_recipe",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "SC-03",
+   "method:ApiController.delete_recipe",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "method:PlanRepository.is_recipe_planned",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "method:RecipeRepository.delete",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "method:RecipeService.delete_recipe",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_recipe_planned_in_a_week_is_refused",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_unplanned_recipe_removes_it_from_list",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "test:tests/test_scenarios.py::test_sc03_delete_planned_recipe_is_refused",
+   "tested_by"
+  ],
+  [
+   "SC-04",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "SC-04",
+   "method:ApiController.assign_recipe",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:PlanRepository.find_by_week",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:PlanRepository.upsert_entry",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:PlanService.assign_recipe",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:RecipeRepository.find_by_id",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:WeekCalendar.week_start_of",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_a_recipe_shows_it_in_the_slot",
+   "tested_by"
+  ],
+  [
+   "SC-04",
+   "test:tests/test_scenarios.py::test_sc04_assign_recipe_to_dinner_slot",
+   "tested_by"
+  ],
+  [
+   "SC-05",
+   "UC-05",
+   "realizes"
+  ],
+  [
+   "SC-05",
+   "method:ApiController.get_week_plan",
+   "uses"
+  ],
+  [
+   "SC-05",
+   "method:PlanRepository.find_by_week",
+   "uses"
+  ],
+  [
+   "SC-05",
+   "method:PlanService.get_week",
+   "uses"
+  ],
+  [
+   "SC-05",
+   "method:WeekCalendar.days",
+   "uses"
+  ],
+  [
+   "SC-05",
+   "method:WeekCalendar.next_week",
+   "uses"
+  ],
+  [
+   "SC-05",
+   "method:WeekCalendar.previous_week",
+   "uses"
+  ],
+  [
+   "SC-05",
+   "method:WeekCalendar.week_start_of",
+   "uses"
+  ],
+  [
+   "SC-05",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_date_inside_a_week_names_the_whole_week",
+   "tested_by"
+  ],
+  [
+   "SC-05",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_plan_names_the_neighbouring_week_mondays",
+   "tested_by"
+  ],
+  [
+   "SC-05",
+   "test:tests/test_scenarios.py::test_sc05_navigate_forward_and_back",
+   "tested_by"
+  ],
+  [
+   "SC-06",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "SC-06",
+   "method:ApiController.get_shopping_list",
+   "uses"
+  ],
+  [
+   "SC-06",
+   "method:IngredientAggregator.aggregate",
+   "uses"
+  ],
+  [
+   "SC-06",
+   "method:ManualItemRepository.find_by_week",
+   "uses"
+  ],
+  [
+   "SC-06",
+   "method:PlanRepository.find_by_week",
+   "uses"
+  ],
+  [
+   "SC-06",
+   "method:Recipe.scaled_ingredients",
+   "uses"
+  ],
+  [
+   "SC-06",
+   "method:RecipeRepository.find_by_id",
+   "uses"
+  ],
+  [
+   "SC-06",
+   "method:ShoppingListService.get_shopping_list",
+   "uses"
+  ],
+  [
+   "SC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_amounts_follow_the_servings_of_the_plan_entry",
+   "tested_by"
+  ],
+  [
+   "SC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_g_and_grams_stay_two_separate_lines",
+   "tested_by"
+  ],
+  [
+   "SC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_same_ingredient_is_summed_case_and_space_insensitively",
+   "tested_by"
+  ],
+  [
+   "SC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_three_planned_recipes_give_exactly_their_ingredients",
+   "tested_by"
+  ],
+  [
+   "SC-06",
+   "test:tests/test_scenarios.py::test_sc06_open_shopping_list",
+   "tested_by"
+  ],
+  [
+   "SC-07",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "SC-07",
+   "method:ApiController.add_manual_item",
+   "uses"
+  ],
+  [
+   "SC-07",
+   "method:ApiController.delete_manual_item",
+   "uses"
+  ],
+  [
+   "SC-07",
+   "method:ManualItemRepository.add",
+   "uses"
+  ],
+  [
+   "SC-07",
+   "method:ManualItemRepository.delete",
+   "uses"
+  ],
+  [
+   "SC-07",
+   "method:ShoppingListService.add_manual_item",
+   "uses"
+  ],
+  [
+   "SC-07",
+   "method:ShoppingListService.delete_manual_item",
+   "uses"
+  ],
+  [
+   "SC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_belongs_to_one_week_only",
+   "tested_by"
+  ],
+  [
+   "SC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_is_deleted_by_hand",
+   "tested_by"
+  ],
+  [
+   "SC-07",
+   "test:tests/test_scenarios.py::test_sc07_add_and_delete_manual_item",
+   "tested_by"
+  ],
+  [
+   "SC-08",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "SC-08",
+   "method:ApiController.clear_slot",
+   "uses"
+  ],
+  [
+   "SC-08",
+   "method:ApiController.delete_recipe",
+   "uses"
+  ],
+  [
+   "SC-08",
+   "method:PlanRepository.delete_entry",
+   "uses"
+  ],
+  [
+   "SC-08",
+   "method:PlanRepository.is_recipe_planned",
+   "uses"
+  ],
+  [
+   "SC-08",
+   "method:PlanService.clear_slot",
+   "uses"
+  ],
+  [
+   "SC-08",
+   "method:RecipeRepository.delete",
+   "uses"
+  ],
+  [
+   "SC-08",
+   "method:RecipeService.delete_recipe",
+   "uses"
+  ],
+  [
+   "SC-08",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_clearing_one_of_two_plan_entries_still_blocks_deletion",
+   "tested_by"
+  ],
+  [
+   "SC-08",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_after_all_plan_entries_removed_succeeds",
+   "tested_by"
+  ],
+  [
+   "SC-08",
+   "test:tests/test_scenarios.py::test_sc08_clear_slot_then_delete_recipe",
+   "tested_by"
+  ],
+  [
+   "SC-09",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "SC-09",
+   "method:ApiController.assign_recipe",
+   "uses"
+  ],
+  [
+   "SC-09",
+   "method:PlanRepository.find_by_week",
+   "uses"
+  ],
+  [
+   "SC-09",
+   "method:PlanRepository.update_servings",
+   "uses"
+  ],
+  [
+   "SC-09",
+   "method:PlanService.set_servings",
+   "uses"
+  ],
+  [
+   "SC-09",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_changing_servings_of_an_empty_slot_is_refused",
+   "tested_by"
+  ],
+  [
+   "SC-09",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_amounts_follow_the_servings_of_the_plan_entry",
+   "tested_by"
+  ],
+  [
+   "SC-09",
+   "test:tests/test_scenarios.py::test_sc09_change_servings_of_plan_entry",
+   "tested_by"
+  ],
+  [
+   "SC-10",
+   "UC-05",
+   "realizes"
+  ],
+  [
+   "SC-10",
+   "method:ApiController.get_week_plan",
+   "uses"
+  ],
+  [
+   "SC-10",
+   "method:ApiController.index_page",
+   "uses"
+  ],
+  [
+   "SC-10",
+   "test:tests/test_scenarios.py::test_sc10_open_app_page_without_login",
+   "tested_by"
+  ],
+  [
+   "UC-01",
+   "REQ-001",
+   "covers"
+  ],
+  [
+   "UC-01",
+   "REQ-009",
+   "covers"
+  ],
+  [
+   "UC-01",
+   "REQ-010",
+   "covers"
+  ],
+  [
+   "UC-01",
+   "REQ-011",
+   "covers"
+  ],
+  [
+   "UC-01",
+   "REQ-012",
+   "covers"
+  ],
+  [
+   "UC-01",
+   "REQ-014",
+   "covers"
+  ],
+  [
+   "UC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_blank_title_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_created_recipe_appears_in_list_with_its_ingredients_and_steps",
+   "tested_by"
+  ],
+  [
+   "UC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_detail_view_shows_every_ingredient_and_steps_in_order",
+   "tested_by"
+  ],
+  [
+   "UC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_empty_title_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_malformed_body_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_non_positive_servings_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-01",
+   "test:tests/system/test_system_uc01.py::test_system_uc01_recipe_is_listed_for_another_visitor_without_login",
+   "tested_by"
+  ],
+  [
+   "UC-02",
+   "REQ-002",
+   "covers"
+  ],
+  [
+   "UC-02",
+   "REQ-009",
+   "covers"
+  ],
+  [
+   "UC-02",
+   "REQ-011",
+   "covers"
+  ],
+  [
+   "UC-02",
+   "REQ-014",
+   "covers"
+  ],
+  [
+   "UC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_added_ingredient_and_removed_step_are_saved",
+   "tested_by"
+  ],
+  [
+   "UC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_changed_servings_show_in_list_and_detail",
+   "tested_by"
+  ],
+  [
+   "UC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_editing_an_unknown_recipe_returns_404",
+   "tested_by"
+  ],
+  [
+   "UC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_empty_title_on_edit_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_malformed_edit_body_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_non_positive_servings_on_edit_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-02",
+   "test:tests/system/test_system_uc02.py::test_system_uc02_unit_can_be_changed_to_any_text",
+   "tested_by"
+  ],
+  [
+   "UC-03",
+   "REQ-003",
+   "covers"
+  ],
+  [
+   "UC-03",
+   "REQ-011",
+   "covers"
+  ],
+  [
+   "UC-03",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_clearing_one_of_two_plan_entries_still_blocks_deletion",
+   "tested_by"
+  ],
+  [
+   "UC-03",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_after_all_plan_entries_removed_succeeds",
+   "tested_by"
+  ],
+  [
+   "UC-03",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_recipe_planned_in_a_distant_week_is_refused",
+   "tested_by"
+  ],
+  [
+   "UC-03",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_recipe_planned_in_a_week_is_refused",
+   "tested_by"
+  ],
+  [
+   "UC-03",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_unknown_recipe_returns_404",
+   "tested_by"
+  ],
+  [
+   "UC-03",
+   "test:tests/system/test_system_uc03.py::test_system_uc03_delete_unplanned_recipe_removes_it_from_list",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "REQ-003",
+   "covers"
+  ],
+  [
+   "UC-04",
+   "REQ-004",
+   "covers"
+  ],
+  [
+   "UC-04",
+   "REQ-006",
+   "covers"
+  ],
+  [
+   "UC-04",
+   "REQ-009",
+   "covers"
+  ],
+  [
+   "UC-04",
+   "REQ-011",
+   "covers"
+  ],
+  [
+   "UC-04",
+   "REQ-013",
+   "covers"
+  ],
+  [
+   "UC-04",
+   "REQ-016",
+   "covers"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_a_filled_slot_holds_only_the_newly_assigned_recipe",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_a_recipe_shows_it_in_the_slot",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_an_unknown_recipe_returns_404",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_to_an_unknown_day_returns_400",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_assigning_to_an_unknown_slot_returns_400",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_changing_servings_of_an_empty_slot_is_refused",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_malformed_slot_body_is_refused",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_non_positive_servings_on_a_slot_is_refused",
+   "tested_by"
+  ],
+  [
+   "UC-04",
+   "test:tests/system/test_system_uc04.py::test_system_uc04_seven_days_hold_breakfast_lunch_and_dinner",
+   "tested_by"
+  ],
+  [
+   "UC-05",
+   "REQ-005",
+   "covers"
+  ],
+  [
+   "UC-05",
+   "REQ-010",
+   "covers"
+  ],
+  [
+   "UC-05",
+   "REQ-011",
+   "covers"
+  ],
+  [
+   "UC-05",
+   "REQ-012",
+   "covers"
+  ],
+  [
+   "UC-05",
+   "REQ-013",
+   "covers"
+  ],
+  [
+   "UC-05",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_date_inside_a_week_names_the_whole_week",
+   "tested_by"
+  ],
+  [
+   "UC-05",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_empty_week_in_the_past_and_future_shows_and_takes_entries",
+   "tested_by"
+  ],
+  [
+   "UC-05",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_plan_names_the_neighbouring_week_mondays",
+   "tested_by"
+  ],
+  [
+   "UC-05",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_sunday_entry_stays_in_its_own_week_after_navigation",
+   "tested_by"
+  ],
+  [
+   "UC-05",
+   "test:tests/system/test_system_uc05.py::test_system_uc05_week_start_that_is_not_a_date_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "REQ-006",
+   "covers"
+  ],
+  [
+   "UC-06",
+   "REQ-007",
+   "covers"
+  ],
+  [
+   "UC-06",
+   "REQ-009",
+   "covers"
+  ],
+  [
+   "UC-06",
+   "REQ-011",
+   "covers"
+  ],
+  [
+   "UC-06",
+   "REQ-013",
+   "covers"
+  ],
+  [
+   "UC-06",
+   "REQ-015",
+   "covers"
+  ],
+  [
+   "UC-06",
+   "REQ-016",
+   "covers"
+  ],
+  [
+   "UC-06",
+   "REQ-017",
+   "covers"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_amounts_follow_the_servings_of_the_plan_entry",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_date_inside_a_week_gives_that_weeks_shopping_list",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_empty_week_has_no_aggregated_lines",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_g_and_grams_stay_two_separate_lines",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_recipe_keeps_its_own_amounts_when_planned_scaled",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_replaced_recipe_only_contributes_the_new_recipe",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_same_ingredient_is_summed_case_and_space_insensitively",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_scaled_amounts_are_rounded_to_two_decimals",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_shopping_list_items_carry_no_tick_off_state",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_three_planned_recipes_give_exactly_their_ingredients",
+   "tested_by"
+  ],
+  [
+   "UC-06",
+   "test:tests/system/test_system_uc06.py::test_system_uc06_week_start_that_is_not_a_date_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-07",
+   "REQ-008",
+   "covers"
+  ],
+  [
+   "UC-07",
+   "REQ-009",
+   "covers"
+  ],
+  [
+   "UC-07",
+   "REQ-011",
+   "covers"
+  ],
+  [
+   "UC-07",
+   "REQ-017",
+   "covers"
+  ],
+  [
+   "UC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_deleting_an_unknown_manual_item_returns_404",
+   "tested_by"
+  ],
+  [
+   "UC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_empty_manual_item_text_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_malformed_manual_item_body_is_rejected",
+   "tested_by"
+  ],
+  [
+   "UC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_belongs_to_one_week_only",
+   "tested_by"
+  ],
+  [
+   "UC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_is_deleted_by_hand",
+   "tested_by"
+  ],
+  [
+   "UC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_needs_a_week_start_that_is_a_date",
+   "tested_by"
+  ],
+  [
+   "UC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_of_a_date_inside_a_week_lands_on_that_week",
+   "tested_by"
+  ],
+  [
+   "UC-07",
+   "test:tests/system/test_system_uc07.py::test_system_uc07_manual_item_survives_plan_changes",
+   "tested_by"
+  ],
+  [
+   "class:ApiController",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:ApiController",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:ApiController",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "class:ApiController",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "class:ApiController",
+   "UC-05",
+   "realizes"
+  ],
+  [
+   "class:ApiController",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:ApiController",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "class:ApiController",
+   "component:web",
+   "in_component"
+  ],
+  [
+   "class:ApiController",
+   "file:src/api_controller.py",
+   "implemented_in"
+  ],
+  [
+   "class:Database",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:Database",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "class:Database",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:Database",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "class:Database",
+   "component:storage",
+   "in_component"
+  ],
+  [
+   "class:Database",
+   "file:src/database.py",
+   "implemented_in"
+  ],
+  [
+   "class:Ingredient",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:Ingredient",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:Ingredient",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:Ingredient",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:Ingredient",
+   "file:src/ingredient.py",
+   "implemented_in"
+  ],
+  [
+   "class:IngredientAggregator",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:IngredientAggregator",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:IngredientAggregator",
+   "file:src/ingredient_aggregator.py",
+   "implemented_in"
+  ],
+  [
+   "class:ManualItem",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "class:ManualItem",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:ManualItem",
+   "file:src/manual_item.py",
+   "implemented_in"
+  ],
+  [
+   "class:ManualItemRepository",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "class:ManualItemRepository",
+   "component:storage",
+   "in_component"
+  ],
+  [
+   "class:ManualItemRepository",
+   "file:src/manual_item_repository.py",
+   "implemented_in"
+  ],
+  [
+   "class:PlanEntry",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "class:PlanEntry",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:PlanEntry",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:PlanEntry",
+   "file:src/plan_entry.py",
+   "implemented_in"
+  ],
+  [
+   "class:PlanRepository",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "class:PlanRepository",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "class:PlanRepository",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:PlanRepository",
+   "component:storage",
+   "in_component"
+  ],
+  [
+   "class:PlanRepository",
+   "file:src/plan_repository.py",
+   "implemented_in"
+  ],
+  [
+   "class:PlanService",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "class:PlanService",
+   "UC-05",
+   "realizes"
+  ],
+  [
+   "class:PlanService",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:PlanService",
+   "file:src/plan_service.py",
+   "implemented_in"
+  ],
+  [
+   "class:Recipe",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:Recipe",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:Recipe",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:Recipe",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:Recipe",
+   "file:src/recipe.py",
+   "implemented_in"
+  ],
+  [
+   "class:RecipeRepository",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:RecipeRepository",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:RecipeRepository",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "class:RecipeRepository",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:RecipeRepository",
+   "component:storage",
+   "in_component"
+  ],
+  [
+   "class:RecipeRepository",
+   "file:src/recipe_repository.py",
+   "implemented_in"
+  ],
+  [
+   "class:RecipeService",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:RecipeService",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:RecipeService",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "class:RecipeService",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:RecipeService",
+   "file:src/recipe_service.py",
+   "implemented_in"
+  ],
+  [
+   "class:ShoppingLine",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:ShoppingLine",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:ShoppingLine",
+   "file:src/shopping_line.py",
+   "implemented_in"
+  ],
+  [
+   "class:ShoppingList",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:ShoppingList",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "class:ShoppingList",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:ShoppingList",
+   "file:src/shopping_list.py",
+   "implemented_in"
+  ],
+  [
+   "class:ShoppingListService",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:ShoppingListService",
+   "UC-07",
+   "realizes"
+  ],
+  [
+   "class:ShoppingListService",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:ShoppingListService",
+   "file:src/shopping_list_service.py",
+   "implemented_in"
+  ],
+  [
+   "class:Step",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:Step",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:Step",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:Step",
+   "file:src/step.py",
+   "implemented_in"
+  ],
+  [
+   "class:WeekCalendar",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "class:WeekCalendar",
+   "UC-05",
+   "realizes"
+  ],
+  [
+   "class:WeekCalendar",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:WeekCalendar",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:WeekCalendar",
+   "file:src/week_calendar.py",
+   "implemented_in"
+  ],
+  [
+   "class:WeekPlan",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "class:WeekPlan",
+   "UC-05",
+   "realizes"
+  ],
+  [
+   "class:WeekPlan",
+   "UC-06",
+   "realizes"
+  ],
+  [
+   "class:WeekPlan",
+   "component:core",
+   "in_component"
+  ],
+  [
+   "class:WeekPlan",
+   "file:src/week_plan.py",
+   "implemented_in"
+  ],
+  [
+   "component:core",
+   "deploy:Household web server",
+   "deployed_as"
+  ],
+  [
+   "component:storage",
+   "deploy:Household web server",
+   "deployed_as"
+  ],
+  [
+   "component:web",
+   "deploy:Household web server",
+   "deployed_as"
+  ],
+  [
+   "method:ApiController.add_manual_item",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.add_manual_item",
+   "REQ-017-AC3",
+   "specifies"
+  ],
+  [
+   "method:ApiController.add_manual_item",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.add_manual_item",
+   "file:src/api_controller.py:248",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.assign_recipe",
+   "REQ-004-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.assign_recipe",
+   "REQ-006-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.assign_recipe",
+   "REQ-016-AC4",
+   "specifies"
+  ],
+  [
+   "method:ApiController.assign_recipe",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.assign_recipe",
+   "file:src/api_controller.py:179",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.clear_slot",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:ApiController.clear_slot",
+   "REQ-016-AC5",
+   "specifies"
+  ],
+  [
+   "method:ApiController.clear_slot",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.clear_slot",
+   "file:src/api_controller.py:217",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.create_recipe",
+   "REQ-012-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.create_recipe",
+   "REQ-012-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.create_recipe",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.create_recipe",
+   "file:src/api_controller.py:102",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.delete_manual_item",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.delete_manual_item",
+   "REQ-008-AC3",
+   "specifies"
+  ],
+  [
+   "method:ApiController.delete_manual_item",
+   "REQ-017-AC3",
+   "specifies"
+  ],
+  [
+   "method:ApiController.delete_manual_item",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.delete_manual_item",
+   "file:src/api_controller.py:259",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.delete_recipe",
+   "REQ-003-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.delete_recipe",
+   "REQ-003-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.delete_recipe",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.delete_recipe",
+   "file:src/api_controller.py:140",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.get_recipe",
+   "REQ-001-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_recipe",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.get_recipe",
+   "file:src/api_controller.py:118",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.get_shopping_list",
+   "REQ-011-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_shopping_list",
+   "REQ-012-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_shopping_list",
+   "REQ-017-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_shopping_list",
+   "REQ-017-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_shopping_list",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.get_shopping_list",
+   "file:src/api_controller.py:226",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.get_week_plan",
+   "REQ-005-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_week_plan",
+   "REQ-005-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_week_plan",
+   "REQ-005-AC3",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_week_plan",
+   "REQ-011-AC3",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_week_plan",
+   "REQ-012-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_week_plan",
+   "REQ-013-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.get_week_plan",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.get_week_plan",
+   "file:src/api_controller.py:150",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.index_page",
+   "REQ-010-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.index_page",
+   "REQ-011-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.index_page",
+   "REQ-012-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.index_page",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.index_page",
+   "file:src/api_controller.py:88",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.list_recipes",
+   "REQ-010-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.list_recipes",
+   "REQ-010-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.list_recipes",
+   "REQ-011-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.list_recipes",
+   "REQ-012-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.list_recipes",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.list_recipes",
+   "file:src/api_controller.py:94",
+   "implemented_in"
+  ],
+  [
+   "method:ApiController.update_recipe",
+   "REQ-002-AC1",
+   "specifies"
+  ],
+  [
+   "method:ApiController.update_recipe",
+   "REQ-002-AC2",
+   "specifies"
+  ],
+  [
+   "method:ApiController.update_recipe",
+   "class:ApiController",
+   "part_of"
+  ],
+  [
+   "method:ApiController.update_recipe",
+   "file:src/api_controller.py:126",
+   "implemented_in"
+  ],
+  [
+   "method:Database.connection",
+   "class:Database",
+   "part_of"
+  ],
+  [
+   "method:Database.connection",
+   "file:src/database.py:74",
+   "implemented_in"
+  ],
+  [
+   "method:Database.initialize",
+   "REQ-009-AC1",
+   "specifies"
+  ],
+  [
+   "method:Database.initialize",
+   "REQ-009-AC2",
+   "specifies"
+  ],
+  [
+   "method:Database.initialize",
+   "class:Database",
+   "part_of"
+  ],
+  [
+   "method:Database.initialize",
+   "file:src/database.py:61",
+   "implemented_in"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-006-AC1",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-006-AC2",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-006-AC3",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-007-AC1",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-007-AC2",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-007-AC3",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-007-AC4",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-007-AC5",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-007-AC6",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-013-AC3",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-015-AC1",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-015-AC2",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-015-AC3",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-016-AC3",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "REQ-017-AC1",
+   "specifies"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "class:IngredientAggregator",
+   "part_of"
+  ],
+  [
+   "method:IngredientAggregator.aggregate",
+   "file:src/ingredient_aggregator.py:13",
+   "implemented_in"
+  ],
+  [
+   "method:ManualItemRepository.add",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:ManualItemRepository.add",
+   "REQ-009-AC1",
+   "specifies"
+  ],
+  [
+   "method:ManualItemRepository.add",
+   "class:ManualItemRepository",
+   "part_of"
+  ],
+  [
+   "method:ManualItemRepository.add",
+   "file:src/manual_item_repository.py:18",
+   "implemented_in"
+  ],
+  [
+   "method:ManualItemRepository.delete",
+   "REQ-008-AC3",
+   "specifies"
+  ],
+  [
+   "method:ManualItemRepository.delete",
+   "class:ManualItemRepository",
+   "part_of"
+  ],
+  [
+   "method:ManualItemRepository.delete",
+   "file:src/manual_item_repository.py:42",
+   "implemented_in"
+  ],
+  [
+   "method:ManualItemRepository.find_by_week",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:ManualItemRepository.find_by_week",
+   "class:ManualItemRepository",
+   "part_of"
+  ],
+  [
+   "method:ManualItemRepository.find_by_week",
+   "file:src/manual_item_repository.py:29",
+   "implemented_in"
+  ],
+  [
+   "method:PlanRepository.delete_entry",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.delete_entry",
+   "REQ-016-AC5",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.delete_entry",
+   "class:PlanRepository",
+   "part_of"
+  ],
+  [
+   "method:PlanRepository.delete_entry",
+   "file:src/plan_repository.py:109",
+   "implemented_in"
+  ],
+  [
+   "method:PlanRepository.find_by_week",
+   "REQ-011-AC2",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.find_by_week",
+   "REQ-013-AC3",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.find_by_week",
+   "REQ-016-AC3",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.find_by_week",
+   "class:PlanRepository",
+   "part_of"
+  ],
+  [
+   "method:PlanRepository.find_by_week",
+   "file:src/plan_repository.py:47",
+   "implemented_in"
+  ],
+  [
+   "method:PlanRepository.is_recipe_planned",
+   "REQ-003-AC2",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.is_recipe_planned",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.is_recipe_planned",
+   "class:PlanRepository",
+   "part_of"
+  ],
+  [
+   "method:PlanRepository.is_recipe_planned",
+   "file:src/plan_repository.py:68",
+   "implemented_in"
+  ],
+  [
+   "method:PlanRepository.update_servings",
+   "REQ-006-AC2",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.update_servings",
+   "class:PlanRepository",
+   "part_of"
+  ],
+  [
+   "method:PlanRepository.update_servings",
+   "file:src/plan_repository.py:77",
+   "implemented_in"
+  ],
+  [
+   "method:PlanRepository.upsert_entry",
+   "REQ-004-AC3",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.upsert_entry",
+   "REQ-009-AC1",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.upsert_entry",
+   "REQ-016-AC2",
+   "specifies"
+  ],
+  [
+   "method:PlanRepository.upsert_entry",
+   "class:PlanRepository",
+   "part_of"
+  ],
+  [
+   "method:PlanRepository.upsert_entry",
+   "file:src/plan_repository.py:18",
+   "implemented_in"
+  ],
+  [
+   "method:PlanService.assign_recipe",
+   "REQ-004-AC2",
+   "specifies"
+  ],
+  [
+   "method:PlanService.assign_recipe",
+   "REQ-006-AC4",
+   "specifies"
+  ],
+  [
+   "method:PlanService.assign_recipe",
+   "REQ-016-AC2",
+   "specifies"
+  ],
+  [
+   "method:PlanService.assign_recipe",
+   "REQ-016-AC4",
+   "specifies"
+  ],
+  [
+   "method:PlanService.assign_recipe",
+   "REQ-016-AC5",
+   "specifies"
+  ],
+  [
+   "method:PlanService.assign_recipe",
+   "class:PlanService",
+   "part_of"
+  ],
+  [
+   "method:PlanService.assign_recipe",
+   "file:src/plan_service.py:45",
+   "implemented_in"
+  ],
+  [
+   "method:PlanService.clear_slot",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:PlanService.clear_slot",
+   "REQ-016-AC5",
+   "specifies"
+  ],
+  [
+   "method:PlanService.clear_slot",
+   "class:PlanService",
+   "part_of"
+  ],
+  [
+   "method:PlanService.clear_slot",
+   "file:src/plan_service.py:83",
+   "implemented_in"
+  ],
+  [
+   "method:PlanService.get_week",
+   "REQ-004-AC1",
+   "specifies"
+  ],
+  [
+   "method:PlanService.get_week",
+   "REQ-004-AC3",
+   "specifies"
+  ],
+  [
+   "method:PlanService.get_week",
+   "REQ-005-AC1",
+   "specifies"
+  ],
+  [
+   "method:PlanService.get_week",
+   "REQ-005-AC2",
+   "specifies"
+  ],
+  [
+   "method:PlanService.get_week",
+   "REQ-005-AC3",
+   "specifies"
+  ],
+  [
+   "method:PlanService.get_week",
+   "REQ-013-AC1",
+   "specifies"
+  ],
+  [
+   "method:PlanService.get_week",
+   "REQ-016-AC1",
+   "specifies"
+  ],
+  [
+   "method:PlanService.get_week",
+   "class:PlanService",
+   "part_of"
+  ],
+  [
+   "method:PlanService.get_week",
+   "file:src/plan_service.py:29",
+   "implemented_in"
+  ],
+  [
+   "method:PlanService.set_servings",
+   "REQ-006-AC2",
+   "specifies"
+  ],
+  [
+   "method:PlanService.set_servings",
+   "class:PlanService",
+   "part_of"
+  ],
+  [
+   "method:PlanService.set_servings",
+   "file:src/plan_service.py:70",
+   "implemented_in"
+  ],
+  [
+   "method:Recipe.scaled_ingredients",
+   "REQ-006-AC1",
+   "specifies"
+  ],
+  [
+   "method:Recipe.scaled_ingredients",
+   "REQ-006-AC3",
+   "specifies"
+  ],
+  [
+   "method:Recipe.scaled_ingredients",
+   "REQ-006-AC4",
+   "specifies"
+  ],
+  [
+   "method:Recipe.scaled_ingredients",
+   "class:Recipe",
+   "part_of"
+  ],
+  [
+   "method:Recipe.scaled_ingredients",
+   "file:src/recipe.py:26",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeRepository.delete",
+   "REQ-003-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeRepository.delete",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:RecipeRepository.delete",
+   "class:RecipeRepository",
+   "part_of"
+  ],
+  [
+   "method:RecipeRepository.delete",
+   "file:src/recipe_repository.py:130",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeRepository.find_all",
+   "REQ-011-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeRepository.find_all",
+   "class:RecipeRepository",
+   "part_of"
+  ],
+  [
+   "method:RecipeRepository.find_all",
+   "file:src/recipe_repository.py:44",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeRepository.find_by_id",
+   "REQ-001-AC3",
+   "specifies"
+  ],
+  [
+   "method:RecipeRepository.find_by_id",
+   "class:RecipeRepository",
+   "part_of"
+  ],
+  [
+   "method:RecipeRepository.find_by_id",
+   "file:src/recipe_repository.py:81",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeRepository.save",
+   "REQ-009-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeRepository.save",
+   "REQ-009-AC2",
+   "specifies"
+  ],
+  [
+   "method:RecipeRepository.save",
+   "class:RecipeRepository",
+   "part_of"
+  ],
+  [
+   "method:RecipeRepository.save",
+   "file:src/recipe_repository.py:32",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeRepository.update",
+   "REQ-002-AC3",
+   "specifies"
+  ],
+  [
+   "method:RecipeRepository.update",
+   "class:RecipeRepository",
+   "part_of"
+  ],
+  [
+   "method:RecipeRepository.update",
+   "file:src/recipe_repository.py:111",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeService.create_recipe",
+   "REQ-001-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.create_recipe",
+   "REQ-014-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.create_recipe",
+   "class:RecipeService",
+   "part_of"
+  ],
+  [
+   "method:RecipeService.create_recipe",
+   "file:src/recipe_service.py:33",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeService.delete_recipe",
+   "REQ-003-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.delete_recipe",
+   "REQ-003-AC2",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.delete_recipe",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.delete_recipe",
+   "class:RecipeService",
+   "part_of"
+  ],
+  [
+   "method:RecipeService.delete_recipe",
+   "file:src/recipe_service.py:76",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeService.get_recipe",
+   "REQ-001-AC2",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.get_recipe",
+   "REQ-001-AC3",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.get_recipe",
+   "class:RecipeService",
+   "part_of"
+  ],
+  [
+   "method:RecipeService.get_recipe",
+   "file:src/recipe_service.py:91",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeService.list_recipes",
+   "REQ-001-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.list_recipes",
+   "REQ-002-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.list_recipes",
+   "REQ-006-AC4",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.list_recipes",
+   "class:RecipeService",
+   "part_of"
+  ],
+  [
+   "method:RecipeService.list_recipes",
+   "file:src/recipe_service.py:87",
+   "implemented_in"
+  ],
+  [
+   "method:RecipeService.update_recipe",
+   "REQ-002-AC1",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.update_recipe",
+   "REQ-002-AC2",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.update_recipe",
+   "REQ-002-AC3",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.update_recipe",
+   "REQ-014-AC2",
+   "specifies"
+  ],
+  [
+   "method:RecipeService.update_recipe",
+   "class:RecipeService",
+   "part_of"
+  ],
+  [
+   "method:RecipeService.update_recipe",
+   "file:src/recipe_service.py:52",
+   "implemented_in"
+  ],
+  [
+   "method:ShoppingListService.add_manual_item",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:ShoppingListService.add_manual_item",
+   "REQ-008-AC2",
+   "specifies"
+  ],
+  [
+   "method:ShoppingListService.add_manual_item",
+   "class:ShoppingListService",
+   "part_of"
+  ],
+  [
+   "method:ShoppingListService.add_manual_item",
+   "file:src/shopping_list_service.py:46",
+   "implemented_in"
+  ],
+  [
+   "method:ShoppingListService.delete_manual_item",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:ShoppingListService.delete_manual_item",
+   "REQ-008-AC3",
+   "specifies"
+  ],
+  [
+   "method:ShoppingListService.delete_manual_item",
+   "class:ShoppingListService",
+   "part_of"
+  ],
+  [
+   "method:ShoppingListService.delete_manual_item",
+   "file:src/shopping_list_service.py:51",
+   "implemented_in"
+  ],
+  [
+   "method:ShoppingListService.get_shopping_list",
+   "class:ShoppingListService",
+   "part_of"
+  ],
+  [
+   "method:ShoppingListService.get_shopping_list",
+   "file:src/shopping_list_service.py:29",
+   "implemented_in"
+  ],
+  [
+   "method:WeekCalendar.days",
+   "REQ-004-AC1",
+   "specifies"
+  ],
+  [
+   "method:WeekCalendar.days",
+   "REQ-013-AC1",
+   "specifies"
+  ],
+  [
+   "method:WeekCalendar.days",
+   "class:WeekCalendar",
+   "part_of"
+  ],
+  [
+   "method:WeekCalendar.days",
+   "file:src/week_calendar.py:25",
+   "implemented_in"
+  ],
+  [
+   "method:WeekCalendar.next_week",
+   "REQ-005-AC1",
+   "specifies"
+  ],
+  [
+   "method:WeekCalendar.next_week",
+   "class:WeekCalendar",
+   "part_of"
+  ],
+  [
+   "method:WeekCalendar.next_week",
+   "file:src/week_calendar.py:34",
+   "implemented_in"
+  ],
+  [
+   "method:WeekCalendar.previous_week",
+   "REQ-005-AC2",
+   "specifies"
+  ],
+  [
+   "method:WeekCalendar.previous_week",
+   "class:WeekCalendar",
+   "part_of"
+  ],
+  [
+   "method:WeekCalendar.previous_week",
+   "file:src/week_calendar.py:38",
+   "implemented_in"
+  ],
+  [
+   "method:WeekCalendar.week_start_of",
+   "REQ-013-AC2",
+   "specifies"
+  ],
+  [
+   "method:WeekCalendar.week_start_of",
+   "REQ-013-AC3",
+   "specifies"
+  ],
+  [
+   "method:WeekCalendar.week_start_of",
+   "class:WeekCalendar",
+   "part_of"
+  ],
+  [
+   "method:WeekCalendar.week_start_of",
+   "file:src/week_calendar.py:29",
+   "implemented_in"
+  ]
+ ]
+}

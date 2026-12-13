@@ -1,0 +1,17 @@
+@startuml
+title Components
+left to right direction
+component "Core" as comp_Core
+component "Web" as comp_Web
+interface "IGame" as if_IGame
+interface "IGameView" as if_IGameView
+interface "IScore" as if_IScore
+interface "IWinChecker" as if_IWinChecker
+comp_Core -- if_IGame
+comp_Core -- if_IWinChecker
+comp_Core -- if_IScore
+comp_Web -- if_IGameView
+comp_Web ..> if_IGame : use
+comp_Web ..> if_IWinChecker : use
+comp_Web ..> if_IScore : use
+@enduml

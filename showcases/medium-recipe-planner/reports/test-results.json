@@ -1,0 +1,639 @@
+{
+ "ok": true,
+ "status": "passed",
+ "tests": [
+  {
+   "name": "test_uc01_recipe_list_renders_under_one_second",
+   "file": "tests/test_performance.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.316,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_shopping_list_renders_under_one_second",
+   "file": "tests/test_performance.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.045,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc05_two_users_load_week_plan_under_one_second",
+   "file": "tests/test_performance.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.021,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_full_dataset_survives_restart",
+   "file": "tests/test_persistence.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.085,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_data_survives_unexpected_restart",
+   "file": "tests/test_persistence.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.013,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_recipe_shared_between_sessions",
+   "file": "tests/test_persistence.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.025,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_week_shows_seven_days_with_three_slots",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.03,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_assign_recipe_to_empty_dinner_slot",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.013,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_plan_entries_survive_restart",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.011,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc05_navigate_forward_one_week",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc05_navigate_backward_one_week",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc05_far_future_empty_week_is_usable",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.011,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_week_days_are_monday_to_sunday",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc05_sunday_entry_stays_in_original_week",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_shopping_list_uses_only_this_weeks_days",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.03,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_all_slots_hold_exactly_one_recipe",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.021,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_dinner_slot_keeps_only_pasta_after_reopen",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_shopping_list_has_at_most_one_entry_per_slot",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.035,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_assigning_another_recipe_replaces_the_slot",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.019,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_replaced_recipe_leaves_shopping_list",
+   "file": "tests/test_plan.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.014,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_week_start_of_always_returns_the_monday_of_that_week",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.061,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_get_week_never_reports_two_entries_in_one_slot",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.731,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_assign_recipe_replaces_the_entry_of_a_filled_slot",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.381,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_shopping_list_scales_and_aggregates_every_entry",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.402,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc07_delete_manual_item_never_touches_another_week",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.352,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_upsert_entry_uses_the_slot_as_unique_key",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.323,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_find_by_week_returns_at_most_21_entries",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 1.15,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_is_recipe_planned_follows_the_entries_of_any_week",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.449,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc04_database_enforces_one_entry_per_slot",
+   "file": "tests/test_properties.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.292,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_create_recipe_appears_in_list",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_recipe_detail_shows_ingredients_and_ordered_steps",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.011,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_recipe_survives_restart",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.011,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_change_servings_shows_in_list_and_detail",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_add_ingredient_and_remove_step",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.013,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_edit_survives_restart",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_delete_unplanned_recipe",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.011,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_delete_planned_recipe_is_refused",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc03_delete_after_plan_entries_removed",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_free_text_unit_is_stored_and_displayed",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.008,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc02_free_text_unit_can_be_edited",
+   "file": "tests/test_recipes.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc01_create_recipe_then_list",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.033,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc02_get_then_update_recipe",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.022,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc03_delete_planned_recipe_is_refused",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.019,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc04_assign_recipe_to_dinner_slot",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.016,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc05_navigate_forward_and_back",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.013,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc06_open_shopping_list",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.018,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc07_add_and_delete_manual_item",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.016,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc08_clear_slot_then_delete_recipe",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.018,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc09_change_servings_of_plan_entry",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.019,
+   "counterexample": null
+  },
+  {
+   "name": "test_sc10_open_app_page_without_login",
+   "file": "tests/test_scenarios.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.015,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_plan_entry_scales_ingredient_amounts",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_changing_servings_changes_shopping_amounts",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_same_servings_keeps_recipe_amounts",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_scaling_does_not_change_stored_recipe",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_aggregates_same_ingredient_and_unit",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_same_ingredient_different_units_stay_separate",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_shopping_list_contains_exactly_three_recipes",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_empty_week_has_no_ingredient_lines",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_unit_matching_is_case_insensitive",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_g_and_grams_are_different_units",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_scaled_amount_rounded_to_two_decimals",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_whole_amount_has_no_decimals",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_no_amount_has_more_than_two_decimals",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.0,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc07_manual_item_only_on_its_own_week",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.008,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc07_manual_item_survives_plan_changes",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.013,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc07_deleted_manual_item_stays_deleted_after_restart",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_shopping_list_items_have_no_tick_state",
+   "file": "tests/test_shopping_list.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_empty_week_shopping_list_reports_its_monday",
+   "file": "tests/test_shopping_list_week_start.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.024,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_empty_week_shopping_list_normalises_a_date_inside_the_week",
+   "file": "tests/test_shopping_list_week_start.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.014,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc07_manual_item_on_an_empty_week_keeps_the_week_and_its_item",
+   "file": "tests/test_shopping_list_week_start.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.017,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_get_shopping_list_sets_week_start_for_an_empty_week",
+   "file": "tests/test_shopping_list_week_start.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.008,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_get_shopping_list_sets_monday_for_a_date_inside_an_empty_week",
+   "file": "tests/test_shopping_list_week_start.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_no_login_required_to_open_pages",
+   "file": "tests/test_web.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.021,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_app_features_reachable_in_browser",
+   "file": "tests/test_web.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.021,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc01_create_plan_and_shopping_list_via_web",
+   "file": "tests/test_web.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.023,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_shopping_list_has_no_tick_controls",
+   "file": "tests/test_web.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.022,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc06_clicking_item_does_not_change_state",
+   "file": "tests/test_web.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.022,
+   "counterexample": null
+  },
+  {
+   "name": "test_uc07_add_and_delete_manual_items_without_ticking",
+   "file": "tests/test_web.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.019,
+   "counterexample": null
+  }
+ ],
+ "passed": 78,
+ "failed": 0,
+ "errors": 0,
+ "skipped": 0,
+ "structured": true,
+ "exit_code": 0,
+ "message": "78 passed, 0 skipped.",
+ "time": "2026-12-13T17:09:10+00:00",
+ "of_the_exported_code": true
+}

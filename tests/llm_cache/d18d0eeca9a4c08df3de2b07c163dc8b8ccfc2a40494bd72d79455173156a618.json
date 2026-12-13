@@ -1,0 +1,66 @@
+{
+ "saved_at": "2026-12-09T12:42:33+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Orchestrator"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{\"only_tests\": true, \"system\": true, \"why\": \"Fixing the system tests' login: they use a wrong admin password and should take it from config.example — the tests are wrong, the program is not.\"}",
+    "call_id": "call-369e1c8c-8eea-4144-a353-1ba9e0ded375",
+    "name": "test_engineer",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796820151-jfbCeTC4IpgFSdz7w094"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 3848,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 3712,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 104,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 3952,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 104,
+   "prompt_tokens": 3848,
+   "total_tokens": 3952,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 3712,
+    "video_tokens": 0
+   },
+   "cost": 5.481728e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 5.481728e-05,
+    "upstream_inference_prompt_cost": 2.424128e-05,
+    "upstream_inference_completions_cost": 3.0576e-05
+   }
+  }
+ }
+}

@@ -1,0 +1,313 @@
+@startuml
+title Classes
+hide empty members
+skinparam packageStyle folder
+package "Web Front End" as pkg_Web_Front_End {
+  class "AuthController" as AuthController {
+    +login(email: str, password: str): SessionInfo
+    +changePassword(newPassword: str): bool
+  }
+  class "MemberAdminController" as MemberAdminController {
+    +createMember(name: str, email: str, initialPassword: str, adminFlag: bool): MemberView
+    +updateMember(memberId: str, name: str, email: str, adminFlag: bool): MemberView
+    +setAdminFlag(memberId: str, adminFlag: bool): bool
+    +deleteMember(memberId: str): bool
+    +listMembers(): List[MemberView]
+  }
+  class "TeamCourtController" as TeamCourtController {
+    +saveTeam(name: str, sport: str, playerIds: List[str]): TeamView
+    +saveCourt(name: str, sport: str): CourtView
+    +listCourts(): List[dict]
+    +listTeams(): List[dict]
+    +listMembers(): List[dict]
+  }
+  class "BookingController" as BookingController {
+    +bookCourt(courtId: str, start: datetime): BookingView
+    +cancelBooking(bookingId: str): bool
+    +bookCourtForMatch(courtId: str, start: datetime, matchId: str): BookingView
+    +listMyBookings(): List[dict]
+  }
+  class "MatchAdminController" as MatchAdminController {
+    +scheduleMatch(adminId: str, dateTime: datetime, sport: str, homeTeamId: str, awayTeamId: str, courtId: str): MatchView
+    +listMatches(): List[dict]
+  }
+  class "ScoreController" as ScoreController {
+    +startMatch(matchId: str): ScoreView
+    +enterPoint(matchId: str, side: str): ScoreView
+    +undoLastEntry(matchId: str): ScoreView
+    +correctResult(matchId: str, correctedResult: dict): ScoreView
+  }
+  class "ScoreboardController" as ScoreboardController {
+    +getScoreboard(): ScoreboardView
+  }
+  class "ScoreboardPoller" as ScoreboardPoller {
+    +intervalMs: int
+    +poll(): ScoreboardView
+  }
+  class "IndexPage" as IndexPage {
+    +sections: List[str]
+    +pollIntervalMs: int
+    +render(): str
+    +formatScore(score: dict): str
+  }
+  class "ReminderController" as ReminderController {
+    +getReminders(): List[ReminderView]
+  }
+  class "FeeController" as FeeController {
+    +setYearlyFee(year: int, amount: Decimal): FeeScheduleView
+    +markPaid(memberId: str, year: int): FeeRecordView
+    +getFeeRecord(memberId: str, year: int): FeeRecordView
+  }
+  class "BackupController" as BackupController {
+    +restore(backupPath: str): bool
+  }
+}
+package "Members and Teams Service" as pkg_Members_and_Teams_Service {
+  class "MemberRecord" as MemberRecord {
+    +name: str
+    +email: str
+    +password: str
+    +adminFlag: bool
+    +feeStatus: str
+  }
+  class "Team" as Team {
+    +name: str
+    +sport: str
+    +playerIds: List[str]
+    +playerNames: List[str]
+  }
+  class "FeeSchedule" as FeeSchedule {
+    +year: int
+    +amount: Decimal
+  }
+  class "FeeRecord" as FeeRecord {
+    +memberId: str
+    +year: int
+    +amount: Decimal
+    +paid: bool
+  }
+  class "MemberRepository" as MemberRepository {
+    +findByEmail(email: str): MemberRecord
+    +findById(memberId: str): MemberRecord
+    +findAll(): List[MemberRecord]
+    +save(member: MemberRecord): MemberRecord
+    +delete(memberId: str): bool
+  }
+  class "TeamRepository" as TeamRepository {
+    +findById(teamId: str): Team
+    +findAll(): List[Team]
+    +save(team: Team): Team
+  }
+  class "FeeScheduleRepository" as FeeScheduleRepository {
+    +findSchedule(year: int): FeeSchedule
+    +saveSchedule(schedule: FeeSchedule): FeeSchedule
+  }
+  class "FeeRepository" as FeeRepository {
+    +findByMemberAndYear(memberId: str, year: int): FeeRecord
+    +findOrCreate(memberId: str, year: int, amount: Decimal): FeeRecord
+    +updateAmountForYear(year: int, amount: Decimal): int
+    +listOpenForYear(year: int): List[FeeRecord]
+    +save(record: FeeRecord): FeeRecord
+  }
+  class "AuthService" as AuthService {
+    +login(email: str, password: str): SessionInfo
+    +changePassword(memberId: str, newPassword: str): bool
+    +isAdmin(memberId: str): bool
+  }
+  class "MemberAdminService" as MemberAdminService {
+    +createMember(name: str, email: str, initialPassword: str, adminFlag: bool): MemberRecord
+    +updateMember(memberId: str, name: str, email: str, adminFlag: bool): MemberRecord
+    +setAdminFlag(memberId: str, adminFlag: bool): bool
+    +deleteMember(memberId: str): bool
+    +listMembers(): List[MemberRecord]
+    +listMemberNames(): List[dict]
+  }
+  class "TeamService" as TeamService {
+    +saveTeam(name: str, sport: str, playerIds: List[str]): Team
+    +getTeam(teamId: str): Team
+    +listTeams(): List[Team]
+  }
+  class "FeeService" as FeeService {
+    +setYearlyFee(year: int, amount: Decimal): FeeSchedule
+    +ensureFeeRecord(memberId: str, year: int): FeeRecord
+    +ensureFeeRecordsForYear(year: int): int
+    +listOpenFeeRecords(year: int): List[FeeRecord]
+    +markPaid(memberId: str, year: int): FeeRecord
+    +getFeeRecord(memberId: str, year: int): FeeRecord
+  }
+}
+package "Court Booking Service" as pkg_Court_Booking_Service {
+  class "Court" as Court {
+    +name: str
+    +sport: str
+  }
+  class "Booking" as Booking {
+    +courtId: str
+    +memberId: str
+    +start: datetime
+    +end: datetime
+    +matchId: str
+    +status: str
+  }
+  class "Match" as Match {
+    +dateTime: datetime
+    +sport: str
+    +homeTeamId: str
+    +awayTeamId: str
+    +courtId: str
+    +status: str
+  }
+  class "CourtRepository" as CourtRepository {
+    +findById(courtId: str): Court
+    +findAll(): List[Court]
+    +save(court: Court): Court
+  }
+  class "BookingRepository" as BookingRepository {
+    +findById(bookingId: str): Booking
+    +findByCourtAndRange(courtId: str, start: datetime, end: datetime): List[Booking]
+    +countOpenByMember(memberId: str): int
+    +findOpenByMember(memberId: str): List[Booking]
+    +findFutureByMember(memberId: str): List[Booking]
+    +save(booking: Booking): Booking
+  }
+  class "MatchRepository" as MatchRepository {
+    +findById(matchId: str): Match
+    +findAll(): List[Match]
+    +updateStatus(matchId: str, status: str): Match
+    +save(match: Match): Match
+  }
+  class "CourtService" as CourtService {
+    +saveCourt(name: str, sport: str): Court
+    +listCourts(): List[Court]
+  }
+  class "BookingService" as BookingService {
+    +bookCourt(memberId: str, courtId: str, start: datetime): Booking
+    +cancelBooking(memberId: str, bookingId: str): bool
+    +listMyBookings(memberId: str): List[dict]
+    +bookCourtForMatch(adminId: str, courtId: str, start: datetime, matchId: str): Booking
+    +cancelFutureBookingsForMember(memberId: str): int
+  }
+  class "MatchService" as MatchService {
+    +scheduleMatch(adminId: str, dateTime: datetime, sport: str, homeTeamId: str, awayTeamId: str, courtId: str): Match
+    +getMatch(matchId: str): Match
+    +updateMatchStatus(matchId: str, status: str): Match
+    +listMatches(): List[dict]
+  }
+}
+package "Live Score Service" as pkg_Live_Score_Service {
+  class "MatchScore" as MatchScore {
+    +matchId: str
+    +sport: str
+    +status: str
+    +winnerSide: str
+    +points: List[int]
+    +games: List[int]
+    +finishedSets: List[List[int]]
+    +finishedGames: List[List[int]]
+    +history: List[dict]
+  }
+  class "MatchScoreRepository" as MatchScoreRepository {
+    +findById(matchId: str): MatchScore
+    +findLive(): List[MatchScore]
+    +findFinished(): List[MatchScore]
+    +save(score: MatchScore): MatchScore
+  }
+  class "TennisScorer" as TennisScorer {
+    +addPoint(score: MatchScore, side: str): MatchScore
+    +undo(score: MatchScore): MatchScore
+  }
+  class "BadmintonScorer" as BadmintonScorer {
+    +addPoint(score: MatchScore, side: str): MatchScore
+    +undo(score: MatchScore): MatchScore
+  }
+  class "ScoreService" as ScoreService {
+    +startMatch(matchId: str): MatchScore
+    +enterPoint(matchId: str, side: str): MatchScore
+    +undoLastEntry(matchId: str): MatchScore
+    +correctResult(matchId: str, correctedResult: dict): MatchScore
+    +getScoreboard(): ScoreboardView
+  }
+}
+package "Reminder Job" as pkg_Reminder_Job {
+  class "Reminder" as Reminder {
+    +memberId: str
+    +year: int
+    +memberName: str
+    +amount: Decimal
+    +daysOverdue: int
+    +writtenAt: datetime
+  }
+  class "ReminderRepository" as ReminderRepository {
+    +existsForMemberAndYear(memberId: str, year: int): bool
+    +save(reminder: Reminder): Reminder
+    +findAll(): List[Reminder]
+  }
+  class "ReminderService" as ReminderService {
+    +createOverdueReminders(today: date): int
+    +getReminders(): List[Reminder]
+  }
+  class "ReminderJob" as ReminderJob {
+    +runAt: str
+    +runDaily(): int
+  }
+}
+package "Backup Job" as pkg_Backup_Job {
+  class "BackupService" as BackupService {
+    +createDailyBackup(): str
+    +restore(backupPath: str): bool
+  }
+  class "BackupJob" as BackupJob {
+    +runAt: str
+    +runDaily(): str
+  }
+}
+AuthController ..> AuthService : HTTP/JSON Members API
+MemberAdminController ..> MemberAdminService : HTTP/JSON Members API
+TeamCourtController ..> TeamService : HTTP/JSON Members API
+TeamCourtController ..> CourtService : HTTP/JSON Booking API
+TeamCourtController ..> MemberAdminService : HTTP/JSON Members API member names
+BookingController ..> BookingService : HTTP/JSON Booking API
+MatchAdminController ..> MatchService : HTTP/JSON Booking API
+ScoreController ..> ScoreService : HTTP/JSON Score API
+ScoreboardController ..> ScoreService : HTTP/JSON Score API
+ScoreboardPoller ..> ScoreboardController : HTTP polling every 1-2 s
+ScoreboardPoller ..> IndexPage : formatScore
+IndexPage ..> AuthController
+IndexPage ..> MemberAdminController
+IndexPage ..> TeamCourtController : GET /api/courts, GET /api/teams, GET /api/members/names
+IndexPage ..> BookingController : GET /api/bookings/mine
+IndexPage ..> MatchAdminController : GET /api/matches
+IndexPage ..> ScoreController
+IndexPage ..> FeeController : Mark fee paid
+IndexPage ..> ReminderController
+IndexPage ..> BackupController
+IndexPage ..> ScoreboardController : polled by the scoreboard section
+ReminderController ..> ReminderService : HTTP/JSON Reminder API
+FeeController ..> FeeService : HTTP/JSON Fee API
+BackupController ..> BackupService : HTTP/JSON Backup API
+AuthService ..> MemberRepository
+MemberAdminService ..> MemberRepository
+MemberAdminService ..> FeeService : in-process fee record
+MemberAdminService ..> BookingService : HTTP/JSON cancel future bookings
+TeamService ..> TeamRepository
+TeamService ..> MemberRepository
+FeeService ..> FeeScheduleRepository
+FeeService ..> FeeRepository
+FeeService ..> MemberRepository
+CourtService ..> CourtRepository
+BookingService ..> BookingRepository
+BookingService ..> CourtRepository
+MatchService ..> MatchRepository
+MatchService ..> CourtRepository
+MatchService ..> TeamService : HTTP/JSON Members API team names
+MatchService ..> BookingService : reserve the court slot for the match
+ScoreService ..> MatchScoreRepository
+ScoreService ..> TennisScorer
+ScoreService ..> BadmintonScorer
+ScoreService ..> MatchService : HTTP/JSON Booking API match read and status
+ScoreService ..> TeamService : HTTP/JSON Members API team names
+ReminderService ..> FeeService : HTTP/JSON Fee API (ensure fee records, list open fees)
+ReminderService ..> ReminderRepository
+ReminderJob ..> ReminderService
+BackupJob ..> BackupService
+@enduml

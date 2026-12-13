@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household recipe planner</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f7f7f4; color: #222; }
+  header { background: #2f6b4f; color: #fff; padding: 0.6rem 1rem; }
+  header h1 { font-size: 1.1rem; margin: 0; }
+  nav { display: flex; gap: 0.5rem; padding: 0.6rem 1rem; background: #e6ece7; }
+  nav button { padding: 0.4rem 0.8rem; border: 1px solid #2f6b4f; background: #fff; color: #2f6b4f; border-radius: 4px; cursor: pointer; }
+  nav button.active { background: #2f6b4f; color: #fff; }
+  main { padding: 1rem; }
+  section { margin-bottom: 1.5rem; }
+  h2 { font-size: 1rem; margin: 0.5rem 0; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; vertical-align: top; text-align: left; font-size: 0.9rem; }
+  th { background: #eef2ee; }
+  input[type=text], input[type=number], textarea { width: 100%; box-sizing: border-box; padding: 0.25rem; }
+  textarea { min-height: 3rem; }
+  .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.4rem 0; }
+  .msg { color: #a12; font-size: 0.85rem; min-height: 1.1rem; }
+  .muted { color: #666; font-size: 0.85rem; }
+  .hidden { display: none; }
+  .slotcell { display: flex; flex-direction: column; gap: 0.25rem; min-width: 170px; }
+  .slotcell select, .slotcell input { width: 100%; }
+  ul { list-style: none; padding-left: 0; }
+  li { background: #fff; border: 1px solid #ccc; padding: 0.3rem 0.5rem; margin-bottom: 0.3rem; display: flex; justify-content: space-between; gap: 0.5rem; }
+  button.small { font-size: 0.8rem; padding: 0.15rem 0.45rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<header><h1>Household recipe planner</h1></header>
+<nav>
+  <button id="tab-recipes" class="active" type="button">Recipes</button>
+  <button id="tab-plan" type="button">Week plan</button>
+  <button id="tab-shopping" type="button">Shopping list</button>
+</nav>
+<main>
+  <p id="global-msg" class="msg"></p>
+  <p class="muted">No login: everyone in the household sees the same recipes, plans and lists.</p>
+
+  <!-- Recipes -->
+  <section id="view-recipes">
+    <div class="row">
+      <button type="button" id="btn-new-recipe">New recipe</button>
+    </div>
+
+    <div id="recipe-form-wrap" class="hidden">
+      <h2 id="recipe-form-title">New recipe</h2>
+      <div class="row">
+        <label>Title <input type="text" id="recipe-title"></label>
+        <label>Servings <input type="number" id="recipe-servings" min="1" value="4"></label>
+      </div>
+      <h2>Ingredients</h2>
+      <table>
+        <thead><tr><th>Name</th><th>Amount</th><th>Unit</th><th></th></tr></thead>
+        <tbody id="ingredient-rows"></tbody>
+      </table>
+      <div class="row"><button type="button" id="btn-add-ingredient">Add ingredient</button></div>
+      <h2>Steps (in order)</h2>
+      <table>
+        <thead><tr><th>#</th><th>Step</th><th></th></tr></thead>
+        <tbody id="step-rows"></tbody>
+      </table>
+      <div class="row"><button type="button" id="btn-add-step">Add step</button></div>
+      <div class="row">
+        <button type="button" id="btn-save-recipe">Save recipe</button>
+        <button type="button" id="btn-cancel-recipe">Cancel</button>
+      </div>
+    </div>
+
+    <h2>All recipes</h2>
+    <table>
+      <thead><tr><th>Title</th><th>Servings</th><th>Ingredients</th><th>Steps</th><th></th></tr></thead>
+      <tbody id="recipe-rows"></tbody>
+    </table>
+  </section>
+
+  <!-- Week plan -->
+  <section id="view-plan" class="hidden">
+    <div class="row">
+      <button type="button" id="btn-prev-week">&larr; Previous week</button>
+      <strong id="plan-week-start"></strong>
+      <button type="button" id="btn-next-week">Next week &rarr;</button>
+    </div>
+    <h2>Breakfast, lunch and dinner, Monday to Sunday</h2>
+    <table>
+      <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead>
+      <tbody id="plan-rows"></tbody>
+    </table>
+  </section>
+
+  <!-- Shopping list -->
+  <section id="view-shopping" class="hidden">
+    <div class="row">
+      <button type="button" id="btn-prev-week-shop">&larr; Previous week</button>
+      <strong id="shop-week-start"></strong>
+      <button type="button" id="btn-next-week-shop">Next week &rarr;</button>
+    </div>
+    <h2>What to buy (planned recipes scaled to the plan entries)</h2>
+    <ul id="shopping-lines"></ul>
+    <h2>Extra items for this week</h2>
+    <div class="row">
+      <input type="text" id="manual-text" placeholder="e.g. kitchen roll">
+      <button type="button" id="btn-add-manual">Add item</button>
+    </div>
+    <ul id="manual-items"></ul>
+  </section>
+</main>
+
+<script>
+const state = {
+  recipes: [],
+  editingRecipeId: null,
+  planWeekStart: null,
+  previousWeekStart: null,
+  nextWeekStart: null,
+  plan: null,
+  shopWeekStart: null,
+  shopPreviousWeekStart: null,
+  shopNextWeekStart: null,
+  shopping: null,
+};
+
+function isoDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + day;
+}
+
+function todayMonday() {
+  const now = new Date();
+  const offset = (now.getDay() + 6) % 7; // Monday = 0
+  now.setDate(now.getDate() - offset);
+  return isoDate(now);
+}
+
+function showMessage(text) {
+  document.getElementById("global-msg").textContent = text || "";
+}
+
+function escapeHtml(text) {
+  return String(text == null ? "" : text)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function api(method, path, body) {
+  const options = { method: method, headers: {} };
+  if (body !== undefined) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch(path, options);
+  if (response.status === 204) return null;
+  let data = null;
+  try { data = await response.json(); } catch (e) { data = null; }
+  if (!response.ok) {
+    let detail = "Request failed (" + response.status + ")";
+    if (data && data.detail) {
+      detail = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail);
+    }
+    throw new Error(detail);
+  }
+  return data;
+}
+
+/* ---------- Tabs ---------- */
+function switchTab(name) {
+  for (const key of ["recipes", "plan", "shopping"]) {
+    document.getElementById("view-" + key).classList.toggle("hidden", key !== name);
+    document.getElementById("tab-" + key).classList.toggle("active", key === name);
+  }
+  if (name === "recipes") loadRecipes();
+  if (name === "plan") loadPlan(state.planWeekStart || todayMonday());
+  if (name === "shopping") loadShopping(state.shopWeekStart || todayMonday());
+}
+
+/* ---------- Recipes (UC-01, UC-02, UC-03) ---------- */
+async function loadRecipes() {
+  showMessage("");
+  try {
+    const data = await api("GET", "/api/recipes");
+    state.recipes = (data && data.recipes) ? data.recipes : [];
+    renderRecipes();
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+function renderRecipes() {
+  const body = document.getElementById("recipe-rows");
+  body.innerHTML = "";
+  if (state.recipes.length === 0) {
+    body.innerHTML = '<tr><td colspan="5" class="muted">No recipes yet.</td></tr>';
+    return;
+  }
+  for (const recipe of state.recipes) {
+    const tr = document.createElement("tr");
+    const ingredients = recipe.ingredients
+      .map(item => item.amount + " " + item.unit + " " + item.name).join(", ");
+    const steps = recipe.steps.map(step => step.position + ". " + step.text).join(" ");
+    tr.innerHTML =
+      "<td>" + escapeHtml(recipe.title) + "</td>" +
+      "<td>" + recipe.servings + "</td>" +
+      "<td>" + escapeHtml(ingredients) + "</td>" +
+      "<td>" + escapeHtml(steps) + "</td>";
+    const actions = document.createElement("td");
+    const edit = document.createElement("button");
+    edit.type = "button"; edit.className = "small"; edit.textContent = "Edit";
+    edit.onclick = () => openRecipeForm(recipe.id);
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "small"; del.textContent = "Delete";
+    del.onclick = () => deleteRecipe(recipe.id);
+    actions.appendChild(edit);
+    actions.appendChild(document.createTextNode(" "));
+    actions.appendChild(del);
+    tr.appendChild(actions);
+    body.appendChild(tr);
+  }
+}
+
+function addIngredientRow(name, amount, unit) {
+  const row = document.createElement("tr");
+  row.innerHTML =
+    '<td><input type="text" class="ing-name"></td>' +
+    '<td><input type="number" class="ing-amount" step="any"></td>' +
+    '<td><input type="text" class="ing-unit"></td>' +
+    '<td><button type="button" class="small">Remove</button></td>';
+  row.querySelector(".ing-name").value = name || "";
+  row.querySelector(".ing-amount").value = (amount === undefined || amount === null) ? "" : amount;
+  row.querySelector(".ing-unit").value = unit || "";
+  row.querySelector("button").onclick = () => row.remove();
+  document.getElementById("ingredient-rows").appendChild(row);
+}
+
+function renumberSteps() {
+  const rows = document.querySelectorAll("#step-rows tr");
+  rows.forEach((row, index) => {
+    row.querySelector(".step-position").textContent = String(index + 1);
+  });
+}
+
+function addStepRow(text) {
+  const row = document.createElement("tr");
+  row.innerHTML =
+    '<td class="step-position"></td>' +
+    '<td><textarea class="step-text"></textarea></td>' +
+    '<td><button type="button" class="small">Remove</button></td>';
+  row.querySelector(".step-text").value = text || "";
+  row.querySelector("button").onclick = () => { row.remove(); renumberSteps(); };
+  document.getElementById("step-rows").appendChild(row);
+  renumberSteps();
+}
+
+function openRecipeForm(recipeId) {
+  state.editingRecipeId = recipeId || null;
+  document.getElementById("ingredient-rows").innerHTML = "";
+  document.getElementById("step-rows").innerHTML = "";
+  document.getElementById("recipe-form-wrap").classList.remove("hidden");
+  if (!recipeId) {
+    document.getElementById("recipe-form-title").textContent = "New recipe";
+    document.getElementById("recipe-title").value = "";
+    document.getElementById("recipe-servings").value = "4";
+    addIngredientRow();
+    addStepRow();
+    return;
+  }
+  api("GET", "/api/recipes/" + recipeId).then(recipe => {
+    document.getElementById("recipe-form-title").textContent = "Edit recipe: " + recipe.title;
+    document.getElementById("recipe-title").value = recipe.title;
+    document.getElementById("recipe-servings").value = recipe.servings;
+    for (const ingredient of recipe.ingredients) {
+      addIngredientRow(ingredient.name, ingredient.amount, ingredient.unit);
+    }
+    for (const step of recipe.steps) addStepRow(step.text);
+    if (recipe.ingredients.length === 0) addIngredientRow();
+    if (recipe.steps.length === 0) addStepRow();
+  }).catch(e => showMessage(e.message));
+}
+
+function collectRecipePayload() {
+  const title = document.getElementById("recipe-title").value.trim();
+  const servings = parseInt(document.getElementById("recipe-servings").value, 10);
+  const ingredients = [];
+  document.querySelectorAll("#ingredient-rows tr").forEach(row => {
+    const name = row.querySelector(".ing-name").value.trim();
+    const amountRaw = row.querySelector(".ing-amount").value;
+    const unit = row.querySelector(".ing-unit").value.trim();
+    if (!name && amountRaw === "" && !unit) return;
+    ingredients.push({ name: name, amount: parseFloat(amountRaw || "0"), unit: unit });
+  });
+  const steps = [];
+  document.querySelectorAll("#step-rows tr").forEach(row => {
+    const text = row.querySelector(".step-text").value.trim();
+    if (text) steps.push(text);
+  });
+  return { title: title, servings: servings, ingredients: ingredients, steps: steps };
+}
+
+async function saveRecipe() {
+  const payload = collectRecipePayload();
+  if (!payload.title) { showMessage("A title is required."); return; }
+  if (!payload.servings || payload.servings <= 0) {
+    showMessage("The servings number must be a positive number."); return;
+  }
+  try {
+    if (state.editingRecipeId) {
+      await api("PUT", "/api/recipes/" + state.editingRecipeId, payload);
+    } else {
+      await api("POST", "/api/recipes", payload);
+    }
+    document.getElementById("recipe-form-wrap").classList.add("hidden");
+    state.editingRecipeId = null;
+    showMessage("Recipe saved.");
+    await loadRecipes();
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+async function deleteRecipe(recipeId) {
+  if (!confirm("Delete this recipe?")) return;
+  try {
+    await api("DELETE", "/api/recipes/" + recipeId);
+    showMessage("Recipe deleted.");
+    await loadRecipes();
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+/* ---------- Week plan (UC-04, UC-05) ---------- */
+async function loadPlan(weekStart) {
+  showMessage("");
+  try {
+    const data = await api("GET", "/api/weeks/" + weekStart + "/plan");
+    state.plan = data;
+    state.planWeekStart = data.week_start;
+    state.previousWeekStart = data.previous_week_start;
+    state.nextWeekStart = data.next_week_start;
+    if (state.recipes.length === 0) {
+      const recipes = await api("GET", "/api/recipes");
+      state.recipes = (recipes && recipes.recipes) ? recipes.recipes : [];
+    }
+    renderPlan();
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+function renderPlan() {
+  document.getElementById("plan-week-start").textContent =
+    "Week of " + state.plan.week_start + " (Monday to Sunday)";
+  const body = document.getElementById("plan-rows");
+  body.innerHTML = "";
+  for (const day of state.plan.days) {
+    const tr = document.createElement("tr");
+    const dayCell = document.createElement("th");
+    dayCell.textContent = day.day;
+    tr.appendChild(dayCell);
+    for (const slotEntry of day.slots) {
+      tr.appendChild(renderSlotCell(day.day, slotEntry.slot, slotEntry.entry));
+    }
+    body.appendChild(tr);
+  }
+}
+
+function renderSlotCell(day, slot, entry) {
+  const td = document.createElement("td");
+  const cell = document.createElement("div");
+  cell.className = "slotcell";
+
+  const select = document.createElement("select");
+  const empty = document.createElement("option");
+  empty.value = ""; empty.textContent = "(no recipe)";
+  select.appendChild(empty);
+  for (const recipe of state.recipes) {
+    const option = document.createElement("option");
+    option.value = String(recipe.id);
+    option.textContent = recipe.title;
+    select.appendChild(option);
+  }
+  select.value = entry ? String(entry.recipe_id) : "";
+  cell.appendChild(select);
+
+  const servings = document.createElement("input");
+  servings.type = "number";
+  servings.min = "1";
+  servings.placeholder = "servings";
+  if (entry) servings.value = entry.servings;
+  cell.appendChild(servings);
+
+  const buttons = document.createElement("div");
+
+  const assign = document.createElement("button");
+  assign.type = "button"; assign.className = "small"; assign.textContent = "Save";
+  assign.onclick = () => saveSlot(day, slot, select.value, servings.value);
+  buttons.appendChild(assign);
+
+  const change = document.createElement("button");
+  change.type = "button"; change.className = "small"; change.textContent = "Servings";
+  change.onclick = () => changeServings(day, slot, servings.value);
+  buttons.appendChild(change);
+
+  if (entry) {
+    const clear = document.createElement("button");
+    clear.type = "button"; clear.className = "small"; clear.textContent = "Clear";
+    clear.onclick = () => clearSlot(day, slot);
+    buttons.appendChild(clear);
+  }
+  cell.appendChild(buttons);
+  td.appendChild(cell);
+  return td;
+}
+
+async function saveSlot(day, slot, recipeId, servingsValue) {
+  const servings = parseInt(servingsValue, 10);
+  if (!recipeId) { showMessage("Pick a recipe for " + day + " " + slot + "."); return; }
+  if (!servings || servings <= 0) {
+    showMessage("The servings number must be a positive number."); return;
+  }
+  try {
+    await api("PUT", "/api/weeks/" + state.planWeekStart + "/plan/" + day + "/" + slot,
+      { recipe_id: parseInt(recipeId, 10), servings: servings });
+    await loadPlan(state.planWeekStart);
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+async function changeServings(day, slot, servingsValue) {
+  const servings = parseInt(servingsValue, 10);
+  if (!servings || servings <= 0) {
+    showMessage("The servings number must be a positive number."); return;
+  }
+  try {
+    await api("PUT", "/api/weeks/" + state.planWeekStart + "/plan/" + day + "/" + slot,
+      { servings: servings });
+    await loadPlan(state.planWeekStart);
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+async function clearSlot(day, slot) {
+  try {
+    await api("DELETE", "/api/weeks/" + state.planWeekStart + "/plan/" + day + "/" + slot);
+    await loadPlan(state.planWeekStart);
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+/* ---------- Shopping list (UC-06, UC-07) ---------- */
+async function loadShopping(weekStart) {
+  showMessage("");
+  try {
+    const data = await api("GET", "/api/weeks/" + weekStart + "/shopping-list");
+    state.shopping = data;
+    state.shopWeekStart = data.week_start;
+    renderShopping();
+    await refreshShopNeighbours(data.week_start);
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+/* The neighbouring Mondays come from the API (D-012), so the browser never repeats
+   the Monday-to-Sunday rule of REQ-013. */
+async function refreshShopNeighbours(weekStart) {
+  try {
+    const plan = await api("GET", "/api/weeks/" + weekStart + "/plan");
+    state.shopPreviousWeekStart = plan.previous_week_start;
+    state.shopNextWeekStart = plan.next_week_start;
+  } catch (e) {
+    state.shopPreviousWeekStart = null;
+    state.shopNextWeekStart = null;
+  }
+}
+
+function renderShopping() {
+  document.getElementById("shop-week-start").textContent = "Week of " + state.shopping.week_start;
+  const lines = document.getElementById("shopping-lines");
+  lines.innerHTML = "";
+  if (!state.shopping.lines || state.shopping.lines.length === 0) {
+    lines.innerHTML = '<li class="muted">Nothing planned for this week.</li>';
+  } else {
+    for (const line of state.shopping.lines) {
+      const li = document.createElement("li");
+      li.innerHTML = "<span>" + escapeHtml(line.name) + "</span>" +
+        "<span>" + escapeHtml(line.amount + " " + line.unit) + "</span>";
+      lines.appendChild(li);
+    }
+  }
+  const manual = document.getElementById("manual-items");
+  manual.innerHTML = "";
+  if (!state.shopping.manual_items || state.shopping.manual_items.length === 0) {
+    manual.innerHTML = '<li class="muted">No extra items.</li>';
+  } else {
+    for (const item of state.shopping.manual_items) {
+      const li = document.createElement("li");
+      const text = document.createElement("span");
+      text.textContent = item.text;
+      const del = document.createElement("button");
+      del.type = "button"; del.className = "small"; del.textContent = "Delete";
+      del.onclick = () => deleteManualItem(item.id);
+      li.appendChild(text);
+      li.appendChild(del);
+      manual.appendChild(li);
+    }
+  }
+}
+
+async function addManualItem() {
+  const input = document.getElementById("manual-text");
+  const text = input.value.trim();
+  if (!text) { showMessage("The item text must not be empty."); return; }
+  try {
+    await api("POST", "/api/weeks/" + state.shopWeekStart + "/shopping-list/items", { text: text });
+    input.value = "";
+    await loadShopping(state.shopWeekStart);
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+async function deleteManualItem(itemId) {
+  try {
+    await api("DELETE", "/api/weeks/" + state.shopWeekStart + "/shopping-list/items/" + itemId);
+    await loadShopping(state.shopWeekStart);
+  } catch (e) {
+    showMessage(e.message);
+  }
+}
+
+/* ---------- Wiring ---------- */
+document.getElementById("tab-recipes").onclick = () => switchTab("recipes");
+document.getElementById("tab-plan").onclick = () => switchTab("plan");
+document.getElementById("tab-shopping").onclick = () => switchTab("shopping");
+
+document.getElementById("btn-new-recipe").onclick = () => openRecipeForm(null);
+document.getElementById("btn-cancel-recipe").onclick = () => {
+  document.getElementById("recipe-form-wrap").classList.add("hidden");
+  state.editingRecipeId = null;
+};
+document.getElementById("btn-add-ingredient").onclick = () => addIngredientRow();
+document.getElementById("btn-add-step").onclick = () => addStepRow();
+document.getElementById("btn-save-recipe").onclick = saveRecipe;
+
+document.getElementById("btn-prev-week").onclick = () => {
+  if (state.previousWeekStart) loadPlan(state.previousWeekStart);
+};
+document.getElementById("btn-next-week").onclick = () => {
+  if (state.nextWeekStart) loadPlan(state.nextWeekStart);
+};
+
+document.getElementById("btn-prev-week-shop").onclick = () => {
+  if (state.shopPreviousWeekStart) loadShopping(state.shopPreviousWeekStart);
+};
+document.getElementById("btn-next-week-shop").onclick = () => {
+  if (state.shopNextWeekStart) loadShopping(state.shopNextWeekStart);
+};
+document.getElementById("btn-add-manual").onclick = addManualItem;
+
+loadRecipes();
+</script>
+</body>
+</html>

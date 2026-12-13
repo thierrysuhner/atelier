@@ -1,0 +1,9 @@
+@startuml
+title SC-10: Open the app page at / without login (UC-05)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "ApiController" as p_ApiController
+p_Member -> p_ApiController : index_page()
+p_Member -> p_ApiController : get_week_plan(week_start)
+@enduml

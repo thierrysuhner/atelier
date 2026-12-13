@@ -1,0 +1,1476 @@
+{
+ "results": [
+  {
+   "fingerprint": "5f6435ba01040542b04b",
+   "time": "2026-12-13T17:46:55+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/fee_service.py",
+     "line": 10,
+     "code": "F401",
+     "message": "`member_record.MemberRecord` imported but unused",
+     "severity": "warning",
+     "text": "src/fee_service.py:10: `member_record.MemberRecord` imported but unused (ruff F401)",
+     "key": "src/fee_service.py: F401 `member_record.MemberRecord` imported but unused"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/index_page.py",
+     "line": 106,
+     "code": "reportReturnType",
+     "message": "Type \"None\" is not assignable to return type \"dict[Unknown, Unknown]\"",
+     "severity": "warning",
+     "text": "src/index_page.py:106: Type \"None\" is not assignable to return type \"dict[Unknown, Unknown]\" (pyright reportReturnType)",
+     "key": "src/index_page.py: reportReturnType Type \"None\" is not assignable to return type \"dict[Unknown, Unknown]\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 12,
+     "code": "F401",
+     "message": "`fastapi.responses.FileResponse` imported but unused",
+     "severity": "warning",
+     "text": "src/main.py:12: `fastapi.responses.FileResponse` imported but unused (ruff F401)",
+     "key": "src/main.py: F401 `fastapi.responses.FileResponse` imported but unused"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 171,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/main.py:171: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/main.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 194,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:194: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 219,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:219: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 244,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:244: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 254,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:254: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 264,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:264: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 283,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:283: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 298,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:298: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 323,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:323: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 324,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\"",
+     "severity": "warning",
+     "text": "src/main.py:324: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 338,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:338: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 340,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:340: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 360,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:360: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 363,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:363: Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 377,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:377: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 387,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:387: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 415,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:415: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 447,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:447: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/match_score_repository.py",
+     "line": 91,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"points\" of type \"List[int]\" in function \"__init__\"",
+     "severity": "warning",
+     "text": "src/match_score_repository.py:91: Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"points\" of type \"List[int]\" in function \"__init__\" (pyright reportArgumentType)",
+     "key": "src/match_score_repository.py: reportArgumentType Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"points\" of type \"List[int]\" in function \"__init__\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/match_score_repository.py",
+     "line": 92,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"games\" of type \"List[int]\" in function \"__init__\"",
+     "severity": "warning",
+     "text": "src/match_score_repository.py:92: Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"games\" of type \"List[int]\" in function \"__init__\" (pyright reportArgumentType)",
+     "key": "src/match_score_repository.py: reportArgumentType Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"games\" of type \"List[int]\" in function \"__init__\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 81,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"status\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:81: \"status\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"status\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 83,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"sport\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:83: \"sport\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"sport\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 84,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\"",
+     "severity": "warning",
+     "text": "src/score_service.py:84: Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\" (pyright reportArgumentType)",
+     "key": "src/score_service.py: reportArgumentType Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/team_service.py",
+     "line": 57,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"Team | None\" cannot be assigned to parameter \"team\" of type \"Team\" in function \"_withPlayerNames\"",
+     "severity": "warning",
+     "text": "src/team_service.py:57: Argument of type \"Team | None\" cannot be assigned to parameter \"team\" of type \"Team\" in function \"_withPlayerNames\" (pyright reportArgumentType)",
+     "key": "src/team_service.py: reportArgumentType Argument of type \"Team | None\" cannot be assigned to parameter \"team\" of type \"Team\" in function \"_withPlayerNames\""
+    }
+   ],
+   "note": null
+  },
+  {
+   "fingerprint": "81b9fdd5094d7f4617d8",
+   "time": "2026-12-13T17:46:15+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/fee_service.py",
+     "line": 10,
+     "code": "F401",
+     "message": "`member_record.MemberRecord` imported but unused",
+     "severity": "warning",
+     "text": "src/fee_service.py:10: `member_record.MemberRecord` imported but unused (ruff F401)",
+     "key": "src/fee_service.py: F401 `member_record.MemberRecord` imported but unused"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/index_page.py",
+     "line": 94,
+     "code": "reportReturnType",
+     "message": "Type \"None\" is not assignable to return type \"dict[Unknown, Unknown]\"",
+     "severity": "warning",
+     "text": "src/index_page.py:94: Type \"None\" is not assignable to return type \"dict[Unknown, Unknown]\" (pyright reportReturnType)",
+     "key": "src/index_page.py: reportReturnType Type \"None\" is not assignable to return type \"dict[Unknown, Unknown]\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 12,
+     "code": "F401",
+     "message": "`fastapi.responses.FileResponse` imported but unused",
+     "severity": "warning",
+     "text": "src/main.py:12: `fastapi.responses.FileResponse` imported but unused (ruff F401)",
+     "key": "src/main.py: F401 `fastapi.responses.FileResponse` imported but unused"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 171,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/main.py:171: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/main.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 194,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:194: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 219,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:219: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 244,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:244: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 254,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:254: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 264,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:264: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 283,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:283: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 298,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:298: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 323,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:323: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 324,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\"",
+     "severity": "warning",
+     "text": "src/main.py:324: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 338,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:338: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 340,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:340: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 360,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:360: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 363,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:363: Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 377,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:377: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 387,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:387: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 415,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:415: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 447,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:447: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/match_score_repository.py",
+     "line": 91,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"points\" of type \"List[int]\" in function \"__init__\"",
+     "severity": "warning",
+     "text": "src/match_score_repository.py:91: Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"points\" of type \"List[int]\" in function \"__init__\" (pyright reportArgumentType)",
+     "key": "src/match_score_repository.py: reportArgumentType Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"points\" of type \"List[int]\" in function \"__init__\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/match_score_repository.py",
+     "line": 92,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"games\" of type \"List[int]\" in function \"__init__\"",
+     "severity": "warning",
+     "text": "src/match_score_repository.py:92: Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"games\" of type \"List[int]\" in function \"__init__\" (pyright reportArgumentType)",
+     "key": "src/match_score_repository.py: reportArgumentType Argument of type \"list[Literal[0]] | list[int]\" cannot be assigned to parameter \"games\" of type \"List[int]\" in function \"__init__\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 81,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"status\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:81: \"status\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"status\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 83,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"sport\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:83: \"sport\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"sport\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 84,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\"",
+     "severity": "warning",
+     "text": "src/score_service.py:84: Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\" (pyright reportArgumentType)",
+     "key": "src/score_service.py: reportArgumentType Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/team_service.py",
+     "line": 57,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"Team | None\" cannot be assigned to parameter \"team\" of type \"Team\" in function \"_withPlayerNames\"",
+     "severity": "warning",
+     "text": "src/team_service.py:57: Argument of type \"Team | None\" cannot be assigned to parameter \"team\" of type \"Team\" in function \"_withPlayerNames\" (pyright reportArgumentType)",
+     "key": "src/team_service.py: reportArgumentType Argument of type \"Team | None\" cannot be assigned to parameter \"team\" of type \"Team\" in function \"_withPlayerNames\""
+    }
+   ],
+   "note": null
+  },
+  {
+   "fingerprint": "7756e0973097fbb27a06",
+   "time": "2026-12-13T15:58:28+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/fee_service.py",
+     "line": 10,
+     "code": "F401",
+     "message": "`member_record.MemberRecord` imported but unused",
+     "severity": "warning",
+     "text": "src/fee_service.py:10: `member_record.MemberRecord` imported but unused (ruff F401)",
+     "key": "src/fee_service.py: F401 `member_record.MemberRecord` imported but unused"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 12,
+     "code": "F401",
+     "message": "`fastapi.responses.FileResponse` imported but unused",
+     "severity": "warning",
+     "text": "src/main.py:12: `fastapi.responses.FileResponse` imported but unused (ruff F401)",
+     "key": "src/main.py: F401 `fastapi.responses.FileResponse` imported but unused"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 171,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/main.py:171: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/main.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 194,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:194: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 219,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:219: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 244,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:244: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 254,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:254: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 264,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:264: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 283,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:283: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 298,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:298: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 323,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:323: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 324,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\"",
+     "severity": "warning",
+     "text": "src/main.py:324: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 338,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:338: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 340,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:340: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 360,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:360: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 362,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:362: Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 376,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:376: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 386,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:386: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 414,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:414: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 446,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:446: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 87,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"status\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:87: \"status\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"status\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 89,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"sport\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:89: \"sport\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"sport\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 90,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\"",
+     "severity": "warning",
+     "text": "src/score_service.py:90: Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\" (pyright reportArgumentType)",
+     "key": "src/score_service.py: reportArgumentType Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\""
+    }
+   ],
+   "note": null
+  },
+  {
+   "fingerprint": "9e3da66ee57765d02f36",
+   "time": "2026-12-13T15:55:06+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/fee_service.py",
+     "line": 10,
+     "code": "F401",
+     "message": "`member_record.MemberRecord` imported but unused",
+     "severity": "warning",
+     "text": "src/fee_service.py:10: `member_record.MemberRecord` imported but unused (ruff F401)",
+     "key": "src/fee_service.py: F401 `member_record.MemberRecord` imported but unused"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 169,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/main.py:169: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/main.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 192,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:192: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 217,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:217: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 242,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:242: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 252,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:252: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 262,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:262: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 281,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:281: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 296,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:296: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 309,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:309: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 310,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\"",
+     "severity": "warning",
+     "text": "src/main.py:310: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 324,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:324: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 326,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:326: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 340,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:340: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 342,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:342: Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 356,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:356: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 366,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:366: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 394,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:394: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 426,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:426: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 84,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"status\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:84: \"status\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"status\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 86,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"sport\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:86: \"sport\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"sport\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 87,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\"",
+     "severity": "warning",
+     "text": "src/score_service.py:87: Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\" (pyright reportArgumentType)",
+     "key": "src/score_service.py: reportArgumentType Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\""
+    }
+   ],
+   "note": null
+  },
+  {
+   "fingerprint": "85c92fac15b852c3d8ce",
+   "time": "2026-12-08T12:18:38+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/fee_service.py",
+     "line": 10,
+     "code": "F401",
+     "message": "`member_record.MemberRecord` imported but unused",
+     "severity": "warning",
+     "text": "src/fee_service.py:10: `member_record.MemberRecord` imported but unused (ruff F401)",
+     "key": "src/fee_service.py: F401 `member_record.MemberRecord` imported but unused"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 160,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/main.py:160: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/main.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 177,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:177: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 202,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:202: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 225,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:225: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 235,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:235: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 245,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:245: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 263,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:263: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 277,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:277: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 290,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:290: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 291,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\"",
+     "severity": "warning",
+     "text": "src/main.py:291: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 305,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:305: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 307,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:307: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 320,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:320: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 322,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:322: Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 336,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:336: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 346,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:346: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 373,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:373: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 404,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:404: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 84,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"status\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:84: \"status\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"status\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 86,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"sport\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:86: \"sport\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"sport\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 87,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\"",
+     "severity": "warning",
+     "text": "src/score_service.py:87: Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\" (pyright reportArgumentType)",
+     "key": "src/score_service.py: reportArgumentType Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\""
+    }
+   ],
+   "note": null
+  },
+  {
+   "fingerprint": "dfbcb20bd0a6ae35977f",
+   "time": "2026-12-08T12:18:33+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/fee_service.py",
+     "line": 10,
+     "code": "F401",
+     "message": "`member_record.MemberRecord` imported but unused",
+     "severity": "warning",
+     "text": "src/fee_service.py:10: `member_record.MemberRecord` imported but unused (ruff F401)",
+     "key": "src/fee_service.py: F401 `member_record.MemberRecord` imported but unused"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 160,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/main.py:160: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/main.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 177,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:177: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 202,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:202: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 225,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:225: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 235,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:235: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 245,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:245: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 263,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:263: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 277,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:277: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 290,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:290: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 291,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\"",
+     "severity": "warning",
+     "text": "src/main.py:291: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourt\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 305,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:305: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 307,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:307: Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"start\" of type \"datetime\" in function \"bookCourtForMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 320,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:320: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/main.py",
+     "line": 322,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\"",
+     "severity": "warning",
+     "text": "src/main.py:322: Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\" (pyright reportArgumentType)",
+     "key": "src/main.py: reportArgumentType Argument of type \"datetime | None\" cannot be assigned to parameter \"dateTime\" of type \"datetime\" in function \"scheduleMatch\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 336,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:336: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 346,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:346: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 373,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:373: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/main.py",
+     "line": 404,
+     "code": "B008",
+     "message": "Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+     "severity": "warning",
+     "text": "src/main.py:404: Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable (ruff B008)",
+     "key": "src/main.py: B008 Do not perform function call `Body` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 84,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"status\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:84: \"status\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"status\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 86,
+     "code": "reportOptionalMemberAccess",
+     "message": "\"sport\" is not a known attribute of \"None\"",
+     "severity": "warning",
+     "text": "src/score_service.py:86: \"sport\" is not a known attribute of \"None\" (pyright reportOptionalMemberAccess)",
+     "key": "src/score_service.py: reportOptionalMemberAccess \"sport\" is not a known attribute of \"None\""
+    },
+    {
+     "tool": "pyright",
+     "file": "src/score_service.py",
+     "line": 87,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\"",
+     "severity": "warning",
+     "text": "src/score_service.py:87: Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\" (pyright reportArgumentType)",
+     "key": "src/score_service.py: reportArgumentType Argument of type \"MatchScore | None\" cannot be assigned to parameter \"score\" of type \"MatchScore\" in function \"addPoint\""
+    }
+   ],
+   "note": null
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+@startuml
+title ACT-03: Open a page of the app without login (UC-05)
+start
+:Visitor requests / in a standard web browser;
+if (the requested path is the app page /?) then (yes)
+  :ApiController.index_page returns the contents of src/index.html with Content-Type text/html and status 200;
+else (no)
+  :ApiController answers the JSON API request under /api/... as usual;
+endif
+:No login, account creation or password prompt is shown and no redirect to a login page happens;
+:The browser renders the single-page app, from which the week plan, the recipe list and the shopping list are reachable;
+stop
+@enduml

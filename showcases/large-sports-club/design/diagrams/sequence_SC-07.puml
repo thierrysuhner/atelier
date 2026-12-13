@@ -1,0 +1,14 @@
+@startuml
+title SC-07: Member books a free court slot (UC-06)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "BookingController" as p_BookingController
+participant "BookingService" as p_BookingService
+participant "BookingRepository" as p_BookingRepository
+p_Member -> p_BookingController : bookCourt(courtId, start)
+p_BookingController -> p_BookingService : bookCourt(memberId, courtId, start)
+p_BookingService -> p_BookingRepository : countOpenByMember(memberId)
+p_BookingService -> p_BookingRepository : findByCourtAndRange(courtId, start, end)
+p_BookingService -> p_BookingRepository : save(booking)
+@enduml

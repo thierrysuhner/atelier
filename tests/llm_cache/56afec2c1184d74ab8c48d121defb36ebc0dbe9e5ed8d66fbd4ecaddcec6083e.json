@@ -1,0 +1,81 @@
+{
+ "saved_at": "2026-12-07T20:32:46+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Bug Fixer"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{\"path\":\"/project/src/loan_service.py\"}",
+    "call_id": "call-f812d282-9c06-4495-af3c-2f1bbc7e3040",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796675565-n09MPwMT9JfsrKdTkTOA"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/tests/test_library.py\"}",
+    "call_id": "call-a9574d64-cdf2-40a7-804a-63ca452677e3",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796675565-n09MPwMT9JfsrKdTkTOA"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 1996,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 1536,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 82,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 2078,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 82,
+   "prompt_tokens": 1996,
+   "total_tokens": 2078,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 1536,
+    "video_tokens": 0
+   },
+   "cost": 7.746e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 7.746e-05,
+    "upstream_inference_prompt_cost": 3.482e-05,
+    "upstream_inference_completions_cost": 4.264e-05
+   }
+  }
+ }
+}

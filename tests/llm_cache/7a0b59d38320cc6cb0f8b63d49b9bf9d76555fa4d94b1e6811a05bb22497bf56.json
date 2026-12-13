@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-10T17:10:37+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Architect"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Only a warning, deliberate. Now validate class diagram.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922636-8U95vVrSGNnppAad1Qxi",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"diagram\": \"class\"}",
+    "call_id": "chatcmpl-tool-8186a78b7de58319",
+    "name": "diagram_source",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922636-8U95vVrSGNnppAad1Qxi"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 17804,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 14336,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 52,
+   "output_tokens_details": {
+    "reasoning_tokens": 14
+   },
+   "total_tokens": 17856,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 52,
+   "prompt_tokens": 17804,
+   "total_tokens": 17856,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 14,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 14336,
+    "video_tokens": 0
+   },
+   "cost": 0.000318708,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000318708,
+    "upstream_inference_prompt_cost": 0.000303108,
+    "upstream_inference_completions_cost": 1.56e-05
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-11T11:51:19+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Explorer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Empty title → 500 (auto-reported, don't report). 21-char title → 303 accepted. AC1 says title 1-20 chars. A 21-char title was accepted. Let me verify it saved and is shown.\n\nAC1: \"Given a title of 1 to 20 characters ... when submits, then shown\". It doesn't explicitly say >20 should be refused. Hmm. The criterion only defines valid range but doesn't state refusal for >20. AC2 is about status only. So >20 acceptance may not strictly contradict AC1, since AC1 only describes the happy path. But arguably title of 21 shouldn't be valid. However no explicit refusal requirement. Let me not over-report.\n\nActually the interesting one: empty title gave 500. That's auto-reported.\n\nLet me open list to check 21-char task saved.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796989877-GZRKNGTFu95OD1MY7FTU",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"path\": \"/\"}",
+    "call_id": "call_eb67162aaf394861a63b87ae",
+    "name": "open",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796989877-GZRKNGTFu95OD1MY7FTU"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 4122,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 3840,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 218,
+   "output_tokens_details": {
+    "reasoning_tokens": 181
+   },
+   "total_tokens": 4340,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 218,
+   "prompt_tokens": 4122,
+   "total_tokens": 4340,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 181,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 3840,
+    "video_tokens": 0
+   },
+   "cost": 0.000152572,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000152572,
+    "upstream_inference_prompt_cost": 4.3572e-05,
+    "upstream_inference_completions_cost": 0.000109
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "time": "2026-12-08T09:26:12+00:00",
+ "session": "S2",
+ "use_cases": [
+  "UC-01",
+  "UC-02",
+  "UC-03",
+  "UC-04"
+ ],
+ "steps": 147,
+ "findings": [],
+ "note": null
+}

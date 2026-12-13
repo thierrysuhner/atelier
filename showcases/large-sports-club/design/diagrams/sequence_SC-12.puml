@@ -1,0 +1,22 @@
+@startuml
+title SC-12: Referee undoes the last entry and admin corrects a result (UC-10)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "ScoreController" as p_ScoreController
+participant "ScoreService" as p_ScoreService
+participant "MatchScoreRepository" as p_MatchScoreRepository
+participant "TennisScorer" as p_TennisScorer
+participant "MatchService" as p_MatchService
+participant "MatchRepository" as p_MatchRepository
+p_Admin -> p_ScoreController : undoLastEntry(matchId)
+p_ScoreController -> p_ScoreService : undoLastEntry(matchId)
+p_ScoreService -> p_MatchScoreRepository : findById(matchId)
+p_ScoreService -> p_TennisScorer : undo(score)
+p_ScoreService -> p_MatchScoreRepository : save(score)
+p_ScoreService -> p_MatchService : updateMatchStatus(matchId, status)
+p_MatchService -> p_MatchRepository : updateStatus(matchId, status)
+p_Admin -> p_ScoreController : correctResult(matchId, correctedResult)
+p_ScoreController -> p_ScoreService : correctResult(matchId, correctedResult)
+p_ScoreService -> p_MatchScoreRepository : save(score)
+@enduml

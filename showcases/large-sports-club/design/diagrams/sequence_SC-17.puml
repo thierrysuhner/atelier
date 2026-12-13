@@ -1,0 +1,12 @@
+@startuml
+title SC-17: Daily backup runs and data is restored (UC-14)
+autonumber
+hide footbox
+participant "BackupJob" as p_BackupJob
+participant "BackupService" as p_BackupService
+actor "Admin" as p_Admin
+participant "BackupController" as p_BackupController
+p_BackupJob -> p_BackupService : createDailyBackup()
+p_Admin -> p_BackupController : restore(backupPath)
+p_BackupController -> p_BackupService : restore(backupPath)
+@enduml

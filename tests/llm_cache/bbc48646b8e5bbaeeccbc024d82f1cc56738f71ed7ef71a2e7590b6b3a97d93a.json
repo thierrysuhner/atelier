@@ -1,0 +1,81 @@
+{
+ "saved_at": "2026-12-10T17:09:39+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Bug Fixer"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{\"path\":\"/project/src/loan_service.py\"}",
+    "call_id": "call-0e8d2f74-3a0a-4086-be21-a19bf01f5324",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922579-t5kqCC2Lxs7b8357L933"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src/library_repository.py\"}",
+    "call_id": "call-4d0d1d1b-f032-411c-8844-dcbc28f6bbc2",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922579-t5kqCC2Lxs7b8357L933"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 2266,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 81,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 2347,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 81,
+   "prompt_tokens": 2266,
+   "total_tokens": 2347,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.00020801,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00020801,
+    "upstream_inference_prompt_cost": 0.00018128,
+    "upstream_inference_completions_cost": 2.673e-05
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+@startuml
+title ACT-01: Make a move (UC-01)
+start
+:Player clicks or taps a square;
+if (the game has already ended?) then (yes)
+  :Ignore the input: board, highlight, indicator and score stay unchanged;
+else (no)
+  if (the square is already occupied?) then (yes)
+    :Ignore the input: board, indicator and score stay unchanged;
+  else (no)
+    :Place the current player's symbol (X for player 1, O for player 2) in the square;
+    if (the placed symbol completes three in a row?) then (yes)
+      :Store the three winning indices as the highlight;
+      :Increase the win count of the winner (X or O) by exactly one;
+      :End the game, announce the winner and highlight the winning line;
+    else (no)
+      if (the board is now full?) then (yes)
+        :Store all nine indices as the highlight;
+        :Increase the draw count by exactly one;
+        :End the game and announce the draw with the whole board highlighted;
+      else (no)
+        :Clear the highlight;
+        :Pass the turn to the other player;
+        :Show "O's turn" or "X's turn";
+      endif
+    endif
+  endif
+endif
+stop
+@enduml

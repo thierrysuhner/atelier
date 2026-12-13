@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-10T17:09:28+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Test Engineer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Let me look at existing tests first.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922567-4gLVtQpr4PeBA3S0Mosa",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/tests\"}",
+    "call_id": "call-8997fe74-ffa6-4e49-bba5-2e0f800c901e",
+    "name": "list_directory",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922567-4gLVtQpr4PeBA3S0Mosa"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 4575,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 50,
+   "output_tokens_details": {
+    "reasoning_tokens": 13
+   },
+   "total_tokens": 4625,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 50,
+   "prompt_tokens": 4575,
+   "total_tokens": 4625,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 13,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.0003825,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0003825,
+    "upstream_inference_prompt_cost": 0.000366,
+    "upstream_inference_completions_cost": 1.65e-05
+   }
+  }
+ }
+}

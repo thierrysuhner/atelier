@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "steps": [
+  {
+   "step": "Deployment check",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "Build and start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "GET http://local-browser:8000/",
+   "ok": true,
+   "detail": "answered 200"
+  },
+  {
+   "step": "All services run without a crash",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "message": "It builds, starts, and works.",
+ "log": "#1 [internal] load local bake definitions\n#1 reading from stdin 710B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 1.00kB done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/node:22-slim\n#3 DONE 0.2s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 151B done\n#4 DONE 0.0s\n\n#5 [1/6] FROM docker.io/library/node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb\n#5 resolve docker.io/library/node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done\n#5 DONE 0.0s\n\n#6 [internal] load build context\n#6 transferring context: 30.41kB done\n#6 DONE 0.0s\n\n#7 [2/6] WORKDIR /app\n#7 CACHED\n\n#8 [3/6] COPY package.json ./\n#8 DONE 0.0s\n\n#9 [4/6] RUN npm install --omit=dev --ignore-scripts\n#9 0.469 \n#9 0.469 up to date, audited 1 package in 206ms\n#9 0.470 \n#9 0.470 found 0 vulnerabilities\n#9 DONE 0.5s\n\n#10 [5/6] COPY src ./src\n#10 DONE 0.0s\n\n#11 [6/6] RUN mkdir -p /data && chown -R node:node /data\n#11 DONE 0.1s\n\n#12 exporting to image\n#12 exporting layers 0.1s done\n#12 exporting manifest sha256:ca4fe39ae48bfa4778b28e95c2180c792ca16fbbe22ce4930e57100b61b95f3f done\n#12 exporting config sha256:58a32a4052285721382e5fa6180996218c40cd14c3e59581eaedbcfd48484a7f done\n#12 exporting attestation manifest sha256:0cd28daaa9341a1be1e8fc3a15d9ecbf4f9ce5b0103774b4949b3eb333a0815d done\n#12 exporting manifest list sha256:c5af415fde222b2eb6f976ff77ee175c71648083fb4100aae57d4d88d4d640a7 done\n#12 naming to docker.io/library/se-sandbox-b8e9a4b4dfd6-local-browser:latest done\n#12 unpacking to docker.io/library/se-sandbox-b8e9a4b4dfd6-local-browser:latest 0.1s done\n#12 DONE 0.3s\n\n#13 resolving provenance for metadata file\n#13 DONE 0.0s\n se-sandbox-b8e9a4b4dfd6-local-browser  Built\n Network se-sandbox-b8e9a4b4dfd6_sandbox  Creating\n Network se-sandbox-b8e9a4b4dfd6_sandbox  Created\n Volume se-sandbox-b8e9a4b4dfd6_game-data  Creating\n Volume se-sandbox-b8e9a4b4dfd6_game-data  Created\n Container se-sandbox-b8e9a4b4dfd6-local-browser-1  Creating\n Container se-sandbox-b8e9a4b4dfd6-local-browser-1  Created\n Container se-sandbox-b8e9a4b4dfd6-local-browser-1  Starting\n Container se-sandbox-b8e9a4b4dfd6-local-browser-1  Started\n Container se-sandbox-b8e9a4b4dfd6-local-browser-1  Waiting\n Container se-sandbox-b8e9a4b4dfd6-local-browser-1  Healthy\n",
+ "time": "2026-12-08T09:42:34+00:00"
+}

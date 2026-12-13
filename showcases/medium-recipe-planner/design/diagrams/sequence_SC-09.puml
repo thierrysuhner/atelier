@@ -1,0 +1,13 @@
+@startuml
+title SC-09: Change the servings of a plan entry (UC-04)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "ApiController" as p_ApiController
+participant "PlanService" as p_PlanService
+participant "PlanRepository" as p_PlanRepository
+p_Member -> p_ApiController : assign_recipe(week_start, day, slot, payload)
+p_ApiController -> p_PlanService : set_servings(week_start, day, slot, servings)
+p_PlanService -> p_PlanRepository : update_servings(week_start, day, slot, servings)
+p_PlanService -> p_PlanRepository : find_by_week(week_start)
+@enduml

@@ -1,0 +1,11 @@
+# Settings for deploy/docker-compose.yml. Copy the values you need into a .env file
+# next to run.sh (or export them) before starting the application.
+
+# Port opened on this machine only. The program itself always listens on 8000
+# inside the container, so this only changes where you reach it.
+PORT=8000
+
+# Credentials of the first admin member. They are used only on a fresh install,
+# while the data volume holds no members yet. Never put a real secret in this file.
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=change-me-please

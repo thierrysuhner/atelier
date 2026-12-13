@@ -1,0 +1,145 @@
+{
+ "saved_at": "2026-12-10T17:25:40+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Developer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "I'll start by reading the existing files to understand the current implementation.",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923539-YW7nvyW1mTZKORpzOkBP"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src/task.py\"}",
+    "call_id": "call-66bf5efc-24f9-4274-99f3-9ce14f44623a",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923539-YW7nvyW1mTZKORpzOkBP"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src/task_service.py\"}",
+    "call_id": "call-1bfcd596-b876-4cd5-9c10-2308350b3479",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923539-YW7nvyW1mTZKORpzOkBP"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src/task_repository.py\"}",
+    "call_id": "call-098f9803-84a0-4878-987f-fe8290927274",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923539-YW7nvyW1mTZKORpzOkBP"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src/task_controller.py\"}",
+    "call_id": "call-a6953d46-3807-4ff0-b4d0-48e3f5f815db",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923539-YW7nvyW1mTZKORpzOkBP"
+    }
+   },
+   {
+    "arguments": "{\"path\":\"/project/src/main.py\"}",
+    "call_id": "call-9aa72862-7382-4313-b9bb-c3163a2474b6",
+    "name": "read_text_file",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923539-YW7nvyW1mTZKORpzOkBP"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 10483,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 198,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 10681,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 198,
+   "prompt_tokens": 10483,
+   "total_tokens": 10681,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.00090398,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00090398,
+    "upstream_inference_prompt_cost": 0.00083864,
+    "upstream_inference_completions_cost": 6.534e-05
+   }
+  }
+ }
+}

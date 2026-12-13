@@ -1,0 +1,21 @@
+@startuml
+title SC-13: Visitor opens the live scoreboard (UC-11)
+autonumber
+hide footbox
+actor "Visitor" as p_Visitor
+participant "ScoreboardPoller" as p_ScoreboardPoller
+participant "ScoreboardController" as p_ScoreboardController
+participant "ScoreService" as p_ScoreService
+participant "MatchScoreRepository" as p_MatchScoreRepository
+participant "MatchService" as p_MatchService
+participant "TeamService" as p_TeamService
+participant "IndexPage" as p_IndexPage
+p_Visitor -> p_ScoreboardPoller : poll()
+p_ScoreboardPoller -> p_ScoreboardController : getScoreboard()
+p_ScoreboardController -> p_ScoreService : getScoreboard()
+p_ScoreService -> p_MatchScoreRepository : findLive()
+p_ScoreService -> p_MatchScoreRepository : findFinished()
+p_ScoreService -> p_MatchService : getMatch(matchId)
+p_ScoreService -> p_TeamService : getTeam(teamId)
+p_ScoreboardPoller -> p_IndexPage : formatScore(score)
+@enduml

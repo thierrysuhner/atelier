@@ -1,0 +1,66 @@
+{
+ "saved_at": "2026-12-09T12:42:06+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Orchestrator"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{\"asks_for_change\":false,\"why\":\"The developer asks a question about the tests (which ones use the database); nothing changes.\"}",
+    "call_id": "call-4b11d2c3-ef45-40ea-b32b-ab2d8e977070",
+    "name": "test_explain",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796820125-8xlP8ZLHf7RBORifDt1l"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 3837,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 3584,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 73,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 3910,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 73,
+   "prompt_tokens": 3837,
+   "total_tokens": 3910,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 3584,
+    "video_tokens": 0
+   },
+   "cost": 7.0807e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 7.0807e-05,
+    "upstream_inference_prompt_cost": 3.2847e-05,
+    "upstream_inference_completions_cost": 3.796e-05
+   }
+  }
+ }
+}

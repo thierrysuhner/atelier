@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Atelier</title>
+  <rect width="64" height="64" rx="15" fill="#160F0C"/>
+  <g transform="translate(9.6 9.6) scale(0.7)" fill="none" stroke="#F7F7F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4 V12"/><rect x="14" y="12" width="36" height="26" rx="3"/><path d="M8 40 H56"/><path d="M22 40 L15 60 M42 40 L49 60 M32 40 V56"/></g>
+</svg>

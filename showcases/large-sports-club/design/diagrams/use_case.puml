@@ -1,0 +1,56 @@
+@startuml
+title Use cases
+left to right direction
+skinparam packageStyle rectangle
+actor "Visitor" as A_visitor
+actor "Member" as A_member
+actor "Admin" as A_admin
+rectangle "large-sports-club" {
+  usecase "Log in\n<size:10>UC-01</size>" as UC_01
+  usecase "Manage members\n<size:10>UC-02</size>" as UC_02
+  usecase "Change own password\n<size:10>UC-03</size>" as UC_03
+  usecase "Manage teams and assign players\n<size:10>UC-04</size>" as UC_04
+  usecase "Manage courts\n<size:10>UC-05</size>" as UC_05
+  usecase "Book a court\n<size:10>UC-06</size>" as UC_06
+  usecase "Cancel a booking\n<size:10>UC-07</size>" as UC_07
+  usecase "Book a court for a club match\n<size:10>UC-08</size>" as UC_08
+  usecase "Schedule a club match\n<size:10>UC-09</size>" as UC_09
+  usecase "Enter match score as referee\n<size:10>UC-10</size>" as UC_10
+  usecase "View live scoreboard\n<size:10>UC-11</size>" as UC_11
+  usecase "Configure yearly fee and mark fees paid\n<size:10>UC-12</size>" as UC_12
+  usecase "Write and read overdue-fee reminders\n<size:10>UC-13</size>" as UC_13
+  usecase "Daily backup and restore\n<size:10>UC-14</size>" as UC_14
+}
+A_member -- UC_01
+A_admin -- UC_01
+A_admin -- UC_02
+A_member -- UC_03
+A_admin -- UC_03
+A_admin -- UC_04
+A_admin -- UC_05
+A_member -- UC_06
+A_member -- UC_07
+A_admin -- UC_08
+A_admin -- UC_09
+A_admin -- UC_10
+A_visitor -- UC_11
+A_member -- UC_11
+A_admin -- UC_11
+A_admin -- UC_12
+A_admin -- UC_13
+A_admin -- UC_14
+note right of UC_01 : REQ-001, REQ-002, REQ-019, REQ-022
+note right of UC_02 : REQ-003, REQ-004, REQ-019, REQ-023, REQ-027
+note right of UC_03 : REQ-024
+note right of UC_04 : REQ-005, REQ-019
+note right of UC_05 : REQ-006, REQ-019
+note right of UC_06 : REQ-007, REQ-008, REQ-019, REQ-021, REQ-022, REQ-025
+note right of UC_07 : REQ-009, REQ-019, REQ-028
+note right of UC_08 : REQ-008, REQ-010, REQ-019
+note right of UC_09 : REQ-011, REQ-019
+note right of UC_10 : REQ-012, REQ-013, REQ-014, REQ-015, REQ-019
+note right of UC_11 : REQ-002, REQ-016, REQ-019, REQ-021, REQ-022
+note right of UC_12 : REQ-017, REQ-019
+note right of UC_13 : REQ-018, REQ-019, REQ-026
+note right of UC_14 : REQ-019, REQ-020
+@enduml

@@ -1,0 +1,19 @@
+services:
+  local-browser:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    labels:
+      se-env.components: "Web,Core"
+      se-env.smoke: "http:8000:/"
+    environment:
+      HOST: ${HOST:-0.0.0.0}
+      DATA_DIR: ${DATA_DIR:-/data}
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    volumes:
+      - game-data:/data
+    user: node
+
+volumes:
+  game-data:

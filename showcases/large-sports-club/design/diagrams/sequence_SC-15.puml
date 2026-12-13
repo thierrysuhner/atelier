@@ -1,0 +1,22 @@
+@startuml
+title SC-15: Daily reminder job runs (UC-13)
+autonumber
+hide footbox
+participant "ReminderJob" as p_ReminderJob
+participant "ReminderService" as p_ReminderService
+participant "FeeService" as p_FeeService
+participant "MemberRepository" as p_MemberRepository
+participant "FeeScheduleRepository" as p_FeeScheduleRepository
+participant "FeeRepository" as p_FeeRepository
+participant "ReminderRepository" as p_ReminderRepository
+p_ReminderJob -> p_ReminderService : createOverdueReminders(today)
+p_ReminderService -> p_FeeService : ensureFeeRecordsForYear(year)
+p_FeeService -> p_MemberRepository : findAll()
+p_FeeService -> p_FeeScheduleRepository : findSchedule(year)
+p_FeeService -> p_FeeRepository : findOrCreate(memberId, year, amount)
+p_ReminderService -> p_FeeService : listOpenFeeRecords(year)
+p_FeeService -> p_FeeRepository : listOpenForYear(year)
+p_FeeService -> p_MemberRepository : findById(memberId)
+p_ReminderService -> p_ReminderRepository : existsForMemberAndYear(memberId, year)
+p_ReminderService -> p_ReminderRepository : save(reminder)
+@enduml

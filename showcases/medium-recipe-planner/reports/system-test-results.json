@@ -1,0 +1,450 @@
+{
+ "ok": true,
+ "status": "passed",
+ "tests": [
+  {
+   "name": "test_system_uc01_created_recipe_appears_in_list_with_its_ingredients_and_steps",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.056,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_detail_view_shows_every_ingredient_and_steps_in_order",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.004,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_recipe_is_listed_for_another_visitor_without_login",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.007,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_empty_title_is_rejected",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_blank_title_is_rejected",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_non_positive_servings_is_rejected",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.003,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_malformed_body_is_rejected",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_changed_servings_show_in_list_and_detail",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_added_ingredient_and_removed_step_are_saved",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_unit_can_be_changed_to_any_text",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_editing_an_unknown_recipe_returns_404",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_empty_title_on_edit_is_rejected",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.003,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_non_positive_servings_on_edit_is_rejected",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_malformed_edit_body_is_rejected",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.004,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_delete_unplanned_recipe_removes_it_from_list",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.011,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_delete_recipe_planned_in_a_week_is_refused",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_delete_recipe_planned_in_a_distant_week_is_refused",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_clearing_one_of_two_plan_entries_still_blocks_deletion",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.011,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_delete_after_all_plan_entries_removed_succeeds",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_delete_unknown_recipe_returns_404",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.003,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_assigning_a_recipe_shows_it_in_the_slot",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_a_filled_slot_holds_only_the_newly_assigned_recipe",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_seven_days_hold_breakfast_lunch_and_dinner",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.064,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_assigning_an_unknown_recipe_returns_404",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_assigning_to_an_unknown_day_returns_400",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_assigning_to_an_unknown_slot_returns_400",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_non_positive_servings_on_a_slot_is_refused",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_changing_servings_of_an_empty_slot_is_refused",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_malformed_slot_body_is_refused",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_plan_names_the_neighbouring_week_mondays",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.004,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_sunday_entry_stays_in_its_own_week_after_navigation",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.008,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_empty_week_in_the_past_and_future_shows_and_takes_entries",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.015,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_date_inside_a_week_names_the_whole_week",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_week_start_that_is_not_a_date_is_rejected",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_same_ingredient_is_summed_case_and_space_insensitively",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_g_and_grams_stay_two_separate_lines",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.007,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_amounts_follow_the_servings_of_the_plan_entry",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.014,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_scaled_amounts_are_rounded_to_two_decimals",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.008,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_three_planned_recipes_give_exactly_their_ingredients",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.018,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_empty_week_has_no_aggregated_lines",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_replaced_recipe_only_contributes_the_new_recipe",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_recipe_keeps_its_own_amounts_when_planned_scaled",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_shopping_list_items_carry_no_tick_off_state",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_date_inside_a_week_gives_that_weeks_shopping_list",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.011,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_week_start_that_is_not_a_date_is_rejected",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_manual_item_belongs_to_one_week_only",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.008,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_manual_item_survives_plan_changes",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_manual_item_is_deleted_by_hand",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_empty_manual_item_text_is_rejected",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_manual_item_of_a_date_inside_a_week_lands_on_that_week",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.003,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_manual_item_needs_a_week_start_that_is_a_date",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_malformed_manual_item_body_is_rejected",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_deleting_an_unknown_manual_item_returns_404",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.004,
+   "counterexample": null
+  }
+ ],
+ "passed": 53,
+ "failed": 0,
+ "errors": 0,
+ "skipped": 0,
+ "structured": true,
+ "exit_code": 0,
+ "message": "53 passed, 0 skipped.",
+ "log": ".....................................................                    [100%]\n53 passed in 1.07s\n",
+ "services": {
+  "targets": [
+   [
+    "household-web-server",
+    8000
+   ]
+  ],
+  "crashes": {}
+ },
+ "service_log": "household-web-server-1  | INFO:     172.21.0.3:57014 - \"PUT /api/weeks/2002-01-07/plan/Thursday/lunch HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57016 - \"GET /api/weeks/2002-01-07/plan HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57020 - \"GET /api/weeks/2051-11-06/plan HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57022 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57034 - \"PUT /api/weeks/2051-11-06/plan/Thursday/lunch HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57036 - \"GET /api/weeks/2051-11-06/plan HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57048 - \"GET /api/weeks/2055-09-07/plan HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57058 - \"GET /api/weeks/2055-09-07/plan HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57064 - \"GET /api/weeks/2055-09-06/plan HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57072 - \"GET /api/weeks/not-a-date/plan HTTP/1.1\" 400 Bad Request\nhousehold-web-server-1  | INFO:     172.21.0.3:57080 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57096 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57104 - \"PUT /api/weeks/2220-12-25/plan/Monday/lunch HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57116 - \"PUT /api/weeks/2220-12-25/plan/Tuesday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57120 - \"GET /api/weeks/2220-12-25/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57136 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57146 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57154 - \"PUT /api/weeks/2221-01-15/plan/Monday/breakfast HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57160 - \"PUT /api/weeks/2221-01-15/plan/Wednesday/lunch HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57168 - \"GET /api/weeks/2221-01-15/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57176 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57186 - \"PUT /api/weeks/2221-02-05/plan/Monday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57190 - \"GET /api/weeks/2221-02-05/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57196 - \"PUT /api/weeks/2221-02-05/plan/Monday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57204 - \"GET /api/weeks/2221-02-05/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57220 - \"PUT /api/weeks/2221-02-05/plan/Monday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57228 - \"GET /api/weeks/2221-02-05/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57238 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57250 - \"PUT /api/weeks/2221-02-26/plan/Friday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57266 - \"GET /api/weeks/2221-02-26/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57282 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57288 - \"PUT /api/weeks/2221-03-19/plan/Monday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57296 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57312 - \"PUT /api/weeks/2221-03-19/plan/Wednesday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57318 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57330 - \"PUT /api/weeks/2221-03-19/plan/Sunday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57338 - \"GET /api/weeks/2221-03-19/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57342 - \"GET /api/weeks/2221-04-09/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57348 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57360 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57368 - \"PUT /api/weeks/2221-04-30/plan/Tuesday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57376 - \"PUT /api/weeks/2221-04-30/plan/Tuesday/dinner HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57380 - \"GET /api/weeks/2221-04-30/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57388 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57396 - \"PUT /api/weeks/2221-05-21/plan/Saturday/lunch HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57412 - \"GET /api/recipes/37 HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57424 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57428 - \"PUT /api/weeks/2221-06-11/plan/Monday/breakfast HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57444 - \"POST /api/weeks/2221-06-11/shopping-list/items HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57448 - \"GET /api/weeks/2221-06-11/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57454 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57464 - \"PUT /api/weeks/2221-07-02/plan/Monday/lunch HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57470 - \"GET /api/weeks/2221-07-03/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57484 - \"GET /api/weeks/2221-07-03/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57492 - \"GET /api/weeks/2221-07-02/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57508 - \"GET /api/weeks/not-a-date/shopping-list HTTP/1.1\" 400 Bad Request\nhousehold-web-server-1  | INFO:     172.21.0.3:57520 - \"POST /api/weeks/2221-07-23/shopping-list/items HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57534 - \"GET /api/weeks/2221-07-23/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57536 - \"GET /api/weeks/2221-08-13/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57550 - \"POST /api/weeks/2221-09-03/shopping-list/items HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57560 - \"POST /api/recipes HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57570 - \"PUT /api/weeks/2221-09-03/plan/Monday/lunch HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57582 - \"PUT /api/weeks/2221-09-03/plan/Monday/lunch HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57596 - \"DELETE /api/weeks/2221-09-03/plan/Monday/lunch HTTP/1.1\" 204 No Content\nhousehold-web-server-1  | INFO:     172.21.0.3:57606 - \"GET /api/weeks/2221-09-03/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57618 - \"POST /api/weeks/2221-09-24/shopping-list/items HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57628 - \"POST /api/weeks/2221-09-24/shopping-list/items HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57638 - \"DELETE /api/weeks/2221-09-24/shopping-list/items/4 HTTP/1.1\" 204 No Content\nhousehold-web-server-1  | INFO:     172.21.0.3:57640 - \"GET /api/weeks/2221-09-24/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57646 - \"POST /api/weeks/2221-10-15/shopping-list/items HTTP/1.1\" 400 Bad Request\nhousehold-web-server-1  | INFO:     172.21.0.3:57658 - \"POST /api/weeks/2221-10-15/shopping-list/items HTTP/1.1\" 400 Bad Request\nhousehold-web-server-1  | INFO:     172.21.0.3:57664 - \"POST /api/weeks/2221-11-06/shopping-list/items HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57678 - \"GET /api/weeks/2221-11-05/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57686 - \"GET /api/weeks/2221-11-26/shopping-list HTTP/1.1\" 200 OK\nhousehold-web-server-1  | INFO:     172.21.0.3:57692 - \"POST /api/weeks/not-a-date/shopping-list/items HTTP/1.1\" 400 Bad Request\nhousehold-web-server-1  | INFO:     172.21.0.3:57706 - \"POST /api/weeks/2221-12-17/shopping-list/items HTTP/1.1\" 422 Unprocessable Entity\nhousehold-web-server-1  | INFO:     172.21.0.3:57710 - \"DELETE /api/weeks/2222-01-07/shopping-list/items/987654321 HTTP/1.1\" 404 Not Found\nhousehold-web-server-1  | INFO:     172.21.0.3:57714 - \"POST /api/weeks/2222-01-07/shopping-list/items HTTP/1.1\" 201 Created\nhousehold-web-server-1  | INFO:     172.21.0.3:57716 - \"DELETE /api/weeks/2222-01-28/shopping-list/items/7 HTTP/1.1\" 404 Not Found\nhousehold-web-server-1  | INFO:     172.21.0.3:57732 - \"GET /api/weeks/2222-01-07/shopping-list HTTP/1.1\" 200 OK\n",
+ "fingerprint": "b33ee1c031e77ca9fc67453ef23e7d917b68d41cc27e1891879698bb64ed0028",
+ "time": "2026-12-13T17:09:36+00:00"
+}

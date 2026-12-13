@@ -1,0 +1,257 @@
+{
+  "tech_stack": {"language": "python", "framework": "flask", "database": "sqlite", "interface": "web"},
+  "actors": [
+    {"id": "A-librarian", "name": "Librarian"},
+    {"id": "A-member", "name": "Member"}
+  ],
+  "use_cases": [
+    {"id": "UC-01", "name": "Add book", "actors": ["A-librarian"], "requirement_ids": ["REQ-001"],
+     "description": "The librarian adds a new book to the catalogue."},
+    {"id": "UC-02", "name": "Register member", "actors": ["A-librarian"], "requirement_ids": ["REQ-002"]},
+    {"id": "UC-03", "name": "Borrow book", "actors": ["A-member"], "requirement_ids": ["REQ-003"]},
+    {"id": "UC-04", "name": "Return book", "actors": ["A-member"], "requirement_ids": ["REQ-004"]},
+    {"id": "UC-05", "name": "Search catalogue", "actors": ["A-member", "A-librarian"],
+     "requirement_ids": ["REQ-005", "REQ-006"]}
+  ],
+  "classes": [
+    {
+      "name": "LibraryController",
+      "attributes": [
+        {"name": "catalog", "type": "Catalog"},
+        {"name": "members", "type": "MemberRegistry"},
+        {"name": "loans", "type": "LoanService"}
+      ],
+      "methods": [
+        {"name": "add_book", "params": [{"name": "title", "type": "str"}, {"name": "author", "type": "str"}],
+         "returns": "Response", "description": "Handles the add-book form."},
+        {"name": "register_member", "params": [{"name": "name", "type": "str"}, {"name": "email", "type": "str"}],
+         "returns": "Response", "description": "Handles the registration form."},
+        {"name": "borrow", "params": [{"name": "member_id", "type": "int"}, {"name": "book_id", "type": "int"}],
+         "returns": "Response", "description": "Handles a borrow request; shows refusals as messages."},
+        {"name": "return_book", "params": [{"name": "loan_id", "type": "int"}],
+         "returns": "Response", "description": "Handles a return; shows the late fee if there is one."},
+        {"name": "search", "params": [{"name": "query", "type": "str"}],
+         "returns": "Response", "description": "Shows the search results."}
+      ],
+      "relations": [
+        {"type": "dependency", "target": "Catalog"},
+        {"type": "dependency", "target": "MemberRegistry"},
+        {"type": "dependency", "target": "LoanService"}
+      ],
+      "use_case_ids": ["UC-01", "UC-02", "UC-03", "UC-04", "UC-05"],
+      "component": "web"
+    },
+    {
+      "name": "Catalog",
+      "attributes": [{"name": "repository", "type": "LibraryRepository"}],
+      "methods": [
+        {
+          "name": "add_book",
+          "params": [{"name": "title", "type": "str"}, {"name": "author", "type": "str"}],
+          "returns": "Book",
+          "description": "Adds a book to the catalogue.",
+          "contract": {
+            "post": ["the book is saved and available"],
+            "errors": ["ValueError('Title is required') if the title is empty or only spaces"],
+            "acceptance_criteria": ["REQ-001-AC1", "REQ-001-AC2"]
+          }
+        },
+        {
+          "name": "search",
+          "params": [{"name": "query", "type": "str"}],
+          "returns": "list[Book]",
+          "description": "Finds books whose title contains the query, ignoring case.",
+          "contract": {
+            "post": [
+              "returns every book whose title contains query (case ignored)",
+              "returns an empty list if nothing matches",
+              "answers within 1 second for 10,000 books"
+            ],
+            "acceptance_criteria": ["REQ-005-AC1", "REQ-005-AC2", "REQ-006-AC1"]
+          }
+        }
+      ],
+      "relations": [{"type": "association", "target": "LibraryRepository"}],
+      "use_case_ids": ["UC-01", "UC-05"],
+      "component": "library"
+    },
+    {
+      "name": "MemberRegistry",
+      "attributes": [{"name": "repository", "type": "LibraryRepository"}],
+      "methods": [
+        {
+          "name": "register",
+          "params": [{"name": "name", "type": "str"}, {"name": "email", "type": "str"}],
+          "returns": "Member",
+          "description": "Registers a new member.",
+          "contract": {
+            "post": ["the member is saved with a new member number"],
+            "errors": ["ValueError('Email already registered') if the email exists"],
+            "acceptance_criteria": ["REQ-002-AC1", "REQ-002-AC2"]
+          }
+        }
+      ],
+      "relations": [{"type": "association", "target": "LibraryRepository"}],
+      "use_case_ids": ["UC-02"],
+      "component": "library"
+    },
+    {
+      "name": "LoanService",
+      "attributes": [
+        {"name": "repository", "type": "LibraryRepository"},
+        {"name": "loan_days", "type": "int"},
+        {"name": "max_open_loans", "type": "int"},
+        {"name": "fee_per_day", "type": "float"}
+      ],
+      "methods": [
+        {
+          "name": "borrow",
+          "params": [{"name": "member_id", "type": "int"}, {"name": "book_id", "type": "int"}],
+          "returns": "Loan",
+          "description": "Lends an available book to a member for 14 days.",
+          "contract": {
+            "pre": ["the member and the book exist"],
+            "post": ["a Loan is saved with due date = today + 14 days", "the book is on loan"],
+            "errors": [
+              "NotAvailable('Not available') if the book is on loan",
+              "LoanLimitReached('Loan limit reached') if the member has 3 open loans"
+            ],
+            "acceptance_criteria": ["REQ-003-AC1", "REQ-003-AC2", "REQ-003-AC3"]
+          }
+        },
+        {
+          "name": "return_book",
+          "params": [{"name": "loan_id", "type": "int"}],
+          "returns": "float",
+          "description": "Ends a loan and returns the late fee (0 if on time).",
+          "contract": {
+            "pre": ["the loan exists and is open"],
+            "post": [
+              "the loan's return date is today",
+              "the book is available again",
+              "fee = 0.50 per day after the due date, saved on the loan"
+            ],
+            "acceptance_criteria": ["REQ-004-AC1", "REQ-004-AC2"]
+          }
+        }
+      ],
+      "relations": [
+        {"type": "association", "target": "LibraryRepository"},
+        {"type": "dependency", "target": "Loan", "label": "creates"}
+      ],
+      "use_case_ids": ["UC-03", "UC-04"],
+      "component": "library"
+    },
+    {
+      "name": "Book",
+      "attributes": [
+        {"name": "id", "type": "int"},
+        {"name": "title", "type": "str"},
+        {"name": "author", "type": "str"},
+        {"name": "on_loan", "type": "bool"}
+      ],
+      "use_case_ids": ["UC-01", "UC-03", "UC-04", "UC-05"],
+      "component": "library"
+    },
+    {
+      "name": "Member",
+      "attributes": [
+        {"name": "id", "type": "int"},
+        {"name": "name", "type": "str"},
+        {"name": "email", "type": "str"}
+      ],
+      "use_case_ids": ["UC-02", "UC-03"],
+      "component": "library"
+    },
+    {
+      "name": "Loan",
+      "attributes": [
+        {"name": "id", "type": "int"},
+        {"name": "book_id", "type": "int"},
+        {"name": "member_id", "type": "int"},
+        {"name": "due_date", "type": "date"},
+        {"name": "returned_on", "type": "date | None"},
+        {"name": "late_fee", "type": "float"}
+      ],
+      "relations": [
+        {"type": "association", "target": "Book", "label": "of"},
+        {"type": "association", "target": "Member", "label": "by"}
+      ],
+      "use_case_ids": ["UC-03", "UC-04"],
+      "component": "library"
+    },
+    {
+      "name": "LibraryRepository",
+      "methods": [
+        {"name": "save_book", "params": [{"name": "book", "type": "Book"}], "returns": "Book"},
+        {"name": "find_book", "params": [{"name": "book_id", "type": "int"}], "returns": "Book"},
+        {"name": "find_books", "params": [{"name": "title_part", "type": "str"}], "returns": "list[Book]"},
+        {"name": "save_member", "params": [{"name": "member", "type": "Member"}], "returns": "Member"},
+        {"name": "find_member", "params": [{"name": "member_id", "type": "int"}], "returns": "Member"},
+        {"name": "find_member_by_email", "params": [{"name": "email", "type": "str"}], "returns": "Member | None"},
+        {"name": "count_open_loans", "params": [{"name": "member_id", "type": "int"}], "returns": "int"},
+        {"name": "find_loan", "params": [{"name": "loan_id", "type": "int"}], "returns": "Loan"},
+        {"name": "save_loan", "params": [{"name": "loan", "type": "Loan"}], "returns": "Loan"}
+      ],
+      "use_case_ids": ["UC-01", "UC-02", "UC-03", "UC-04", "UC-05"],
+      "component": "storage"
+    }
+  ],
+  "components": [
+    {"name": "web", "provides": ["HTML pages"], "requires": ["library API"]},
+    {"name": "library", "provides": ["library API"], "requires": ["storage API"]},
+    {"name": "storage", "provides": ["storage API"], "requires": []}
+  ],
+  "deployment_nodes": [
+    {"name": "app server", "runs": ["web", "library", "storage"]}
+  ],
+  "scenarios": [
+    {
+      "id": "SC-01", "use_case_id": "UC-03", "name": "Successful borrow",
+      "messages": [
+        {"from": "Member", "to": "LibraryController", "call": "borrow"},
+        {"from": "LibraryController", "to": "LoanService", "call": "borrow"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "find_member"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "find_book"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "count_open_loans"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "save_loan"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "save_book"}
+      ]
+    },
+    {
+      "id": "SC-02", "use_case_id": "UC-04", "name": "Return a late book",
+      "messages": [
+        {"from": "Member", "to": "LibraryController", "call": "return_book"},
+        {"from": "LibraryController", "to": "LoanService", "call": "return_book"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "find_loan"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "find_book"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "save_loan"},
+        {"from": "LoanService", "to": "LibraryRepository", "call": "save_book"}
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT-01", "use_case_id": "UC-03", "name": "Borrow a book",
+      "steps": [
+        "Member chooses a book",
+        {"if": "book is on loan",
+         "then": ["Show 'Not available'"],
+         "else": [
+           {"if": "member has 3 open loans",
+            "then": ["Show 'Loan limit reached'"],
+            "else": ["Create loan, due in 14 days", "Mark book as on loan"]}
+         ]}
+      ]
+    },
+    {
+      "id": "ACT-02", "use_case_id": "UC-05", "name": "Search the catalogue",
+      "steps": [
+        "Enter search text",
+        {"while": "more books to check",
+         "do": [{"if": "title contains the text (case ignored)", "then": ["Add book to results"]}]},
+        "Show results"
+      ]
+    }
+  ]
+}

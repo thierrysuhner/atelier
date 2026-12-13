@@ -1,0 +1,1085 @@
+{
+  "tech_stack": {
+    "language": "typescript",
+    "framework": "none (vanilla DOM, no server)",
+    "interface": "web"
+  },
+  "actors": [
+    {
+      "id": "A-player",
+      "name": "Player"
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "name": "Make a move",
+      "actors": [
+        "A-player"
+      ],
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-004"
+      ],
+      "description": "A player clicks or taps an empty square, the symbol appears and the turn indicator updates; occupied squares and a finished game ignore input."
+    },
+    {
+      "id": "UC-02",
+      "name": "Announce win or draw",
+      "actors": [
+        "A-player"
+      ],
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-008"
+      ],
+      "description": "The game ends on the move that completes three in a row or fills the board; the result and the winning line (or the highlighted full board for a draw) stay visible until a new game starts, and the running score counts that result exactly once."
+    },
+    {
+      "id": "UC-03",
+      "name": "Start a new game",
+      "actors": [
+        "A-player"
+      ],
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-008"
+      ],
+      "description": "The always-available new game control clears the board and X starts again; nothing from earlier games is kept except the running score of the page session."
+    },
+    {
+      "id": "UC-04",
+      "name": "Open the game locally in the browser",
+      "actors": [
+        "A-player"
+      ],
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "description": "The page is opened from local files and is immediately playable without a server or network connection; the running score starts at zero."
+    }
+  ],
+  "classes": [
+    {
+      "name": "Game",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "cells",
+          "type": "Cell[9]"
+        },
+        {
+          "name": "currentPlayer",
+          "type": "PlayerSymbol"
+        },
+        {
+          "name": "status",
+          "type": "GameStatus"
+        },
+        {
+          "name": "highlight",
+          "type": "number[]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "Game",
+          "params": [],
+          "description": "Creates a fresh game: empty board, X to move, no highlight.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "all nine cells are EMPTY",
+              "currentPlayer is X (player 1)",
+              "status is IN_PROGRESS",
+              "highlight is empty"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-001-AC3",
+              "REQ-002-AC1",
+              "REQ-006-AC2"
+            ]
+          }
+        },
+        {
+          "name": "playMove",
+          "params": [
+            {
+              "name": "index",
+              "type": "number"
+            }
+          ],
+          "returns": "MoveResult",
+          "description": "Places the current player's symbol on the given square, updates turn and status and stores the highlight of the resulting state.",
+          "contract": {
+            "pre": [
+              "index is an integer 0..8"
+            ],
+            "post": [
+              "cells[index] holds X when currentPlayer is X (player 1) and O when currentPlayer is O (player 2)",
+              "the new status is the result of WinChecker.evaluate over the updated cells",
+              "when the new status is WIN, highlight is set to the three winning indices returned by WinChecker.evaluate",
+              "when the new status is DRAW, highlight is set to all nine indices so the whole board is highlighted",
+              "when the new status is IN_PROGRESS, highlight is set to empty",
+              "if the new status is IN_PROGRESS the turn passes to the other player",
+              "if the new status is WIN or DRAW the turn does not pass and currentPlayer stays unchanged, so on a WIN it still names the winner",
+              "MoveResult carries ignored, status, currentPlayer and the same highlight (empty unless WIN or DRAW)"
+            ],
+            "errors": [
+              "if status is not IN_PROGRESS, return MoveResult with ignored = true and change no state",
+              "if cells[index] is not EMPTY, return MoveResult with ignored = true and change no state",
+              "an ignored move leaves cells, currentPlayer, status and highlight exactly as they were"
+            ],
+            "acceptance_criteria": [
+              "REQ-001-AC1",
+              "REQ-002-AC2",
+              "REQ-002-AC3",
+              "REQ-002-AC4",
+              "REQ-003-AC1",
+              "REQ-003-AC2",
+              "REQ-003-AC4",
+              "REQ-004-AC1",
+              "REQ-004-AC2"
+            ]
+          }
+        },
+        {
+          "name": "reset",
+          "params": [],
+          "description": "Clears the board and starts a new game with X to move.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "all nine cells are EMPTY",
+              "currentPlayer is X",
+              "status is IN_PROGRESS",
+              "highlight is empty",
+              "no result or history of earlier games is retained by the Game"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-005-AC2",
+              "REQ-006-AC1"
+            ]
+          }
+        },
+        {
+          "name": "getCurrentPlayer",
+          "params": [],
+          "returns": "PlayerSymbol",
+          "description": "Returns whose turn it is, or the winner once the game ended in a WIN.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns currentPlayer"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-002-AC1",
+              "REQ-002-AC2"
+            ]
+          }
+        },
+        {
+          "name": "getStatus",
+          "params": [],
+          "returns": "GameStatus",
+          "description": "Returns the game status.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns status"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC3",
+              "REQ-002-AC4"
+            ]
+          }
+        },
+        {
+          "name": "getCells",
+          "params": [],
+          "returns": "Cell[]",
+          "description": "Returns the nine cells of the board.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns a copy of cells"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC3",
+              "REQ-001-AC1"
+            ]
+          }
+        },
+        {
+          "name": "getHighlight",
+          "params": [],
+          "returns": "number[]",
+          "description": "Returns the indices that must be highlighted for the current state.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns a copy of highlight",
+              "returns the three winning indices when the game ended in a WIN",
+              "returns all nine indices when the game ended in a DRAW, so the draw is highlighted",
+              "returns an empty list while the game is in progress and after reset"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC1",
+              "REQ-003-AC2",
+              "REQ-003-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "WinChecker",
+          "label": "evaluates the board"
+        },
+        {
+          "type": "association",
+          "target": "MoveResult",
+          "label": "returns"
+        },
+        {
+          "type": "association",
+          "target": "PlayerSymbol",
+          "label": "currentPlayer"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-03"
+      ],
+      "component": "Core"
+    },
+    {
+      "name": "WinChecker",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "evaluate",
+          "params": [
+            {
+              "name": "cells",
+              "type": "Cell[]"
+            }
+          ],
+          "returns": "WinResult",
+          "description": "Checks the board for three in a row or a full board.",
+          "contract": {
+            "pre": [
+              "cells has exactly nine entries"
+            ],
+            "post": [
+              "returns kind WIN with the winning symbol and the indices of the three squares when one symbol occupies a row, column or diagonal",
+              "returns kind DRAW with no line when no three in a row exist and no cell is EMPTY",
+              "returns kind NONE otherwise"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC1",
+              "REQ-003-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "association",
+          "target": "WinResult",
+          "label": "returns"
+        }
+      ],
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "component": "Core"
+    },
+    {
+      "name": "Score",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "xWins",
+          "type": "number"
+        },
+        {
+          "name": "oWins",
+          "type": "number"
+        },
+        {
+          "name": "draws",
+          "type": "number"
+        }
+      ],
+      "methods": [
+        {
+          "name": "Score",
+          "params": [],
+          "description": "Creates an all-zero running score for the page session; nothing is read from storage.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "xWins is 0",
+              "oWins is 0",
+              "draws is 0",
+              "no value is read from localStorage, sessionStorage, cookies or any other storage"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-008-AC1"
+            ]
+          }
+        },
+        {
+          "name": "record",
+          "params": [
+            {
+              "name": "result",
+              "type": "GameResult"
+            }
+          ],
+          "description": "Counts one finished game result; exactly one counter changes per call.",
+          "contract": {
+            "pre": [
+              "result is a finished game result: X_WIN, O_WIN or DRAW",
+              "the caller passes each finished game exactly once"
+            ],
+            "post": [
+              "when result is X_WIN, xWins increases by exactly one and oWins and draws are unchanged",
+              "when result is O_WIN, oWins increases by exactly one and xWins and draws are unchanged",
+              "when result is DRAW, draws increases by exactly one and xWins and oWins are unchanged",
+              "exactly one counter changes per call"
+            ],
+            "errors": [
+              "no error case: the method only ever receives a finished result and never changes more than one counter"
+            ],
+            "acceptance_criteria": [
+              "REQ-008-AC2",
+              "REQ-008-AC3",
+              "REQ-008-AC4"
+            ]
+          }
+        },
+        {
+          "name": "getXWins",
+          "params": [],
+          "returns": "number",
+          "description": "Returns how many games X has won in this page session.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns xWins, which is 0 after construction and unchanged by a new game",
+              "increases by exactly one when a game is won by X"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-008-AC1",
+              "REQ-008-AC2"
+            ]
+          }
+        },
+        {
+          "name": "getOWins",
+          "params": [],
+          "returns": "number",
+          "description": "Returns how many games O has won in this page session.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns oWins, which is 0 after construction and unchanged by a new game",
+              "increases by exactly one when a game is won by O"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-008-AC1",
+              "REQ-008-AC3"
+            ]
+          }
+        },
+        {
+          "name": "getDraws",
+          "params": [],
+          "returns": "number",
+          "description": "Returns how many games of this page session ended in a draw.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns draws, which is 0 after construction and unchanged by a new game",
+              "increases by exactly one when a game ends in a draw"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-008-AC1",
+              "REQ-008-AC4"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "GameResult",
+          "label": "counts"
+        }
+      ],
+      "use_case_ids": [
+        "UC-02",
+        "UC-03"
+      ],
+      "component": "Core"
+    },
+    {
+      "name": "GameController",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "game",
+          "type": "Game"
+        },
+        {
+          "name": "view",
+          "type": "GameView"
+        },
+        {
+          "name": "score",
+          "type": "Score"
+        }
+      ],
+      "methods": [
+        {
+          "name": "GameController",
+          "params": [
+            {
+              "name": "view",
+              "type": "GameView"
+            }
+          ],
+          "description": "Wires the page controls to a fresh game and a fresh all-zero score and renders both.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "a new Game is created",
+              "a new Score is created whose X wins, O wins and draws are all 0; the score is never read from storage",
+              "view renders the empty board with the indicator \"X's turn\", no highlight and the three zero counts",
+              "the new game control is bound and available",
+              "for each square index 0..8 bindSquareClick is called so click and tap both reach handleSquareClick"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-002-AC1",
+              "REQ-001-AC2",
+              "REQ-005-AC3",
+              "REQ-006-AC2",
+              "REQ-007-AC1",
+              "REQ-008-AC1"
+            ]
+          }
+        },
+        {
+          "name": "handleSquareClick",
+          "params": [
+            {
+              "name": "index",
+              "type": "number"
+            }
+          ],
+          "description": "Handles a click or tap on a square and counts a finished game in the score.",
+          "contract": {
+            "pre": [
+              "index is an integer 0..8"
+            ],
+            "post": [
+              "calls game.playMove(index) for both click and touch input",
+              "after playMove, when the move was not ignored and the new status is WIN, calls score.record exactly once with X_WIN if the winning game.getCurrentPlayer() is X and with O_WIN if it is O",
+              "after playMove, when the move was not ignored and the new status is DRAW, calls score.record exactly once with DRAW",
+              "when the move did not end the game, score.record is not called and all three counts stay unchanged",
+              "the score is recorded once per finished game because a finished game ignores every further click",
+              "obtains the board with game.getCells(), the turn with game.getCurrentPlayer(), the status with game.getStatus() and the highlight with game.getHighlight()",
+              "while game.getStatus() is IN_PROGRESS it renders the cells with the indicator text \"X's turn\" or \"O's turn\" from game.getCurrentPlayer(), the (empty) game.getHighlight() and the current score",
+              "when game.getStatus() is WIN it renders the result text naming the winner instead of a turn text, passes game.getHighlight() (the three winning indices) and the updated score",
+              "when game.getStatus() is DRAW it renders the draw result text instead of a turn text, passes game.getHighlight() (all nine indices) and the updated score, so the draw is highlighted"
+            ],
+            "errors": [
+              "when game.playMove returns ignored = true, the board, the highlight, the indicator text and the score are left unchanged"
+            ],
+            "acceptance_criteria": [
+              "REQ-001-AC1",
+              "REQ-001-AC2",
+              "REQ-002-AC2",
+              "REQ-002-AC4",
+              "REQ-003-AC1",
+              "REQ-003-AC2",
+              "REQ-003-AC3",
+              "REQ-004-AC1",
+              "REQ-004-AC2",
+              "REQ-008-AC2",
+              "REQ-008-AC3",
+              "REQ-008-AC4"
+            ]
+          }
+        },
+        {
+          "name": "handleNewGame",
+          "params": [],
+          "description": "Handles the new game control and keeps the running score.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "calls game.reset()",
+              "the same Score instance is kept: it is neither reset nor recreated, so the three counts stay exactly as they were",
+              "obtains the board with game.getCells(), the turn with game.getCurrentPlayer() and the (empty) highlight with game.getHighlight()",
+              "renders the empty board, the indicator \"X's turn\", no highlight and the unchanged score",
+              "any previous highlight or result text is removed",
+              "the game is playable again immediately, also when the previous game was still in progress"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-005-AC2",
+              "REQ-005-AC3",
+              "REQ-006-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "association",
+          "target": "Game",
+          "label": "controls"
+        },
+        {
+          "type": "association",
+          "target": "GameView",
+          "label": "renders via"
+        },
+        {
+          "type": "association",
+          "target": "Score",
+          "label": "keeps the running score in"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04"
+      ],
+      "component": "Web"
+    },
+    {
+      "name": "GameView",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "root",
+          "type": "HTMLElement"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render",
+          "params": [
+            {
+              "name": "cells",
+              "type": "Cell[]"
+            },
+            {
+              "name": "indicatorText",
+              "type": "string"
+            },
+            {
+              "name": "highlight",
+              "type": "number[]"
+            },
+            {
+              "name": "score",
+              "type": "Score"
+            }
+          ],
+          "description": "Draws the board, the indicator text, the highlight and the three score counts.",
+          "contract": {
+            "pre": [
+              "cells has exactly nine entries",
+              "score is not null"
+            ],
+            "post": [
+              "each of the nine squares shows its cell symbol (X, O) or stays empty",
+              "the indicator shows indicatorText",
+              "the squares whose indices are in highlight are highlighted; no square is highlighted when highlight is empty",
+              "a highlight containing all nine indices highlights the whole board, which is how a draw is highlighted",
+              "the score element shows score.getXWins() as the X win count, score.getOWins() as the O win count and score.getDraws() as the draw count",
+              "the score element exists in the DOM after the first render, also when all three counts are 0",
+              "the score element is never hidden, disabled or removed by the view"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-002-AC1",
+              "REQ-002-AC2",
+              "REQ-003-AC1",
+              "REQ-003-AC2",
+              "REQ-003-AC3",
+              "REQ-008-AC1",
+              "REQ-008-AC2",
+              "REQ-008-AC3",
+              "REQ-008-AC4"
+            ]
+          }
+        },
+        {
+          "name": "bindSquareClick",
+          "params": [
+            {
+              "name": "index",
+              "type": "number"
+            },
+            {
+              "name": "handler",
+              "type": "SquareClickHandler"
+            }
+          ],
+          "description": "Binds click and touch input of one square to the controller handler.",
+          "contract": {
+            "pre": [
+              "index is an integer 0..8"
+            ],
+            "post": [
+              "a click on the square calls handler(index)",
+              "a tap on the square calls handler(index) exactly as a click does"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-001-AC2"
+            ]
+          }
+        },
+        {
+          "name": "bindNewGame",
+          "params": [
+            {
+              "name": "handler",
+              "type": "NewGameHandler"
+            }
+          ],
+          "description": "Binds the new game control.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "activating the new game control calls handler()",
+              "the control is not disabled or hidden by the view"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "Score",
+          "label": "renders the counts"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-03"
+      ],
+      "component": "Web"
+    },
+    {
+      "name": "PlayerSymbol",
+      "kind": "enum",
+      "attributes": [],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [],
+      "component": "Core"
+    },
+    {
+      "name": "Cell",
+      "kind": "enum",
+      "attributes": [],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [],
+      "component": "Core"
+    },
+    {
+      "name": "GameStatus",
+      "kind": "enum",
+      "attributes": [],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [],
+      "component": "Core"
+    },
+    {
+      "name": "WinKind",
+      "kind": "enum",
+      "attributes": [],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [],
+      "component": "Core"
+    },
+    {
+      "name": "GameResult",
+      "kind": "enum",
+      "attributes": [],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [],
+      "component": "Core"
+    },
+    {
+      "name": "MoveResult",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "ignored",
+          "type": "boolean"
+        },
+        {
+          "name": "status",
+          "type": "GameStatus"
+        },
+        {
+          "name": "currentPlayer",
+          "type": "PlayerSymbol"
+        },
+        {
+          "name": "highlight",
+          "type": "number[]"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [],
+      "component": "Core"
+    },
+    {
+      "name": "WinResult",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "kind",
+          "type": "WinKind"
+        },
+        {
+          "name": "symbol",
+          "type": "Cell"
+        },
+        {
+          "name": "line",
+          "type": "number[]"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [],
+      "component": "Core"
+    }
+  ],
+  "components": [
+    {
+      "name": "Core",
+      "provides": [
+        "IGame",
+        "IWinChecker",
+        "IScore"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Web",
+      "provides": [
+        "IGameView"
+      ],
+      "requires": [
+        "IGame",
+        "IWinChecker",
+        "IScore"
+      ]
+    }
+  ],
+  "deployment_nodes": [
+    {
+      "name": "Local Browser",
+      "runs": [
+        "Web",
+        "Core"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "use_case_id": "UC-01",
+      "name": "Player makes a move",
+      "messages": [
+        {
+          "from": "Player",
+          "to": "GameController",
+          "call": "handleSquareClick"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "playMove"
+        },
+        {
+          "from": "Game",
+          "to": "WinChecker",
+          "call": "evaluate"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getCells"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getCurrentPlayer"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getStatus"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getHighlight"
+        },
+        {
+          "from": "GameController",
+          "to": "GameView",
+          "call": "render"
+        }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "use_case_id": "UC-02",
+      "name": "Move completes a line or fills the board",
+      "messages": [
+        {
+          "from": "Player",
+          "to": "GameController",
+          "call": "handleSquareClick"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "playMove"
+        },
+        {
+          "from": "Game",
+          "to": "WinChecker",
+          "call": "evaluate"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getCells"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getCurrentPlayer"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getStatus"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getHighlight"
+        },
+        {
+          "from": "GameController",
+          "to": "Score",
+          "call": "record"
+        },
+        {
+          "from": "GameController",
+          "to": "GameView",
+          "call": "render"
+        }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "use_case_id": "UC-03",
+      "name": "Player starts a new game",
+      "messages": [
+        {
+          "from": "Player",
+          "to": "GameController",
+          "call": "handleNewGame"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "reset"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getCells"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getCurrentPlayer"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getHighlight"
+        },
+        {
+          "from": "GameController",
+          "to": "GameView",
+          "call": "render"
+        }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "use_case_id": "UC-04",
+      "name": "Player opens the page locally",
+      "messages": [
+        {
+          "from": "Player",
+          "to": "GameController",
+          "call": "GameController"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "Game"
+        },
+        {
+          "from": "GameController",
+          "to": "Score",
+          "call": "Score"
+        },
+        {
+          "from": "GameController",
+          "to": "GameView",
+          "call": "bindSquareClick"
+        },
+        {
+          "from": "GameController",
+          "to": "GameView",
+          "call": "bindNewGame"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getCells"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getCurrentPlayer"
+        },
+        {
+          "from": "GameController",
+          "to": "Game",
+          "call": "getHighlight"
+        },
+        {
+          "from": "GameController",
+          "to": "GameView",
+          "call": "render"
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT-01",
+      "use_case_id": "UC-01",
+      "name": "Make a move",
+      "steps": [
+        "Player clicks or taps a square",
+        {
+          "if": "the game has already ended",
+          "then": [
+            "Ignore the input: board, highlight, indicator and score stay unchanged"
+          ],
+          "else": [
+            {
+              "if": "the square is already occupied",
+              "then": [
+                "Ignore the input: board, indicator and score stay unchanged"
+              ],
+              "else": [
+                "Place the current player's symbol (X for player 1, O for player 2) in the square",
+                {
+                  "if": "the placed symbol completes three in a row",
+                  "then": [
+                    "Store the three winning indices as the highlight",
+                    "Increase the win count of the winner (X or O) by exactly one",
+                    "End the game, announce the winner and highlight the winning line"
+                  ],
+                  "else": [
+                    {
+                      "if": "the board is now full",
+                      "then": [
+                        "Store all nine indices as the highlight",
+                        "Increase the draw count by exactly one",
+                        "End the game and announce the draw with the whole board highlighted"
+                      ],
+                      "else": [
+                        "Clear the highlight",
+                        "Pass the turn to the other player",
+                        "Show \"O's turn\" or \"X's turn\""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ACT-02",
+      "use_case_id": "UC-03",
+      "name": "Start a new game",
+      "steps": [
+        "Player activates the always-visible \"new game\" control",
+        "Clear all nine squares",
+        "Clear the stored highlight",
+        "Remove any highlight and any result announcement",
+        "Set player 1 (X) as the current player",
+        "Show \"X's turn\"",
+        "Leave the running score (X wins, O wins, draws) unchanged"
+      ]
+    }
+  ]
+}

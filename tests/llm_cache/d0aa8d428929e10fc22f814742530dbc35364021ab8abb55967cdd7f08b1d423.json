@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-10T17:25:36+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Design Reviewer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Let me check the design and coverage via tools first.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923535-ggzo2ZbwDyYxycN0CO47",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{}",
+    "call_id": "call-2e9d3835-0064-46db-8f51-9e51d45d0bbe",
+    "name": "check_design",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923535-ggzo2ZbwDyYxycN0CO47"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 11344,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 36,
+   "output_tokens_details": {
+    "reasoning_tokens": 36
+   },
+   "total_tokens": 11380,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 36,
+   "prompt_tokens": 11344,
+   "total_tokens": 11380,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 36,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.0009194,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0009194,
+    "upstream_inference_prompt_cost": 0.00090752,
+    "upstream_inference_completions_cost": 1.188e-05
+   }
+  }
+ }
+}

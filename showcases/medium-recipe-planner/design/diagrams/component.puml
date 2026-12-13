@@ -1,0 +1,31 @@
+@startuml
+title Components
+left to right direction
+component "web" as comp_web
+component "core" as comp_core
+component "storage" as comp_storage
+interface "IHttpApi" as if_IHttpApi
+interface "IManualItemStore" as if_IManualItemStore
+interface "IPlanService" as if_IPlanService
+interface "IPlanStore" as if_IPlanStore
+interface "IRecipeService" as if_IRecipeService
+interface "IRecipeStore" as if_IRecipeStore
+interface "IShoppingListService" as if_IShoppingListService
+interface "IWebPage" as if_IWebPage
+comp_web -- if_IHttpApi
+comp_web -- if_IWebPage
+comp_web ..> if_IRecipeService : use
+comp_web ..> if_IPlanService : use
+comp_web ..> if_IShoppingListService : use
+comp_core -- if_IRecipeService
+comp_core -- if_IPlanService
+comp_core -- if_IShoppingListService
+comp_core ..> if_IRecipeStore : use
+comp_core ..> if_IPlanStore : use
+comp_core ..> if_IManualItemStore : use
+comp_storage -- if_IRecipeStore
+comp_storage -- if_IPlanStore
+comp_storage -- if_IManualItemStore
+interface "HTTP API\nAPI-01 GET /api/recipes\nAPI-02 POST /api/recipes\nAPI-03 GET /api/recipes/{recipe_id}\nAPI-04 PUT /api/recipes/{recipe_id}\nAPI-05 DELETE /api/recipes/{recipe_id}\nAPI-06 GET /api/weeks/{week_start}/plan\nAPI-07 PUT /api/weeks/{week_start}/plan/{day}/{slot}\nAPI-08 GET /api/weeks/{week_start}/shopping-list\nAPI-09 POST /api/weeks/{week_start}/shopping-list/items\nAPI-10 DELETE /api/weeks/{week_start}/shopping-list/items/{item_id}" as if__http_web
+comp_web -- if__http_web
+@enduml

@@ -1,0 +1,400 @@
+openapi: 3.0.3
+info:
+  title: API
+  version: 1.0.0
+  description: 'Generated from design/design.json by the environment. Don''t edit:
+    change the design instead.'
+paths:
+  /api/recipes:
+    get:
+      operationId: API_01
+      summary: List all stored recipes so the planner can pick one to put in a slot.
+      tags:
+      - web
+      x-handler: ApiController.list_recipes
+      x-use-cases:
+      - UC-04
+      responses:
+        '200':
+          description: list[Recipe]
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Recipe'
+    post:
+      operationId: API_02
+      summary: Create a new recipe with its ingredients and steps.
+      tags:
+      - web
+      x-handler: ApiController.create_recipe
+      x-use-cases:
+      - UC-01
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                servings:
+                  type: integer
+                ingredients:
+                  type: array
+                  items:
+                    type: string
+                steps:
+                  type: array
+                  items:
+                    type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                servings:
+                  type: integer
+                ingredients:
+                  type: array
+                  items:
+                    type: string
+                steps:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '201':
+          description: Recipe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+        '400':
+          description: the title is empty
+        '422':
+          description: the body is malformed
+  /api/recipes/{recipe_id}:
+    get:
+      operationId: API_03
+      summary: Load one recipe with its ingredients and steps for the detail or edit
+        view.
+      tags:
+      - web
+      x-handler: ApiController.get_recipe
+      x-use-cases:
+      - UC-02
+      parameters:
+      - name: recipe_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Recipe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+        '404':
+          description: the recipe doesn't exist
+    put:
+      operationId: API_04
+      summary: Replace the editable parts of a recipe.
+      tags:
+      - web
+      x-handler: ApiController.update_recipe
+      x-use-cases:
+      - UC-02
+      parameters:
+      - name: recipe_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                servings:
+                  type: integer
+                ingredients:
+                  type: array
+                  items:
+                    type: string
+                steps:
+                  type: array
+                  items:
+                    type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                servings:
+                  type: integer
+                ingredients:
+                  type: array
+                  items:
+                    type: string
+                steps:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Recipe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+        '404':
+          description: the recipe doesn't exist
+        '400':
+          description: the title is empty
+        '422':
+          description: the body is malformed
+    delete:
+      operationId: API_05
+      summary: Delete a recipe that no week's plan uses.
+      tags:
+      - web
+      x-handler: ApiController.delete_recipe
+      x-use-cases:
+      - UC-03
+      parameters:
+      - name: recipe_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: No content
+        '404':
+          description: the recipe doesn't exist
+        '409':
+          description: the recipe is still planned in a week
+  /api/weeks/{week_start}/plan:
+    get:
+      operationId: API_06
+      summary: Return the plan entries of the week whose Monday is week_start (any
+        week, so the app can step forward and back).
+      tags:
+      - web
+      x-handler: ApiController.get_week_plan
+      x-use-cases:
+      - UC-04
+      - UC-05
+      parameters:
+      - name: week_start
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: list[PlanEntry]
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlanEntry'
+        '400':
+          description: week_start is not a Monday ISO date
+  /api/weeks/{week_start}/plan/{day}/{slot}:
+    put:
+      operationId: API_07
+      summary: Put a recipe with a servings number into one slot of the week, or change
+        the servings of the entry already there when recipe_id is omitted.
+      tags:
+      - web
+      x-handler: ApiController.assign_recipe
+      x-use-cases:
+      - UC-04
+      parameters:
+      - name: week_start
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: day
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: slot
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipe_id:
+                  type: integer
+                servings:
+                  type: integer
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                recipe_id:
+                  type: integer
+                servings:
+                  type: integer
+      responses:
+        '200':
+          description: PlanEntry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanEntry'
+        '404':
+          description: the recipe doesn't exist
+        '400':
+          description: day is not a day of the week
+        '422':
+          description: the body is malformed
+  /api/weeks/{week_start}/shopping-list:
+    get:
+      operationId: API_08
+      summary: Build and return one week's shopping list from the plan plus the manual
+        items.
+      tags:
+      - web
+      x-handler: ApiController.get_shopping_list
+      x-use-cases:
+      - UC-06
+      parameters:
+      - name: week_start
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ShoppingList
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingList'
+        '400':
+          description: week_start is not a Monday ISO date
+  /api/weeks/{week_start}/shopping-list/items:
+    post:
+      operationId: API_09
+      summary: Add a manual item to one week's shopping list.
+      tags:
+      - web
+      x-handler: ApiController.add_manual_item
+      x-use-cases:
+      - UC-07
+      parameters:
+      - name: week_start
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+      responses:
+        '201':
+          description: ManualItem
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManualItem'
+        '400':
+          description: the text is empty
+        '422':
+          description: the body is malformed
+  /api/weeks/{week_start}/shopping-list/items/{item_id}:
+    delete:
+      operationId: API_10
+      summary: Delete one manual shopping-list item of a week.
+      tags:
+      - web
+      x-handler: ApiController.delete_manual_item
+      x-use-cases:
+      - UC-07
+      parameters:
+      - name: week_start
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: No content
+        '404':
+          description: the manual item doesn't exist in that week
+components:
+  schemas:
+    ManualItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        week_start:
+          type: string
+        text:
+          type: string
+    PlanEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        week_start:
+          type: string
+        day:
+          type: string
+        slot:
+          type: string
+        servings:
+          type: integer
+        recipe_id:
+          type: integer
+    Recipe:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        servings:
+          type: integer
+    ShoppingList:
+      type: object
+      properties:
+        week_start:
+          type: string

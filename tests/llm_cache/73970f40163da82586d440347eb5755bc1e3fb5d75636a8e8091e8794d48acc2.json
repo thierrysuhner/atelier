@@ -1,0 +1,88 @@
+{
+ "saved_at": "2026-12-10T17:11:52+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Requirements Analyst"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "The developer asks to split REQ-001 into two requirements: one for adding a task with a title, and one for rejecting empty title. Title of only spaces counts as empty; applies only when adding; message 'Title is required'.\n\nKeep everything else unchanged. Need to produce full list with changed REQ-001 and new REQ-NEW-1.\n\nAlso Q-007 is still unanswered, listed automatically — don't repeat.\n\nHow to split: REQ-001 keeps title \"Create a task with a title\" but focus on adding task with a title. REQ-001-AC2 was about three tasks with different titles — that's about adding; keep. REQ-001-AC1 about creating task with title—keep.\n\nNew requirement REQ-NEW-1: Reject empty title. Acceptance criteria: Given app is open, when user enters \"\" (empty title) and confirms, then no task is added and the message \"Title is required\" is shown. Given user enters a title of only spaces, when they confirm, then no task is added and \"Title is required\" is displayed. Given user enters \"Buy milk\", when confirmed, then the task is added (rule only on adding).\n\nAlso maybe adjust REQ-001 description to mention title must be non-empty? Careful not to overstep—but splitting means REQ-001 covers adding with title; the validation is the new one. Keep REQ-001 ACs as is.\n\nsource: Q-002 (and description?). Use \"Q-002\".\n\nNeed answered_questions: empty? The message doesn't answer Q-007. Leave empty.\n\nPriority must for new one.\n\nAlso note the developer's message includes \"this rule only applies when adding\" — meaning no editing feature exists anyway.\n\nWrite the full requirements list.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922705-gULDboN3tupqogSLI9Jz",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\n  \"message\": \"Split done: REQ-001 now covers adding a task with a title, and the new REQ-NEW-1 covers rejecting an empty or whitespace-only title with the message 'Title is required'. All other requirements and IDs are unchanged.\",\n  \"questions\": [],\n  \"draft\": {\n    \"requirements\": [\n      {\n        \"id\": \"REQ-001\",\n        \"title\": \"Add a task with a title\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall let the user add a to-do task by entering a title.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-001-AC1\",\n            \"text\": \"Given the app is open, when the user enters the title \\\"Buy milk\\\" and confirms, then a task titled \\\"Buy milk\\\" appears in the task list.\"\n          },\n          {\n            \"id\": \"REQ-001-AC2\",\n            \"text\": \"Given the user has created three tasks with different titles, when the list is shown, then all three titles are present in the list.\"\n          }\n        ],\n        \"source\": \"Q-002\"\n      },\n      {\n        \"id\": \"REQ-NEW-1\",\n        \"title\": \"Reject an empty title when adding a task\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall refuse to add a task when the entered title is empty or consists only of spaces, and shall show the message \\\"Title is required\\\".\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-NEW-1-AC-NEW-1\",\n            \"text\": \"Given the app is open, when the user leaves the title empty and confirms, then no task is added and the message \\\"Title is required\\\" is shown.\"\n          },\n          {\n            \"id\": \"REQ-NEW-1-AC-NEW-2\",\n            \"text\": \"Given the app is open, when the user enters a title consisting only of spaces and confirms, then no task is added and the message \\\"Title is required\\\" is shown.\"\n          },\n          {\n            \"id\": \"REQ-NEW-1-AC-NEW-3\",\n            \"text\": \"Given the message \\\"Title is required\\\" is shown, when the user enters the title \\\"Buy milk\\\" and confirms, then the task is added and the message is no longer shown.\"\n          }\n        ],\n        \"source\": \"Q-002\"\n      },\n      {\n        \"id\": \"REQ-002\",\n        \"title\": \"Mark a task as done\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall let the user mark a pending task as done.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-002-AC1\",\n            \"text\": \"Given a pending task in the list, when the user marks it as done, then the task is no longer shown in the list.\"\n          },\n          {\n            \"id\": \"REQ-002-AC2\",\n            \"text\": \"Given one pending task and one task already marked done, when the list is shown, then only the pending task is listed.\"\n          }\n        ],\n        \"source\": \"Q-002\"\n      },\n      {\n        \"id\": \"REQ-003\",\n        \"title\": \"Single flat list of pending tasks\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall show the tasks in one simple list that contains only tasks that are not yet done.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-003-AC1\",\n            \"text\": \"Given two pending tasks and one task marked done, when the user opens the app, then the list shows exactly the two pending tasks.\"\n          },\n          {\n            \"id\": \"REQ-003-AC2\",\n            \"text\": \"Given every task has been marked done, when the list is shown, then the list is empty.\"\n          }\n        ],\n        \"source\": \"Q-003\"\n      },\n      {\n        \"id\": \"REQ-004\",\n        \"title\": \"Tasks survive closing and reopening the app\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall save tasks so that they are still present after the app is closed and reopened.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-004-AC1\",\n            \"text\": \"Given the user created the task \\\"Buy milk\\\", when the app is closed and reopened, then \\\"Buy milk\\\" is still listed as a pending task.\"\n          },\n          {\n            \"id\": \"REQ-004-AC2\",\n            \"text\": \"Given the user marked the task \\\"Buy milk\\\" as done, when the app is closed and reopened, then \\\"Buy milk\\\" is not shown in the list.\"\n          }\n        ],\n        \"source\": \"Q-005\"\n      },\n      {\n        \"id\": \"REQ-005\",\n        \"title\": \"Single user, no accounts or login\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall be usable by one person on their own device without any account creation or login step.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-005-AC1\",\n            \"text\": \"Given the app is opened on the user's device, when the page has loaded, then the task list is reachable without entering any credentials.\"\n          },\n          {\n            \"id\": \"REQ-005-AC2\",\n            \"text\": \"Given the person uses the app, when they work with tasks, then no user account, sign-up, or login is required at any point.\"\n          }\n        ],\n        \"source\": \"Q-001\"\n      },\n      {\n        \"id\": \"REQ-006\",\n        \"title\": \"Web page interface used in a browser\",\n        \"type\": \"functional\",\n        \"priority\": \"must\",\n        \"description\": \"The system shall provide its task list and task actions as a web page used in a browser.\",\n        \"acceptance_criteria\": [\n          {\n            \"id\": \"REQ-006-AC1\",\n            \"text\": \"Given the app is running, when the user opens its URL in a browser, then a web page with the task list and a way to add a task is displayed.\"\n          },\n          {\n            \"id\": \"REQ-006-AC2\",\n            \"text\": \"Given the web page is open in the browser, when the user adds a task or marks one as done, then the change is reflected on that page.\"\n          }\n        ],\n        \"source\": \"Q-004\"\n      }\n    ],\n    \"new_open_questions\": []\n  ,\n  \"deletions\": []\n  },\n  \"answered_questions\": []\n}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922705-gULDboN3tupqogSLI9Jz"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 2187,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 896,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 1861,
+   "output_tokens_details": {
+    "reasoning_tokens": 370
+   },
+   "total_tokens": 4048,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 1861,
+   "prompt_tokens": 2187,
+   "total_tokens": 4048,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 370,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 896,
+    "video_tokens": 0
+   },
+   "cost": 0.000625538,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000625538,
+    "upstream_inference_prompt_cost": 6.7238e-05,
+    "upstream_inference_completions_cost": 0.0005583
+   }
+  }
+ }
+}

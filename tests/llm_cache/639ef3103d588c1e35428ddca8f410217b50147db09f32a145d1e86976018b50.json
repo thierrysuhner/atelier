@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-09T14:59:40+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Test Engineer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Hmm, outside job files. Let me try relative paths.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796828379-C3ubZ6KQ7i84zd3OckCs",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"path\":\".\"}",
+    "call_id": "call-ed95e5e9-6788-4d52-9761-d27727b19c2b",
+    "name": "list_directory",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796828379-C3ubZ6KQ7i84zd3OckCs"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 4311,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 3840,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 51,
+   "output_tokens_details": {
+    "reasoning_tokens": 51
+   },
+   "total_tokens": 4362,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 51,
+   "prompt_tokens": 4311,
+   "total_tokens": 4362,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 51,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 3840,
+    "video_tokens": 0
+   },
+   "cost": 6.219e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 6.219e-05,
+    "upstream_inference_prompt_cost": 4.536e-05,
+    "upstream_inference_completions_cost": 1.683e-05
+   }
+  }
+ }
+}

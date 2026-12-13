@@ -1,0 +1,27 @@
+@startuml
+title ACT-01: Build the weekly shopping list (UC-06)
+start
+:Member opens the shopping list of a week;
+:Normalise the requested date to the Monday of that week;
+:ShoppingListService loads the plan entries of that Monday-to-Sunday week;
+:ShoppingListService looks up each planned recipe and the week's manual items;
+:ShoppingListService hands entries, recipes and manual items to IngredientAggregator.aggregate;
+while (another plan entry exists?) is (yes)
+  :Take the entry's recipe and call scaled_ingredients(entry.servings);
+  if (the entry servings equal the recipe servings?) then (yes)
+    :Take the recipe amounts unchanged;
+  else (no)
+    :Scale each amount by entry servings / recipe servings, without rounding yet;
+  endif
+  :Key the line by trimmed and lowercased ingredient name and unit;
+  if (a line with that key already exists?) then (yes)
+    :Add the unrounded amount to that line;
+  else (no)
+    :Create a new line with that unrounded amount;
+  endif
+endwhile (no)
+:Round every line amount once to at most 2 decimals;
+:Append the manual items of the same week unchanged;
+:Return the ShoppingList with no tick-off controls;
+stop
+@enduml

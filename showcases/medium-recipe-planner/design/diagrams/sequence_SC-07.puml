@@ -1,0 +1,15 @@
+@startuml
+title SC-07: Add and delete a manual shopping-list item (UC-07)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "ApiController" as p_ApiController
+participant "ShoppingListService" as p_ShoppingListService
+participant "ManualItemRepository" as p_ManualItemRepository
+p_Member -> p_ApiController : add_manual_item(week_start, payload)
+p_ApiController -> p_ShoppingListService : add_manual_item(week_start, text)
+p_ShoppingListService -> p_ManualItemRepository : add(week_start, text)
+p_Member -> p_ApiController : delete_manual_item(week_start, item_id)
+p_ApiController -> p_ShoppingListService : delete_manual_item(week_start, item_id)
+p_ShoppingListService -> p_ManualItemRepository : delete(week_start, item_id)
+@enduml

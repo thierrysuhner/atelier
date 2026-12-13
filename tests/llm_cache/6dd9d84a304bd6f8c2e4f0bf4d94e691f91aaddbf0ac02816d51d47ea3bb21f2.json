@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-09T14:23:35+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Developer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "requirements.txt is outside? Perhaps path should be /project/src/../requirements.txt? It says outside job's files. Maybe the dependency file is set via set_dependencies. Use set_dependencies.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796826214-6xBQmZ4ycyCDvz2vadlF",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"content\":\"Flask>=3.0\\n\"}",
+    "call_id": "call_df5666171e63454e8b17ea23",
+    "name": "set_dependencies",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796826214-6xBQmZ4ycyCDvz2vadlF"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 16247,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 13712,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 86,
+   "output_tokens_details": {
+    "reasoning_tokens": 40
+   },
+   "total_tokens": 16333,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 86,
+   "prompt_tokens": 16247,
+   "total_tokens": 16333,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 40,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 13712,
+    "video_tokens": 0
+   },
+   "cost": 0.000472986,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000472986,
+    "upstream_inference_prompt_cost": 0.000421386,
+    "upstream_inference_completions_cost": 5.16e-05
+   }
+  }
+ }
+}

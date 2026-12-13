@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-07T21:02:37+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Architect"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "The problem is exactly what the developer asked for (removing UC-04). The instruction says keep it and explain in message.\n\nNow call diagram_source(\"class\") and validate.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796677356-3JDFHfhv96wbjVp4DbdA",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"diagram\": \"class\"}",
+    "call_id": "chatcmpl-tool-bc02507687279fa0",
+    "name": "diagram_source",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796677356-3JDFHfhv96wbjVp4DbdA"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 17579,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 14208,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 77,
+   "output_tokens_details": {
+    "reasoning_tokens": 36
+   },
+   "total_tokens": 17656,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 77,
+   "prompt_tokens": 17579,
+   "total_tokens": 17656,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 36,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 14208,
+    "video_tokens": 0
+   },
+   "cost": 0.000267984,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000267984,
+    "upstream_inference_prompt_cost": 0.000244884,
+    "upstream_inference_completions_cost": 2.31e-05
+   }
+  }
+ }
+}

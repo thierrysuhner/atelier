@@ -1,0 +1,28 @@
+@startuml
+title Deployment
+node "Application Server" as node_Application_Server {
+  component "Web Front End" as comp_Web_Front_End
+  component "Members and Teams Service" as comp_Members_and_Teams_Service
+  component "Court Booking Service" as comp_Court_Booking_Service
+  component "Live Score Service" as comp_Live_Score_Service
+  component "Reminder Job" as comp_Reminder_Job
+  component "Backup Job" as comp_Backup_Job
+  component "Database" as comp_Database
+}
+comp_Web_Front_End ..> comp_Members_and_Teams_Service : Members API
+comp_Web_Front_End ..> comp_Members_and_Teams_Service : Fee API
+comp_Web_Front_End ..> comp_Court_Booking_Service : Booking API
+comp_Web_Front_End ..> comp_Live_Score_Service : Score API
+comp_Web_Front_End ..> comp_Reminder_Job : Reminder API
+comp_Web_Front_End ..> comp_Backup_Job : Backup API
+comp_Members_and_Teams_Service ..> comp_Database : Database
+comp_Members_and_Teams_Service ..> comp_Court_Booking_Service : Booking API
+comp_Court_Booking_Service ..> comp_Database : Database
+comp_Court_Booking_Service ..> comp_Members_and_Teams_Service : Members API
+comp_Live_Score_Service ..> comp_Database : Database
+comp_Live_Score_Service ..> comp_Court_Booking_Service : Booking API
+comp_Live_Score_Service ..> comp_Members_and_Teams_Service : Members API
+comp_Reminder_Job ..> comp_Database : Database
+comp_Reminder_Job ..> comp_Members_and_Teams_Service : Fee API
+comp_Backup_Job ..> comp_Database : Database
+@enduml

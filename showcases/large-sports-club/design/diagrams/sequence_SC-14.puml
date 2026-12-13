@@ -1,0 +1,20 @@
+@startuml
+title SC-14: Board sets the fee amount and an admin marks a fee paid (UC-12)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "FeeController" as p_FeeController
+participant "FeeService" as p_FeeService
+participant "FeeScheduleRepository" as p_FeeScheduleRepository
+participant "FeeRepository" as p_FeeRepository
+participant "MemberRepository" as p_MemberRepository
+p_Admin -> p_FeeController : setYearlyFee(year, amount)
+p_FeeController -> p_FeeService : setYearlyFee(year, amount)
+p_FeeService -> p_FeeScheduleRepository : saveSchedule(schedule)
+p_FeeService -> p_FeeRepository : updateAmountForYear(year, amount)
+p_Admin -> p_FeeController : markPaid(memberId, year)
+p_FeeController -> p_FeeService : markPaid(memberId, year)
+p_FeeService -> p_FeeRepository : findOrCreate(memberId, year, amount)
+p_FeeService -> p_FeeRepository : save(record)
+p_FeeService -> p_MemberRepository : save(member)
+@enduml

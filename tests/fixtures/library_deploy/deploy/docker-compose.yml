@@ -1,0 +1,13 @@
+services:
+  app-server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    labels:
+      se-env.components: "web,library,storage"
+      se-env.smoke: "http:8000:/books"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"

@@ -1,0 +1,10 @@
+@startuml
+title Deployment
+node "Local Browser" as node_Local_Browser {
+  component "Web" as comp_Web
+  component "Core" as comp_Core
+}
+comp_Web ..> comp_Core : IGame
+comp_Web ..> comp_Core : IWinChecker
+comp_Web ..> comp_Core : IScore
+@enduml

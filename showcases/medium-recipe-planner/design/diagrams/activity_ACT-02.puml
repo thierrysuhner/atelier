@@ -1,0 +1,25 @@
+@startuml
+title ACT-02: Plan a recipe into a slot (UC-04)
+start
+:Member opens the plan of a week;
+:Show seven days Monday to Sunday, each with breakfast, lunch and dinner;
+:Member picks a slot, a recipe and a servings number;
+if (the slot already holds a recipe?) then (yes)
+  :Replace the existing entry with the new recipe and servings;
+else (no)
+  :Create the new plan entry;
+endif
+:Store the week as the Monday of that week;
+:The recipe's own stored amounts stay untouched;
+if (the member only changes the servings number?) then (yes)
+  :Update the servings of the existing entry;
+else (no)
+  :Assign the chosen recipe to the slot;
+endif
+if (the member removes the recipe from the slot?) then (yes)
+  :Delete the plan entry, so the recipe can be deleted if it is planned nowhere else;
+else (no)
+  :Keep the slot filled;
+endif
+stop
+@enduml

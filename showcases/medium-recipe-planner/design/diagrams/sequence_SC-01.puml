@@ -1,0 +1,15 @@
+@startuml
+title SC-01: Open the page and create a recipe (UC-01)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "ApiController" as p_ApiController
+participant "RecipeService" as p_RecipeService
+participant "RecipeRepository" as p_RecipeRepository
+p_Member -> p_ApiController : index_page()
+p_Member -> p_ApiController : create_recipe(payload)
+p_ApiController -> p_RecipeService : create_recipe(title, servings, ingredients, steps)
+p_RecipeService -> p_RecipeRepository : save(recipe)
+p_ApiController -> p_RecipeService : list_recipes()
+p_RecipeService -> p_RecipeRepository : find_all()
+@enduml

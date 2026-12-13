@@ -1,0 +1,37 @@
+# Secrets (OpenAI API key) — never commit
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache and build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+
+# LLM usage logs and recorded answers (local only).
+# tests/llm_cache/ is committed for the tests.
+logs/
+cache/
+
+# PlantUML jar (downloaded once, see README)
+/tools/

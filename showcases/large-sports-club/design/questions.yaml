@@ -1,0 +1,64 @@
+questions:
+- id: Q-021
+  question: Which programming language and framework should the web front end and
+    the services be built with?
+  why: The design fixes the tech stack, and code is generated from it; the language
+    must be one the team can maintain.
+  suggested_answers:
+  - TypeScript with Node.js/Express
+  - Python with FastAPI
+  - Java with Spring Boot
+  - PHP with Symfony
+  round: 1
+  status: answered
+  answer: Python with FastAPI
+- id: Q-022
+  question: How should the data be stored?
+  why: REQ-003, REQ-019, REQ-020 and REQ-021 require persistent data, one daily backup
+    and 200 concurrent scoreboard readers; the storage choice shapes the classes and
+    the backup step.
+  suggested_answers:
+  - One relational database (PostgreSQL) shared by all services
+  - One SQLite file per service
+  - Relational database for bookings/members plus a small read model for the scoreboard
+  round: 1
+  status: answered
+  answer: One relational database (PostgreSQL) shared by all services
+- id: Q-023
+  question: How should the live scoreboard get new scores within 2 seconds (REQ-016-AC2,
+    REQ-021-AC2)?
+  why: Polling and server push lead to different classes and deployment details; also
+    it affects how 5 matches and 200 viewers are handled.
+  suggested_answers:
+  - Browser polls a JSON endpoint every 1-2 seconds
+  - Server-sent events / WebSocket push from the live-score service
+  - Full page reload every 2 seconds
+  round: 1
+  status: answered
+  answer: Browser polls a JSON endpoint every 1-2 seconds
+- id: Q-024
+  question: How should the split services (REQ-022) talk to each other and to the
+    one web front end?
+  why: REQ-022 mandates separate members-and-teams, court-booking, live-score services
+    and a reminder job; the design needs to know whether calls are HTTP/JSON, shared
+    database, or an in-process call.
+  suggested_answers:
+  - Web front end calls each service over HTTP/JSON; services share the database
+  - Web front end calls each service over HTTP/JSON; each service owns its data
+  - All pieces run in one process (modular code) behind one web front end
+  round: 1
+  status: answered
+  answer: Web front end calls each service over HTTP/JSON; services share the database
+- id: Q-025
+  question: Who is the 'board' that sets the yearly fee and reads reminder messages
+    (REQ-017, REQ-018), and how do they reach the system?
+  why: There is no board actor with login rules in the requirements; I need to know
+    whether the board is just an admin, a separate role, or a person reading printed/exported
+    reminders.
+  suggested_answers:
+  - The board is an admin with the admin flag (no extra role)
+  - A separate read-only board login that sees fees and reminders
+  - Reminders are only displayed in the admin area; no board account
+  round: 1
+  status: answered
+  answer: The board is an admin with the admin flag (no extra role)

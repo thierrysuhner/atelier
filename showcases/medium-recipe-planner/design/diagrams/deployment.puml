@@ -1,0 +1,14 @@
+@startuml
+title Deployment
+node "Household web server" as node_Household_web_server {
+  component "web" as comp_web
+  component "core" as comp_core
+  component "storage" as comp_storage
+}
+comp_web ..> comp_core : IRecipeService
+comp_web ..> comp_core : IPlanService
+comp_web ..> comp_core : IShoppingListService
+comp_core ..> comp_storage : IRecipeStore
+comp_core ..> comp_storage : IPlanStore
+comp_core ..> comp_storage : IManualItemStore
+@enduml

@@ -1,0 +1,17 @@
+services:
+  household-web-server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    labels:
+      se-env.components: "web,core,storage"
+      se-env.smoke: "http:8000:/"
+    environment:
+      RECIPE_DB_PATH: ${RECIPE_DB_PATH:-/data/planner.db}
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    volumes:
+      - planner-data:/data
+
+volumes:
+  planner-data:

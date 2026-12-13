@@ -1,0 +1,898 @@
+{
+ "ok": true,
+ "status": "passed",
+ "tests": [
+  {
+   "name": "test_system_uc01_login_page_shows_credential_form",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.036,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_member_logs_in_with_email_and_password",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.082,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_wrong_password_refused",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.078,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_unknown_email_refused",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_empty_credentials_rejected",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_normal_member_is_denied_member_management",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.035,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_admin_reaches_member_management",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc01_visitor_cannot_reach_member_management",
+   "file": "tests/system/test_system_uc01.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_admin_creates_member_with_initial_password",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.033,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_member_list_shows_name_email_and_fee_status",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.017,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_admin_edits_member_and_change_is_stored",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.021,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_admin_flag_grants_rights_at_next_login",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.097,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_duplicate_email_rejected",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.042,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_incomplete_member_rejected",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.003,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_normal_member_cannot_create_member",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.044,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_edit_unknown_member_not_found",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.029,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_delete_member_cancels_future_bookings",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.094,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_member_created_now_is_listed_with_current_year_fee",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.02,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_visitor_cannot_open_the_member_admin_page",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_normal_member_cannot_open_the_member_admin_page",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.038,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc02_admin_opens_the_member_admin_page",
+   "file": "tests/system/test_system_uc02.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_change_password_new_password_logs_in",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.077,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_old_password_refused_after_change",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.069,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_admin_changes_own_password",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.071,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_empty_new_password_rejected",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.068,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc03_change_password_requires_login",
+   "file": "tests/system/test_system_uc03.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_admin_creates_team_with_sport_and_players",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.023,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_team_form_offers_players_by_member_name",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.029,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_second_tennis_team_assignment_rejected",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.026,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_badminton_team_assignment_accepted",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.024,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_unknown_player_rejected",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_team_without_sport_rejected",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_normal_member_cannot_save_team",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.034,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_visitor_cannot_open_team_form",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_normal_member_cannot_open_team_form",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.034,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc04_admin_opens_team_form",
+   "file": "tests/system/test_system_uc04.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_admin_creates_court_with_sport",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.036,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_admin_creates_badminton_court",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_sport_outside_the_two_allowed_rejected",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_empty_court_name_rejected",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_normal_member_cannot_create_court",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.034,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_visitor_cannot_open_court_form",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_normal_member_cannot_open_court_form",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.033,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc05_admin_opens_court_form",
+   "file": "tests/system/test_system_uc05.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_member_books_a_free_slot",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.069,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_fourth_open_booking_rejected",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.039,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_slot_before_opening_rejected",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.038,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_slot_ending_after_closing_rejected",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.037,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_slot_more_than_14_days_ahead_rejected",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.044,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_overlapping_slot_on_same_court_rejected",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.092,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_adjacent_slots_on_same_court_both_accepted",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.09,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_overdue_fee_does_not_block_booking",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.052,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc06_visitor_cannot_book",
+   "file": "tests/system/test_system_uc06.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.007,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_member_cancels_own_future_booking",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.076,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_member_cannot_cancel_another_members_booking",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.149,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_cancelling_unknown_booking_not_found",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.069,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_member_views_and_cancels_own_booking_from_my_bookings",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.085,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc07_visitor_cannot_cancel",
+   "file": "tests/system/test_system_uc07.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.046,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc08_admin_books_court_for_club_match",
+   "file": "tests/system/test_system_uc08.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.059,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc08_admin_match_booking_overlap_rejected",
+   "file": "tests/system/test_system_uc08.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.046,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc08_normal_member_cannot_book_for_a_match",
+   "file": "tests/system/test_system_uc08.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.045,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc08_match_booking_for_unknown_match_not_found",
+   "file": "tests/system/test_system_uc08.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.003,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_admin_schedules_club_match",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_admin_schedules_match_and_lists_it_with_names",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.052,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_scheduling_a_match_reserves_its_court_slot",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.049,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_match_refused_when_its_court_slot_is_taken",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.013,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_match_without_court_rejected",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_match_with_unknown_team_not_found",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_match_with_same_home_and_away_team_rejected",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.006,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_normal_member_cannot_schedule_match",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.04,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_visitor_cannot_open_match_form",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_normal_member_cannot_open_match_form",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.036,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc09_admin_opens_match_form",
+   "file": "tests/system/test_system_uc09.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc10_referee_starts_match_and_enters_point",
+   "file": "tests/system/test_system_uc10.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc10_undo_restores_the_state_before_the_entry",
+   "file": "tests/system/test_system_uc10.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc10_point_on_a_scheduled_match_updates_the_score",
+   "file": "tests/system/test_system_uc10.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.008,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc10_point_for_unknown_side_rejected",
+   "file": "tests/system/test_system_uc10.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc10_normal_member_cannot_enter_a_point",
+   "file": "tests/system/test_system_uc10.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.047,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc10_tennis_match_finishes_automatically",
+   "file": "tests/system/test_system_uc10.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.028,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc10_badminton_match_finishes_automatically",
+   "file": "tests/system/test_system_uc10.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.018,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc11_visitor_opens_the_public_scoreboard",
+   "file": "tests/system/test_system_uc11.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.01,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc11_new_point_is_visible_on_the_next_poll",
+   "file": "tests/system/test_system_uc11.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.02,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc11_finished_result_stays_visible",
+   "file": "tests/system/test_system_uc11.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.017,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc12_board_sets_the_yearly_fee_for_the_members",
+   "file": "tests/system/test_system_uc12.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.046,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc12_admin_marks_a_fee_paid",
+   "file": "tests/system/test_system_uc12.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.068,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc12_negative_amount_rejected",
+   "file": "tests/system/test_system_uc12.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc12_normal_member_cannot_set_the_fee",
+   "file": "tests/system/test_system_uc12.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.035,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc12_fee_record_of_unknown_member_not_found",
+   "file": "tests/system/test_system_uc12.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc12_visitor_cannot_open_the_fee_page",
+   "file": "tests/system/test_system_uc12.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc12_normal_member_cannot_open_the_fee_page",
+   "file": "tests/system/test_system_uc12.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.034,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc12_admin_opens_the_fee_page",
+   "file": "tests/system/test_system_uc12.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.001,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc13_visitor_cannot_read_the_reminders",
+   "file": "tests/system/test_system_uc13.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.009,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc13_normal_member_cannot_read_the_reminders",
+   "file": "tests/system/test_system_uc13.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.035,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc13_board_reads_the_reminder_list",
+   "file": "tests/system/test_system_uc13.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.042,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc14_visitor_cannot_open_the_backup_page",
+   "file": "tests/system/test_system_uc14.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.005,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc14_normal_member_cannot_open_the_backup_page",
+   "file": "tests/system/test_system_uc14.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.04,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc14_board_opens_the_backup_page",
+   "file": "tests/system/test_system_uc14.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc14_normal_member_cannot_restore_the_data",
+   "file": "tests/system/test_system_uc14.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.037,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc14_restore_without_a_path_rejected",
+   "file": "tests/system/test_system_uc14.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc14_restore_of_unknown_backup_not_found",
+   "file": "tests/system/test_system_uc14.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.002,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc14_all_functions_reachable_through_one_web_front_end",
+   "file": "tests/system/test_system_uc14.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.067,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc14_member_data_is_still_there_after_a_refused_restore",
+   "file": "tests/system/test_system_uc14.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.049,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc22_root_serves_the_app_page",
+   "file": "tests/system/test_system_uc22_page_controls.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.018,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc22_app_page_exposes_club_match_controls",
+   "file": "tests/system/test_system_uc22_page_controls.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.003,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc22_fee_area_offers_a_mark_paid_control",
+   "file": "tests/system/test_system_uc22_page_controls.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.051,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc22_backup_area_lists_backups_and_offers_a_restore_control",
+   "file": "tests/system/test_system_uc22_page_controls.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.004,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc22_booking_form_offers_a_court_picker_with_court_names",
+   "file": "tests/system/test_system_uc22_page_controls.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.049,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc22_courts_and_teams_are_listed_on_their_pages",
+   "file": "tests/system/test_system_uc22_page_controls.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.012,
+   "counterexample": null
+  },
+  {
+   "name": "test_system_uc22_live_scoreboard_shows_team_names",
+   "file": "tests/system/test_system_uc22_page_controls.py",
+   "status": "passed",
+   "message": null,
+   "duration": 0.023,
+   "counterexample": null
+  }
+ ],
+ "passed": 109,
+ "failed": 0,
+ "errors": 0,
+ "skipped": 0,
+ "structured": true,
+ "exit_code": 0,
+ "message": "109 passed, 0 skipped.",
+ "log": "........................................................................ [ 66%]\n.....................................                                    [100%]\n109 passed in 3.99s\n",
+ "services": {
+  "targets": [
+   [
+    "application-server",
+    8000
+   ]
+  ],
+  "crashes": {}
+ },
+ "service_log": "application-server-1  | INFO:     172.20.0.3:39166 - \"POST /fees/schedule HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39168 - \"GET /fees/37e3468f7bc74166967aac8195a0fc7c/2026 HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39180 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39186 - \"GET /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39196 - \"GET /fees/f83b9677f8574dafb0749cdd3d9cc714/2026 HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39202 - \"POST /fees/f83b9677f8574dafb0749cdd3d9cc714/2026/paid HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39206 - \"GET /fees/f83b9677f8574dafb0749cdd3d9cc714/2026 HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39212 - \"GET /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39218 - \"POST /fees/schedule HTTP/1.1\" 400 Bad Request\napplication-server-1  | INFO:     172.20.0.3:39230 - \"POST /fees/schedule HTTP/1.1\" 422 Unprocessable Entity\napplication-server-1  | INFO:     172.20.0.3:39246 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39250 - \"POST /login HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39258 - \"POST /fees/schedule HTTP/1.1\" 403 Forbidden\napplication-server-1  | INFO:     172.20.0.3:39268 - \"GET /fees/00000000-0000-0000-0000-000000000000/2026 HTTP/1.1\" 404 Not Found\napplication-server-1  | INFO:     172.20.0.3:39276 - \"GET /fees/schedule HTTP/1.1\" 401 Unauthorized\napplication-server-1  | INFO:     172.20.0.3:39280 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39284 - \"POST /login HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39288 - \"GET /fees/schedule HTTP/1.1\" 403 Forbidden\napplication-server-1  | INFO:     172.20.0.3:39296 - \"GET /fees/schedule HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39312 - \"GET /reminders HTTP/1.1\" 403 Forbidden\napplication-server-1  | INFO:     172.20.0.3:39328 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39334 - \"POST /login HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39350 - \"GET /reminders HTTP/1.1\" 403 Forbidden\napplication-server-1  | INFO:     172.20.0.3:39366 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39376 - \"GET /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39380 - \"GET /fees/d6ec5dc0a74c45a999e7c72aba81cfd4/2026 HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39384 - \"GET /reminders HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39386 - \"GET /backup HTTP/1.1\" 401 Unauthorized\napplication-server-1  | INFO:     172.20.0.3:39392 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39404 - \"POST /login HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39406 - \"GET /backup HTTP/1.1\" 403 Forbidden\napplication-server-1  | INFO:     172.20.0.3:39420 - \"GET /backup HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39430 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39442 - \"POST /login HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39456 - \"POST /backup/restore HTTP/1.1\" 403 Forbidden\napplication-server-1  | INFO:     172.20.0.3:39470 - \"POST /backup/restore HTTP/1.1\" 400 Bad Request\napplication-server-1  | INFO:     172.20.0.3:39472 - \"POST /backup/restore HTTP/1.1\" 422 Unprocessable Entity\napplication-server-1  | INFO:     172.20.0.3:39478 - \"POST /backup/restore HTTP/1.1\" 404 Not Found\napplication-server-1  | INFO:     172.20.0.3:39488 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39498 - \"GET /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39500 - \"GET /bookings/new HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39510 - \"GET /scoreboard HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39512 - \"GET /backup HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39516 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39530 - \"POST /backup/restore HTTP/1.1\" 404 Not Found\napplication-server-1  | INFO:     172.20.0.3:39540 - \"GET /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39552 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39562 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39570 - \"GET /login HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39576 - \"GET /scoreboard HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39578 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39584 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39598 - \"GET /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39614 - \"GET /fees/03c99c69c4804cfb8b87dc0f53aea245/2026 HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39626 - \"GET /fees/schedule HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39634 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39648 - \"GET /backup HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39654 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39668 - \"POST /courts HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39682 - \"POST /members HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39690 - \"POST /login HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39698 - \"GET /bookings/new HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39712 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39714 - \"GET /api/courts HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39722 - \"POST /bookings HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39724 - \"POST /courts HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39736 - \"POST /teams HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39738 - \"GET /courts/new HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39752 - \"GET /bookings/new HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39758 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39764 - \"GET /teams/new HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39774 - \"GET / HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39776 - \"POST /courts HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39782 - \"POST /teams HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39788 - \"POST /teams HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39802 - \"POST /matches HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39808 - \"POST /matches/d6cf5c2cc5b8485a80b01d89afaf5d85/start HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39814 - \"POST /matches/d6cf5c2cc5b8485a80b01d89afaf5d85/points HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39826 - \"GET /scoreboard HTTP/1.1\" 200 OK\napplication-server-1  | INFO:     172.20.0.3:39838 - \"GET /api/scoreboard HTTP/1.1\" 200 OK\n",
+ "fingerprint": "f76b3596f8c234132f84bd998717f6fa7b08765b3fe82c6b7b53cc3193eae45d",
+ "time": "2026-12-13T17:57:20+00:00"
+}

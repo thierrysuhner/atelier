@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-11T11:51:07+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Explorer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Valid task created and shown with status. Now test boundary: title 20 chars works (AC1 says 1-20). Test 21 chars - refused? maxlength 20 would prevent typing but http can send. Also status invalid via http.\n\nLet me test AC2 first: send invalid status via http.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796989866-ny4Yv1VCiWZCIPyHGWJx",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"method\": \"POST\", \"path\": \"/tasks\", \"form\": [{\"name\": \"title\", \"value\": \"Bad status task\"}, {\"name\": \"status\", \"value\": \"invalid_status\"}], \"json_body\": null, \"as_another_visitor\": false}",
+    "call_id": "call_91fb2dacbee34ca4a883ff8d",
+    "name": "http",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796989866-ny4Yv1VCiWZCIPyHGWJx"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 2294,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 2048,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 201,
+   "output_tokens_details": {
+    "reasoning_tokens": 65
+   },
+   "total_tokens": 2495,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 201,
+   "prompt_tokens": 2294,
+   "total_tokens": 2495,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 65,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 2048,
+    "video_tokens": 0
+   },
+   "cost": 0.000130048,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000130048,
+    "upstream_inference_prompt_cost": 2.9548e-05,
+    "upstream_inference_completions_cost": 0.0001005
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+@startuml
+title SC-16: Board opens the reminder list (UC-13)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "ReminderController" as p_ReminderController
+participant "ReminderService" as p_ReminderService
+participant "ReminderRepository" as p_ReminderRepository
+p_Admin -> p_ReminderController : getReminders()
+p_ReminderController -> p_ReminderService : getReminders()
+p_ReminderService -> p_ReminderRepository : findAll()
+@enduml

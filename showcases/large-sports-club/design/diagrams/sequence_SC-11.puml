@@ -1,0 +1,24 @@
+@startuml
+title SC-11: Referee starts a match and enters a tennis point (UC-10)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "ScoreController" as p_ScoreController
+participant "ScoreService" as p_ScoreService
+participant "MatchService" as p_MatchService
+participant "MatchScoreRepository" as p_MatchScoreRepository
+participant "MatchRepository" as p_MatchRepository
+participant "TennisScorer" as p_TennisScorer
+p_Admin -> p_ScoreController : startMatch(matchId)
+p_ScoreController -> p_ScoreService : startMatch(matchId)
+p_ScoreService -> p_MatchService : getMatch(matchId)
+p_ScoreService -> p_MatchScoreRepository : save(score)
+p_ScoreService -> p_MatchService : updateMatchStatus(matchId, status)
+p_MatchService -> p_MatchRepository : updateStatus(matchId, status)
+p_Admin -> p_ScoreController : enterPoint(matchId, side)
+p_ScoreController -> p_ScoreService : enterPoint(matchId, side)
+p_ScoreService -> p_MatchScoreRepository : findById(matchId)
+p_ScoreService -> p_TennisScorer : addPoint(score, side)
+p_ScoreService -> p_MatchScoreRepository : save(score)
+p_ScoreService -> p_MatchService : updateMatchStatus(matchId, status)
+@enduml

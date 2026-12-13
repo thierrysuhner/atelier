@@ -1,0 +1,19 @@
+@startuml
+title SC-05: Admin assigns a player to a team by name (UC-04)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "TeamCourtController" as p_TeamCourtController
+participant "MemberAdminService" as p_MemberAdminService
+participant "MemberRepository" as p_MemberRepository
+participant "TeamService" as p_TeamService
+participant "TeamRepository" as p_TeamRepository
+p_Admin -> p_TeamCourtController : listMembers()
+p_TeamCourtController -> p_MemberAdminService : listMemberNames()
+p_MemberAdminService -> p_MemberRepository : findAll()
+p_Admin -> p_TeamCourtController : saveTeam(name, sport, playerIds)
+p_TeamCourtController -> p_TeamService : saveTeam(name, sport, playerIds)
+p_TeamService -> p_MemberRepository : findById(memberId)
+p_TeamService -> p_TeamRepository : save(team)
+p_TeamCourtController -> p_TeamService : listTeams()
+@enduml

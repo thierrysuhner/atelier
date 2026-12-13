@@ -1,0 +1,18 @@
+@startuml
+title SC-08: Empty a meal slot and delete its recipe afterwards (UC-04)
+autonumber
+hide footbox
+actor "Member" as p_Member
+participant "ApiController" as p_ApiController
+participant "PlanService" as p_PlanService
+participant "PlanRepository" as p_PlanRepository
+participant "RecipeService" as p_RecipeService
+participant "RecipeRepository" as p_RecipeRepository
+p_Member -> p_ApiController : clear_slot(week_start, day, slot)
+p_ApiController -> p_PlanService : clear_slot(week_start, day, slot)
+p_PlanService -> p_PlanRepository : delete_entry(week_start, day, slot)
+p_Member -> p_ApiController : delete_recipe(recipe_id)
+p_ApiController -> p_RecipeService : delete_recipe(recipe_id)
+p_RecipeService -> p_PlanRepository : is_recipe_planned(recipe_id)
+p_RecipeService -> p_RecipeRepository : delete(recipe_id)
+@enduml

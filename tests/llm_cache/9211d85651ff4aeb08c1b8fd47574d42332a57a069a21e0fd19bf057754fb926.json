@@ -1,0 +1,66 @@
+{
+ "saved_at": "2026-12-09T12:42:08+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Orchestrator"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{\"text\":\"Understood — nothing to change. Since there's no open question from a specialist and no proposal waiting, I'll leave everything as it is. Let me know what you'd like next (e.g. \\\"write the code\\\", since the design is approved).\"}",
+    "call_id": "call_7618df112ad94563b9af2f8d",
+    "name": "answer",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796820127-HpzPhqM45untrDapwn6I"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 3773,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 3500,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 87,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 3860,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 87,
+   "prompt_tokens": 3773,
+   "total_tokens": 3860,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 3500,
+    "video_tokens": 0
+   },
+   "cost": 0.0002073,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0002073,
+    "upstream_inference_prompt_cost": 0.0001029,
+    "upstream_inference_completions_cost": 0.0001044
+   }
+  }
+ }
+}

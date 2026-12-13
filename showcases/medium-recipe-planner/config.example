@@ -1,0 +1,11 @@
+# Copy to .env (or export in your shell) and adjust as needed.
+# Never put real secrets here: this project only needs local settings.
+
+# Port on THIS machine that publishes the web server.
+# The program inside the container always listens on its fixed port 8000.
+PORT=8000
+
+# Path of the SQLite database file INSIDE the container.
+# It lives in the named volume "planner-data", which the non-root user owns.
+# Example: /data/planner.db
+RECIPE_DB_PATH=/data/planner.db

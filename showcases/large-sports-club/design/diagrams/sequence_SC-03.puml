@@ -1,0 +1,19 @@
+@startuml
+title SC-03: Admin creates a member with initial password and fee record (UC-02)
+autonumber
+hide footbox
+actor "Admin" as p_Admin
+participant "MemberAdminController" as p_MemberAdminController
+participant "MemberAdminService" as p_MemberAdminService
+participant "MemberRepository" as p_MemberRepository
+participant "FeeService" as p_FeeService
+participant "FeeScheduleRepository" as p_FeeScheduleRepository
+participant "FeeRepository" as p_FeeRepository
+p_Admin -> p_MemberAdminController : createMember(name, email, initialPassword, adminFlag)
+p_MemberAdminController -> p_MemberAdminService : createMember(name, email, initialPassword, adminFlag)
+p_MemberAdminService -> p_MemberRepository : save(member)
+p_MemberAdminService -> p_FeeService : ensureFeeRecord(memberId, year)
+p_FeeService -> p_FeeScheduleRepository : findSchedule(year)
+p_FeeService -> p_FeeRepository : findOrCreate(memberId, year, amount)
+p_FeeService -> p_MemberRepository : save(member)
+@enduml

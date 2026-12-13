@@ -1,0 +1,40 @@
+questions:
+- id: Q-018
+  question: Which programming language should the app be written in?
+  why: Nothing in the requirements names a language. Python, JavaScript and TypeScript
+    are fully supported by our tooling; other languages can be modelled but are not
+    fully supported for code generation.
+  suggested_answers:
+  - Python (fully supported)
+  - TypeScript (fully supported)
+  - JavaScript (fully supported)
+  - Another language – I will name it (not fully supported)
+  round: 1
+  status: answered
+  answer: Python (fully supported)
+- id: Q-019
+  question: What kind of web interface should the app have?
+  why: REQ-012 only says 'web browser'. This decides whether we model server-rendered
+    pages or a JSON API plus a browser-side app, which changes the classes and components.
+  suggested_answers:
+  - Server-rendered HTML pages (simple forms, full page reloads)
+  - JSON API on the server + single-page app in the browser
+  - Server-rendered pages with a little JavaScript for slot assignment
+  - No preference – you decide and record it as a decision
+  round: 1
+  status: answered
+  answer: JSON API on the server + single-page app in the browser
+- id: Q-020
+  question: How should recipes, plan entries and manual shopping-list items be stored
+    so they survive a restart (REQ-009)?
+  why: REQ-009-AC2 mentions a restarted 'server process', so data must be on disk,
+    but it doesn't say in what form. This decides the storage classes and the deployment
+    node.
+  suggested_answers:
+  - SQLite database file
+  - Single JSON file on disk (rewritten on every change)
+  - PostgreSQL / another database server
+  - No preference – you decide and record it as a decision
+  round: 1
+  status: answered
+  answer: SQLite database file

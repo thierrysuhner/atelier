@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-12-07T21:01:54+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Architect"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "The problem is expected — developer asked for it. Keep it, explain in message.\n\nNow call diagram_source(\"class\") and validate.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796677313-g2Onk3M0Xe1ZgtXecE4H",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"diagram\": \"class\"}",
+    "call_id": "chatcmpl-tool-9173329df6b3276b",
+    "name": "diagram_source",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796677313-g2Onk3M0Xe1ZgtXecE4H"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 17338,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 68,
+   "output_tokens_details": {
+    "reasoning_tokens": 27
+   },
+   "total_tokens": 17406,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 68,
+   "prompt_tokens": 17338,
+   "total_tokens": 17406,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 27,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.005283,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.005283,
+    "upstream_inference_prompt_cost": 0.0052014,
+    "upstream_inference_completions_cost": 8.16e-05
+   }
+  }
+ }
+}

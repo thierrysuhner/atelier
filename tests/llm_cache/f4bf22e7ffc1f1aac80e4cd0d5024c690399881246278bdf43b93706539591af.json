@@ -1,0 +1,70 @@
+{
+ "saved_at": "2026-12-10T17:18:07+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Test Engineer"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "The file is clean and all 28 tests pass.\n\n**What I added:** `tests/test_property_page_data.py`, a Hypothesis property test (`@given(days=st.integers(min_value=0, max_value=365))`, no seed or `max_examples`) that builds a fresh temporary SQLite database for every generated example and drives `TaskService.get_page_data()` through its public API. For each input it creates 1–366 tasks with distinct, input-dependent creation times, marks a varying subset done, reopens a varying subset of those, and asserts the `get_page_data` rule:\n\n- every stored task appears exactly once in the whole result (open + done concatenated, no duplicates, none missing) — REQ-007-AC1;\n- open and done lists are partitioned correctly by `done` — REQ-007-AC1;\n- open tasks are ordered newest-created first, including reopened ones whose order follows `created_at` rather than reopen time — REQ-008-AC1, REQ-008-AC2;\n- done tasks are ordered newest-created first — REQ-009-AC1;\n- the page model is produced in under one second — REQ-014-AC1.\n\n**Deviation to note:** the first attempt used `tmp_path`, but Hypothesis fails with `FailedHealthCheck` on function-scoped pytest fixtures (and they aren't reset between examples anyway), so each example creates its own `tempfile.TemporaryDirectory()` inside the test — still no shared data across tests or examples. Hypothesis is not listed in `tests/requirements.txt`.\n\n**Bug status:** no test indicates a real bug — the implementation partitions and orders the page data correctly for all generated inputs, and every other acceptance-criterion and scenario test passes.",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796923085-Tk9pQvyioSoN1Mye1fgn"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 19261,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 17664,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 372,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 19633,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 372,
+   "prompt_tokens": 19261,
+   "total_tokens": 19633,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 17664,
+    "video_tokens": 0
+   },
+   "cost": 0.000285848,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000285848,
+    "upstream_inference_prompt_cost": 0.000163088,
+    "upstream_inference_completions_cost": 0.00012276
+   }
+  }
+ }
+}

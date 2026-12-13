@@ -1,0 +1,6147 @@
+{
+  "tech_stack": {
+    "language": "python",
+    "framework": "FastAPI",
+    "database": "PostgreSQL",
+    "interface": "web"
+  },
+  "actors": [
+    {
+      "id": "A-visitor",
+      "name": "Visitor"
+    },
+    {
+      "id": "A-member",
+      "name": "Member"
+    },
+    {
+      "id": "A-admin",
+      "name": "Admin"
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "name": "Log in",
+      "actors": [
+        "A-member",
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-019",
+        "REQ-022"
+      ],
+      "description": "A member logs in with e-mail address and password; the admin flag read at login decides which functions are available. All functions are reached through the one web front end."
+    },
+    {
+      "id": "UC-02",
+      "name": "Manage members",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-019",
+        "REQ-023",
+        "REQ-027"
+      ],
+      "description": "An admin creates members with an initial password (which also creates the member's fee record for the current year), edits them, sets or clears the admin flag (with a short confirmation), deletes a member (cancelling the member's future bookings, with a confirmation) and lists members with a fee status derived from the fee record; the player picker of the team form is filled with member names only."
+    },
+    {
+      "id": "UC-03",
+      "name": "Change own password",
+      "actors": [
+        "A-member",
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-024"
+      ],
+      "description": "A logged-in member changes their own password."
+    },
+    {
+      "id": "UC-04",
+      "name": "Manage teams and assign players",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-019"
+      ],
+      "description": "An admin creates and edits teams with a sport and players picked by member name (no ids shown), a member may belong to at most one team per sport; the team list shows the players' names. The team list is readable without the admin flag, because match lists and the scoreboard show team names."
+    },
+    {
+      "id": "UC-05",
+      "name": "Manage courts",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-019"
+      ],
+      "description": "An admin creates and edits courts, each court assigned to exactly one sport (tennis or badminton). The court list is readable without the admin flag and shows court names, because the member booking form fills its court picker from it."
+    },
+    {
+      "id": "UC-06",
+      "name": "Book a court",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-019",
+        "REQ-021",
+        "REQ-022",
+        "REQ-025"
+      ],
+      "description": "A member books a free 60-minute court slot that lies entirely inside 08:00-22:00 and at most 14 days ahead for themselves, with at most 3 open bookings and no overlap on the court."
+    },
+    {
+      "id": "UC-07",
+      "name": "Cancel a booking",
+      "actors": [
+        "A-member"
+      ],
+      "requirement_ids": [
+        "REQ-009",
+        "REQ-019",
+        "REQ-028"
+      ],
+      "description": "A logged-in member opens 'My bookings', which shows only their own open bookings with court name, start and end (backed by a read-only endpoint), and cancels each future booking from that list until the slot starts."
+    },
+    {
+      "id": "UC-08",
+      "name": "Book a court for a club match",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-008",
+        "REQ-010",
+        "REQ-019"
+      ],
+      "description": "An admin books a court for a club match as an OPEN 60-minute booking, subject to the same no-overlap rule as member bookings; scheduling a match reserves the slot this way."
+    },
+    {
+      "id": "UC-09",
+      "name": "Schedule a club match",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-011",
+        "REQ-019"
+      ],
+      "description": "An admin creates a scheduled club match with date and time, sport, home team, away team and court; the teams are checked through the Members API and the match's 60-minute court slot is reserved through the Booking API in the same transaction. The match list is readable without the admin flag and shows court and team names."
+    },
+    {
+      "id": "UC-10",
+      "name": "Enter match score as referee",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-019"
+      ],
+      "description": "A logged-in admin acting as referee selects a scheduled match, starts scoring (which creates the live score state for the match sport), enters points one by one, undoes the last entry, and can correct a finished result (with a confirmation); scoring rules finish the match automatically and the finished state is propagated to the match."
+    },
+    {
+      "id": "UC-11",
+      "name": "View live scoreboard",
+      "actors": [
+        "A-visitor",
+        "A-member",
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-016",
+        "REQ-019",
+        "REQ-021",
+        "REQ-022"
+      ],
+      "description": "Anyone opens the public browser scoreboard without logging in; it polls for new scores and shows live and finished results with home and away team names, finished sets/games as 'h:a' pairs, tennis points 0/15/30/40/Ad and the winning team's name; all server-supplied text is shown as plain text."
+    },
+    {
+      "id": "UC-12",
+      "name": "Configure yearly fee and mark fees paid",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-017",
+        "REQ-019"
+      ],
+      "description": "The board (an admin) sets one club-wide fee amount per year (existing fee records take the new amount); one fee record exists per member and year; admins mark a member's fee for a year as paid; the due date is fixed to 31 March."
+    },
+    {
+      "id": "UC-13",
+      "name": "Write and read overdue-fee reminders",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-018",
+        "REQ-019",
+        "REQ-026"
+      ],
+      "description": "A daily background job ensures every member has a fee record for the overdue year (through the Fee API) and writes at most one reminder per member and overdue year; the board reads the reminder list. No e-mail is sent."
+    },
+    {
+      "id": "UC-14",
+      "name": "Daily backup and restore",
+      "actors": [
+        "A-admin"
+      ],
+      "requirement_ids": [
+        "REQ-019",
+        "REQ-020"
+      ],
+      "description": "The system creates one backup of all stored data per day and can restore the stored data from a backup through the web front end; all data survives a restart."
+    }
+  ],
+  "classes": [
+    {
+      "name": "AuthController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "login",
+          "params": [
+            {
+              "name": "email",
+              "type": "str"
+            },
+            {
+              "name": "password",
+              "type": "str"
+            }
+          ],
+          "returns": "SessionInfo",
+          "description": "POST /login and GET /login: accepts submitted credentials and starts a session.",
+          "contract": {
+            "pre": [
+              "credentials were submitted on the login page"
+            ],
+            "post": [
+              "a session carrying the member id and the admin flag read at this login is created (REQ-001-AC1, REQ-002-AC2)",
+              "login is reached through the one web front end, which also serves member, booking and scoreboard functions (REQ-022-AC2)",
+              "the deployed system contains the members-and-teams service, the court-booking service, the live-score service, the reminder job, the backup job and the one web front end (REQ-022-AC1)"
+            ],
+            "errors": [
+              "invalid credentials are refused and no session is created (REQ-001-AC2)"
+            ],
+            "acceptance_criteria": [
+              "REQ-001-AC1",
+              "REQ-001-AC2",
+              "REQ-002-AC2",
+              "REQ-022-AC1",
+              "REQ-022-AC2"
+            ]
+          }
+        },
+        {
+          "name": "changePassword",
+          "params": [
+            {
+              "name": "newPassword",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Changes the password of the logged-in member.",
+          "contract": {
+            "pre": [
+              "a member session exists"
+            ],
+            "post": [
+              "the new password is active for the next login (REQ-024-AC1)"
+            ],
+            "errors": [
+              "reject when no session exists"
+            ],
+            "acceptance_criteria": [
+              "REQ-024-AC1",
+              "REQ-024-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "AuthService",
+          "label": "HTTP/JSON Members API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-03"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "MemberAdminController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "createMember",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "email",
+              "type": "str"
+            },
+            {
+              "name": "initialPassword",
+              "type": "str"
+            },
+            {
+              "name": "adminFlag",
+              "type": "bool"
+            }
+          ],
+          "returns": "MemberView",
+          "description": "Admin creates a member account with an initial password.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the member can log in with the e-mail address and the initial password (REQ-023-AC1)",
+              "the member's fee record for the current year exists, so its fee status reads open (REQ-017-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-004-AC1",
+              "REQ-023-AC1",
+              "REQ-017-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "updateMember",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "email",
+              "type": "str"
+            },
+            {
+              "name": "adminFlag",
+              "type": "bool"
+            }
+          ],
+          "returns": "MemberView",
+          "description": "Admin edits a member.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "changed member data is stored (REQ-004-AC1)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-004-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "setAdminFlag",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "adminFlag",
+              "type": "bool"
+            }
+          ],
+          "returns": "bool",
+          "description": "Admin sets or clears the admin flag; the page shows a short confirmation afterwards.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the flag is stored and the member has admin rights at the next login (REQ-004-AC2, REQ-002-AC2)",
+              "IndexPage.render shows a short plain-text confirmation 'Member is now admin' / 'Admin flag cleared'"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-004-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "deleteMember",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Admin deletes a member; the page shows a short confirmation afterwards.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the member no longer appears in the member list (REQ-027-AC2)",
+              "IndexPage.render shows a short plain-text confirmation 'Member deleted'"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-027-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listMembers",
+          "params": [],
+          "returns": "List[MemberView]",
+          "description": "Lists members for display/export.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "each entry shows only name, e-mail address, admin flag and the fee status of the current year (REQ-003-AC2)",
+              "the fee status comes from the member's fee record, so it reads paid right after an admin marked the fee paid (REQ-017-AC3)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-003-AC2",
+              "REQ-027-AC2",
+              "REQ-017-AC2",
+              "REQ-017-AC3",
+              "REQ-002-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "MemberAdminService",
+          "label": "HTTP/JSON Members API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "TeamCourtController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "saveTeam",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "sport",
+              "type": "str"
+            },
+            {
+              "name": "playerIds",
+              "type": "List[str]"
+            }
+          ],
+          "returns": "TeamView",
+          "description": "Admin creates or edits a team; the players were picked by name from GET /api/members/names, the ids behind those names are submitted.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the team is stored",
+              "playerIds carry the ids behind the names picked in the form; no member id is displayed (REQ-005-AC1)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "saveCourt",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "sport",
+              "type": "str"
+            }
+          ],
+          "returns": "CourtView",
+          "description": "Admin creates or edits a court.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the court and its sport are stored"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-006-AC1",
+              "REQ-006-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listCourts",
+          "params": [],
+          "returns": "List[dict]",
+          "description": "GET /api/courts: read-only JSON list of all courts with courtId, name and sport; no admin flag required.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the courts from CourtService.listCourts, each entry carrying the court name, its sport and the courtId used as the picker value, which is never displayed (REQ-006-AC1)",
+              "the call needs no admin flag, so the member booking form fills its court picker with court names (REQ-022-AC2, REQ-002-AC3)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-006-AC1",
+              "REQ-002-AC3",
+              "REQ-022-AC2"
+            ]
+          }
+        },
+        {
+          "name": "listTeams",
+          "params": [],
+          "returns": "List[dict]",
+          "description": "GET /api/teams: read-only JSON list of all teams with teamId, name and sport; no login required. playerIds and playerNames only for an admin (member data, REQ-002).",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the teams from TeamService.listTeams; each entry carries teamId, name, sport, playerIds and the players' names, so the team list shows names and not ids (REQ-005-AC1)",
+              "the call needs no admin flag, so the match form, match list and scoreboard can use team names (REQ-022-AC2, REQ-011-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-022-AC2",
+              "REQ-011-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listMembers",
+          "params": [],
+          "returns": "List[dict]",
+          "description": "GET /api/members/names: admin-only list of members by name for the team form's player picker.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "returns entries {memberId, name} from MemberAdminService.listMemberNames; the picker shows the names only, the memberId stays the hidden option value (REQ-005-AC1)",
+              "no member field beyond name and the hidden id is exposed (REQ-003-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-003-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "TeamService",
+          "label": "HTTP/JSON Members API"
+        },
+        {
+          "type": "dependency",
+          "target": "CourtService",
+          "label": "HTTP/JSON Booking API"
+        },
+        {
+          "type": "dependency",
+          "target": "MemberAdminService",
+          "label": "HTTP/JSON Members API member names"
+        }
+      ],
+      "use_case_ids": [
+        "UC-04",
+        "UC-05"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "BookingController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "bookCourt",
+          "params": [
+            {
+              "name": "courtId",
+              "type": "str"
+            },
+            {
+              "name": "start",
+              "type": "datetime"
+            }
+          ],
+          "returns": "BookingView",
+          "description": "Member books a free court slot; the court picker is filled from GET /api/courts.",
+          "contract": {
+            "pre": [
+              "a member session exists"
+            ],
+            "post": [
+              "the booking rules are applied by the court-booking service",
+              "an overdue fee never blocks the call (REQ-025-AC2)"
+            ],
+            "errors": [
+              "rule violations are shown to the member"
+            ],
+            "acceptance_criteria": [
+              "REQ-007-AC1",
+              "REQ-025-AC2",
+              "REQ-022-AC2"
+            ]
+          }
+        },
+        {
+          "name": "cancelBooking",
+          "params": [
+            {
+              "name": "bookingId",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Member cancels an own booking from the My bookings list.",
+          "contract": {
+            "pre": [
+              "a member session exists"
+            ],
+            "post": [
+              "the cancellation result is shown and the entry disappears from My bookings (REQ-028-AC2)"
+            ],
+            "errors": [
+              "refusals are shown to the member"
+            ],
+            "acceptance_criteria": [
+              "REQ-009-AC1",
+              "REQ-009-AC2",
+              "REQ-028-AC2"
+            ]
+          }
+        },
+        {
+          "name": "bookCourtForMatch",
+          "params": [
+            {
+              "name": "courtId",
+              "type": "str"
+            },
+            {
+              "name": "start",
+              "type": "datetime"
+            },
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "BookingView",
+          "description": "Admin books a court for a club match.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the booking result is shown"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-010-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listMyBookings",
+          "params": [],
+          "returns": "List[dict]",
+          "description": "GET /bookings/mine (html 'My bookings' section) and GET /api/bookings/mine (read-only JSON); both call BookingService.listMyBookings.",
+          "contract": {
+            "pre": [
+              "a member session exists"
+            ],
+            "post": [
+              "each entry shows the court name, start and end (REQ-028-AC1)",
+              "only the logged-in member's own open bookings are returned, no other member's booking appears (REQ-028-AC3)",
+              "each entry offers a Cancel button that posts to the existing cancellation route (REQ-028-AC2)"
+            ],
+            "errors": [
+              "reject when no member session exists",
+              "reject when a member id other than the session's is requested"
+            ],
+            "acceptance_criteria": [
+              "REQ-028-AC1",
+              "REQ-028-AC2",
+              "REQ-028-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "BookingService",
+          "label": "HTTP/JSON Booking API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-06",
+        "UC-07",
+        "UC-08"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "MatchAdminController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "scheduleMatch",
+          "params": [
+            {
+              "name": "adminId",
+              "type": "str"
+            },
+            {
+              "name": "dateTime",
+              "type": "datetime"
+            },
+            {
+              "name": "sport",
+              "type": "str"
+            },
+            {
+              "name": "homeTeamId",
+              "type": "str"
+            },
+            {
+              "name": "awayTeamId",
+              "type": "str"
+            },
+            {
+              "name": "courtId",
+              "type": "str"
+            }
+          ],
+          "returns": "MatchView",
+          "description": "Admin creates a scheduled club match; the court slot is reserved by the court-booking service.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the match is stored as scheduled and its court slot is booked in the same transaction (REQ-011-AC1, REQ-010-AC3)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)",
+              "a missing required field is refused with a field error (REQ-011-AC2)",
+              "an already booked slot refuses the scheduling and no match is stored (REQ-010-AC2, REQ-010-AC3)"
+            ],
+            "acceptance_criteria": [
+              "REQ-011-AC1",
+              "REQ-011-AC2",
+              "REQ-010-AC2",
+              "REQ-010-AC3",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listMatches",
+          "params": [],
+          "returns": "List[dict]",
+          "description": "GET /api/matches: read-only JSON list of matches with matchId, dateTime, sport, status, courtId, courtName, homeTeamId, awayTeamId, homeTeamName and awayTeamName; no admin flag required.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the matches from MatchService.listMatches; the list shows the court name and both team names, not only ids (REQ-011-AC1)",
+              "the call needs no admin flag, so the club-match list, the referee's match picker and the scoreboard view work (REQ-022-AC2)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-011-AC1",
+              "REQ-022-AC2",
+              "REQ-019-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "MatchService",
+          "label": "HTTP/JSON Booking API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-09"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "ScoreController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "startMatch",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "ScoreView",
+          "description": "Referee selects a scheduled match and starts scoring it.",
+          "contract": {
+            "pre": [
+              "the caller is a logged-in admin"
+            ],
+            "post": [
+              "the live score state of the match is created for the match sport and shown (REQ-012-AC1, REQ-016-AC1)"
+            ],
+            "errors": [
+              "deny when the caller is a normal member (REQ-012-AC3)"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC1",
+              "REQ-012-AC3",
+              "REQ-016-AC1"
+            ]
+          }
+        },
+        {
+          "name": "enterPoint",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            },
+            {
+              "name": "side",
+              "type": "str"
+            }
+          ],
+          "returns": "ScoreView",
+          "description": "Referee enters one point.",
+          "contract": {
+            "pre": [
+              "the caller is a logged-in admin"
+            ],
+            "post": [
+              "the updated score with points and games is shown"
+            ],
+            "errors": [
+              "deny when the caller is a normal member (REQ-012-AC3)"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC1",
+              "REQ-012-AC3"
+            ]
+          }
+        },
+        {
+          "name": "undoLastEntry",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "ScoreView",
+          "description": "Referee undoes the last score entry.",
+          "contract": {
+            "pre": [
+              "the caller is a logged-in admin"
+            ],
+            "post": [
+              "the score before the last entry is shown (REQ-012-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is a normal member (REQ-012-AC3)"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC2",
+              "REQ-012-AC3"
+            ]
+          }
+        },
+        {
+          "name": "correctResult",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            },
+            {
+              "name": "correctedResult",
+              "type": "dict"
+            }
+          ],
+          "returns": "ScoreView",
+          "description": "Admin corrects a finished result; the page shows a short confirmation afterwards.",
+          "contract": {
+            "pre": [
+              "the caller is a logged-in admin",
+              "the match is finished"
+            ],
+            "post": [
+              "the corrected result is stored and shown (REQ-015-AC2)",
+              "IndexPage.render shows a short plain-text confirmation 'Result corrected'"
+            ],
+            "errors": [
+              "deny when the caller is a normal member (REQ-012-AC3)"
+            ],
+            "acceptance_criteria": [
+              "REQ-015-AC2",
+              "REQ-012-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "ScoreService",
+          "label": "HTTP/JSON Score API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-10"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "ScoreboardController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getScoreboard",
+          "params": [],
+          "returns": "ScoreboardView",
+          "description": "GET /scoreboard (page) and GET /api/scoreboard (JSON polled by the scoreboard page); no login.",
+          "contract": {
+            "pre": [
+              "no login is required"
+            ],
+            "post": [
+              "live and finished match scores are returned (REQ-016-AC1, REQ-016-AC3)",
+              "each live entry carries the current points and games, each finished entry carries finishedSets/finishedGames as [home, away] pairs and winnerTeamName (REQ-016-AC1, REQ-016-AC3)",
+              "the response reflects every score entry made before the call, so polling every 1-2 s keeps the view within 2 s (REQ-016-AC2)",
+              "the endpoint stays usable with 5 simultaneous matches and 200 viewers (REQ-021-AC2)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-016-AC1",
+              "REQ-016-AC2",
+              "REQ-016-AC3",
+              "REQ-021-AC2",
+              "REQ-022-AC2",
+              "REQ-002-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "ScoreService",
+          "label": "HTTP/JSON Score API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-11"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "ScoreboardPoller",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "intervalMs",
+          "type": "int"
+        }
+      ],
+      "methods": [
+        {
+          "name": "poll",
+          "params": [],
+          "returns": "ScoreboardView",
+          "description": "Browser-side loop that calls the scoreboard endpoint every 1-2 seconds and re-renders through IndexPage.formatScore without a manual reload.",
+          "contract": {
+            "pre": [
+              "the scoreboard page is open in a browser"
+            ],
+            "post": [
+              "the shown score is at most 2 seconds behind the last entry (REQ-016-AC2)",
+              "the re-render shows the current game and tennis points of a live match and the full 'h:a' score plus winning team name of a finished match (REQ-016-AC1, REQ-016-AC3)",
+              "every server-supplied value is inserted as plain text, never as markup (REQ-016-AC4)"
+            ],
+            "errors": [
+              "a failed poll keeps the last shown score and retries"
+            ],
+            "acceptance_criteria": [
+              "REQ-016-AC1",
+              "REQ-016-AC2",
+              "REQ-016-AC3",
+              "REQ-016-AC4",
+              "REQ-021-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "ScoreboardController",
+          "label": "HTTP polling every 1-2 s"
+        },
+        {
+          "type": "dependency",
+          "target": "IndexPage",
+          "label": "formatScore"
+        }
+      ],
+      "use_case_ids": [
+        "UC-11"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "IndexPage",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "sections",
+          "type": "List[str]"
+        },
+        {
+          "name": "pollIntervalMs",
+          "type": "int"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render",
+          "params": [],
+          "returns": "str",
+          "description": "Renders src/index.html: one page whose sections are (a) login / change-password block, (b) admin Members (list, create/edit, set/clear admin flag with confirmation, Delete with confirmation, Mark fee paid per member and year), (c) admin Teams (list from GET /api/teams with player names plus save-team form with the player picker from GET /api/members/names), (d) admin Courts, (e) admin Club matches (schedule form, match list from GET /api/matches with court and team names, Start / point side A / point side B / Undo last point / Correct result with confirmation), (f) member Book a court, (g) member My bookings from GET /api/bookings/mine with court name, start, end and a Cancel button, (h) admin Backups, (i) the public live scoreboard.",
+          "contract": {
+            "pre": [
+              "the page is requested through the web front end"
+            ],
+            "post": [
+              "all member, booking, fee, match and scoreboard functions are reachable from this one page (REQ-022-AC2)",
+              "the My bookings section lists only the logged-in member's open bookings with court name, start and end and cancels them through the existing route (REQ-028-AC1, REQ-028-AC2)",
+              "after Make admin, Delete and Correct result a short plain-text confirmation is rendered (REQ-004-AC2, REQ-027-AC2, REQ-015-AC2)",
+              "the team form's player picker and the team list show member names; the courts, matches and scoreboard sections show court and team names (REQ-005-AC1, REQ-011-AC1)",
+              "every server-supplied value (team names, member names, court names, statuses, confirmations) is inserted as plain text via textContent/escaping and is never interpreted as markup (REQ-016-AC4)",
+              "the scoreboard section renders through IndexPage.formatScore and updates while finished results stay visible (REQ-016-AC1, REQ-016-AC3)"
+            ],
+            "errors": [
+              "a visitor without login only reaches the login block and the public live scoreboard section (REQ-016-AC1)",
+              "a non-admin does not reach the admin sections (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-022-AC2",
+              "REQ-016-AC1",
+              "REQ-016-AC3",
+              "REQ-016-AC4",
+              "REQ-028-AC1",
+              "REQ-028-AC2",
+              "REQ-004-AC2",
+              "REQ-027-AC2",
+              "REQ-015-AC2",
+              "REQ-005-AC1",
+              "REQ-011-AC1",
+              "REQ-002-AC1",
+              "REQ-002-AC3"
+            ]
+          }
+        },
+        {
+          "name": "formatScore",
+          "params": [
+            {
+              "name": "score",
+              "type": "dict"
+            }
+          ],
+          "returns": "str",
+          "description": "Scoreboard rendering used by render() and by ScoreboardPoller.poll(): turns the pair arrays of the scoreboard answer into the displayed score.",
+          "contract": {
+            "pre": [
+              "score is one entry of the scoreboard answer"
+            ],
+            "post": [
+              "each finished tennis set and each finished badminton game is rendered from its [home, away] pair as 'h:a' (e.g. '6:0', '7:5', '22:20') (REQ-016-AC1, REQ-016-AC3)",
+              "a live match shows the current game and its points, tennis points as 0/15/30/40/Ad (REQ-016-AC1)",
+              "a finished match shows the full score of all finished sets/games plus the winning team's name from winnerTeamName (REQ-016-AC3)",
+              "every value taken from the server is inserted as plain text (textContent/escaping) and never interpreted as markup (REQ-016-AC4)"
+            ],
+            "errors": [
+              "an empty or missing pair array renders as no set/game instead of failing the whole scoreboard"
+            ],
+            "acceptance_criteria": [
+              "REQ-016-AC1",
+              "REQ-016-AC3",
+              "REQ-016-AC4"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "AuthController",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "MemberAdminController",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "TeamCourtController",
+          "label": "GET /api/courts, GET /api/teams, GET /api/members/names"
+        },
+        {
+          "type": "dependency",
+          "target": "BookingController",
+          "label": "GET /api/bookings/mine"
+        },
+        {
+          "type": "dependency",
+          "target": "MatchAdminController",
+          "label": "GET /api/matches"
+        },
+        {
+          "type": "dependency",
+          "target": "ScoreController",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "FeeController",
+          "label": "Mark fee paid"
+        },
+        {
+          "type": "dependency",
+          "target": "ReminderController",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "BackupController",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "ScoreboardController",
+          "label": "polled by the scoreboard section"
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-05",
+        "UC-06",
+        "UC-07",
+        "UC-08",
+        "UC-09",
+        "UC-10",
+        "UC-11",
+        "UC-12",
+        "UC-13",
+        "UC-14"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "ReminderController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getReminders",
+          "params": [],
+          "returns": "List[ReminderView]",
+          "description": "Board/admin opens the reminder list.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "each entry shows member name, fee amount and days overdue (REQ-018-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-018-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "ReminderService",
+          "label": "HTTP/JSON Reminder API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-13"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "FeeController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "setYearlyFee",
+          "params": [
+            {
+              "name": "year",
+              "type": "int"
+            },
+            {
+              "name": "amount",
+              "type": "Decimal"
+            }
+          ],
+          "returns": "FeeScheduleView",
+          "description": "Board sets the club-wide fee amount for a year.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the amount is shown for the year and used by the fee records (REQ-017-AC1)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-017-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "markPaid",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "FeeRecordView",
+          "description": "Admin marks a member's fee for a year as paid; called by the Mark fee paid button of the member list.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the fee status shown reads paid (REQ-017-AC3)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-017-AC3",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "getFeeRecord",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "FeeRecordView",
+          "description": "Shows a member's fee record for a year.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the record shows the club-wide amount of that year and its status (REQ-017-AC1, REQ-017-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-017-AC1",
+              "REQ-017-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "FeeService",
+          "label": "HTTP/JSON Fee API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-12"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "BackupController",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "restore",
+          "params": [
+            {
+              "name": "backupPath",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Admin restores the stored data from a daily backup through the web front end.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the restore result is shown and the stored data is recovered (REQ-020-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-020-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "BackupService",
+          "label": "HTTP/JSON Backup API"
+        }
+      ],
+      "use_case_ids": [
+        "UC-14"
+      ],
+      "component": "Web Front End"
+    },
+    {
+      "name": "MemberRecord",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "email",
+          "type": "str"
+        },
+        {
+          "name": "password",
+          "type": "str"
+        },
+        {
+          "name": "adminFlag",
+          "type": "bool"
+        },
+        {
+          "name": "feeStatus",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-04"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "Team",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "sport",
+          "type": "str"
+        },
+        {
+          "name": "playerIds",
+          "type": "List[str]"
+        },
+        {
+          "name": "playerNames",
+          "type": "List[str]"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-04",
+        "UC-09",
+        "UC-11"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "FeeSchedule",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "year",
+          "type": "int"
+        },
+        {
+          "name": "amount",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-12"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "FeeRecord",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "memberId",
+          "type": "str"
+        },
+        {
+          "name": "year",
+          "type": "int"
+        },
+        {
+          "name": "amount",
+          "type": "Decimal"
+        },
+        {
+          "name": "paid",
+          "type": "bool"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-02",
+        "UC-12",
+        "UC-13"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "MemberRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findByEmail",
+          "params": [
+            {
+              "name": "email",
+              "type": "str"
+            }
+          ],
+          "returns": "MemberRecord",
+          "description": "Looks up a member by e-mail address.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the stored member or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-001-AC1"
+            ]
+          }
+        },
+        {
+          "name": "findById",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "MemberRecord",
+          "description": "Looks up a member by id.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the stored member or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": []
+          }
+        },
+        {
+          "name": "findAll",
+          "params": [],
+          "returns": "List[MemberRecord]",
+          "description": "All members.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns all stored members"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC2",
+              "REQ-018-AC1",
+              "REQ-005-AC1"
+            ]
+          }
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "member",
+              "type": "MemberRecord"
+            }
+          ],
+          "returns": "MemberRecord",
+          "description": "Inserts or updates a member.",
+          "contract": {
+            "pre": [
+              "name, email, password, adminFlag and feeStatus are set"
+            ],
+            "post": [
+              "the record holds only these fields",
+              "the change is written to the database and survives a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-003-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "delete",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Deletes a member row.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "the member no longer exists"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-027-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-04",
+        "UC-13"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "TeamRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findById",
+          "params": [
+            {
+              "name": "teamId",
+              "type": "str"
+            }
+          ],
+          "returns": "Team",
+          "description": "Look up a team.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the team or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": []
+          }
+        },
+        {
+          "name": "findAll",
+          "params": [],
+          "returns": "List[Team]",
+          "description": "All teams.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns all teams"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC1"
+            ]
+          }
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "team",
+              "type": "Team"
+            }
+          ],
+          "returns": "Team",
+          "description": "Insert or update a team.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "the team is persisted and survives a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-04",
+        "UC-09"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "FeeScheduleRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findSchedule",
+          "params": [
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "FeeSchedule",
+          "description": "Club-wide fee amount for a year.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the amount set for that year or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-017-AC1"
+            ]
+          }
+        },
+        {
+          "name": "saveSchedule",
+          "params": [
+            {
+              "name": "schedule",
+              "type": "FeeSchedule"
+            }
+          ],
+          "returns": "FeeSchedule",
+          "description": "Stores the club-wide fee amount for a year.",
+          "contract": {
+            "pre": [
+              "amount >= 0"
+            ],
+            "post": [
+              "the amount is persisted (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-017-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-12"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "FeeRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findByMemberAndYear",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "FeeRecord",
+          "description": "Fee record of a member for a year.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the record or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-017-AC2"
+            ]
+          }
+        },
+        {
+          "name": "findOrCreate",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "year",
+              "type": "int"
+            },
+            {
+              "name": "amount",
+              "type": "Decimal"
+            }
+          ],
+          "returns": "FeeRecord",
+          "description": "Returns the fee record of a member and year, creating it when missing.",
+          "contract": {
+            "pre": [
+              "the member exists"
+            ],
+            "post": [
+              "the existing record is returned unchanged when present",
+              "otherwise a new record with paid=false and the given amount is persisted and survives a restart (REQ-017-AC2, REQ-019-AC1)"
+            ],
+            "errors": [
+              "a unique constraint on memberId+year refuses a duplicate record"
+            ],
+            "acceptance_criteria": [
+              "REQ-017-AC2",
+              "REQ-019-AC1",
+              "REQ-026-AC2"
+            ]
+          }
+        },
+        {
+          "name": "updateAmountForYear",
+          "params": [
+            {
+              "name": "year",
+              "type": "int"
+            },
+            {
+              "name": "amount",
+              "type": "Decimal"
+            }
+          ],
+          "returns": "int",
+          "description": "Applies a new club-wide amount to every fee record of a year.",
+          "contract": {
+            "pre": [
+              "amount >= 0"
+            ],
+            "post": [
+              "every fee record of that year carries the new amount and the change survives a restart (REQ-017-AC1, REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-017-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listOpenForYear",
+          "params": [
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "List[FeeRecord]",
+          "description": "All unpaid fee records of a year.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns only records with paid=false"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-018-AC1"
+            ]
+          }
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "record",
+              "type": "FeeRecord"
+            }
+          ],
+          "returns": "FeeRecord",
+          "description": "Insert or update a fee record.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "the record is persisted (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-017-AC3",
+              "REQ-019-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-02",
+        "UC-12",
+        "UC-13"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "AuthService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "login",
+          "params": [
+            {
+              "name": "email",
+              "type": "str"
+            },
+            {
+              "name": "password",
+              "type": "str"
+            }
+          ],
+          "returns": "SessionInfo",
+          "description": "Checks credentials and builds the session.",
+          "contract": {
+            "pre": [
+              "email and password are not empty"
+            ],
+            "post": [
+              "valid credentials create a session with member id and the admin flag read now (REQ-001-AC1)",
+              "a member made admin by an admin gets the admin rights from this login on (REQ-002-AC2)"
+            ],
+            "errors": [
+              "invalid credentials are refused and no session is created (REQ-001-AC2)"
+            ],
+            "acceptance_criteria": [
+              "REQ-001-AC1",
+              "REQ-001-AC2",
+              "REQ-002-AC2"
+            ]
+          }
+        },
+        {
+          "name": "changePassword",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "newPassword",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Replaces the password of a member.",
+          "contract": {
+            "pre": [
+              "the member is logged in"
+            ],
+            "post": [
+              "the new password is stored and works at the next login (REQ-024-AC1)",
+              "the old password no longer works (REQ-024-AC2)"
+            ],
+            "errors": [
+              "refuse an empty password"
+            ],
+            "acceptance_criteria": [
+              "REQ-024-AC1",
+              "REQ-024-AC2"
+            ]
+          }
+        },
+        {
+          "name": "isAdmin",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Reads the admin flag for access checks.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns true only when the stored admin flag is set"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-002-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "MemberRepository",
+          "label": ""
+        }
+      ],
+      "use_case_ids": [
+        "UC-01",
+        "UC-03"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "MemberAdminService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "createMember",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "email",
+              "type": "str"
+            },
+            {
+              "name": "initialPassword",
+              "type": "str"
+            },
+            {
+              "name": "adminFlag",
+              "type": "bool"
+            }
+          ],
+          "returns": "MemberRecord",
+          "description": "Creates a member account with an initial password and the current year's fee record.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the new record holds exactly name, e-mail address, password, admin flag and fee status (REQ-003-AC1)",
+              "the member can log in with e-mail and initial password (REQ-023-AC1)",
+              "only admin-created accounts exist (REQ-023-AC2)",
+              "a fee record for the current year is created through FeeService.ensureFeeRecord with the club-wide amount, so the fee status reads open and a later reminder can be written (REQ-017-AC2, REQ-018-AC1, REQ-026-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)",
+              "refuse a duplicate e-mail address"
+            ],
+            "acceptance_criteria": [
+              "REQ-003-AC1",
+              "REQ-004-AC1",
+              "REQ-023-AC1",
+              "REQ-023-AC2",
+              "REQ-017-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "updateMember",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "email",
+              "type": "str"
+            },
+            {
+              "name": "adminFlag",
+              "type": "bool"
+            }
+          ],
+          "returns": "MemberRecord",
+          "description": "Edits a member.",
+          "contract": {
+            "pre": [
+              "the caller is an admin",
+              "the member exists"
+            ],
+            "post": [
+              "the changed data is stored (REQ-004-AC1)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-004-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "setAdminFlag",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "adminFlag",
+              "type": "bool"
+            }
+          ],
+          "returns": "bool",
+          "description": "Sets or clears the admin flag.",
+          "contract": {
+            "pre": [
+              "the caller is an admin",
+              "the member exists"
+            ],
+            "post": [
+              "the flag is stored and applies at the member's next login (REQ-004-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-004-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "deleteMember",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Deletes a member and cancels their future bookings.",
+          "contract": {
+            "pre": [
+              "the caller is an admin",
+              "the member exists"
+            ],
+            "post": [
+              "all future bookings of the member are cancelled and their court slots are bookable again (REQ-027-AC1)",
+              "the member no longer appears in the member list (REQ-027-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-027-AC1",
+              "REQ-027-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listMembers",
+          "params": [],
+          "returns": "List[MemberRecord]",
+          "description": "Member list for display/export.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "only name, e-mail address, admin flag and fee status are exposed (REQ-003-AC2)",
+              "the fee status is taken from FeeService.getFeeRecord for the current year, the fee record being the single source of truth (REQ-017-AC3)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-003-AC2",
+              "REQ-017-AC2",
+              "REQ-017-AC3",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listMemberNames",
+          "params": [],
+          "returns": "List[dict]",
+          "description": "Member names for the player picker of the team form (GET /api/members/names).",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "returns one entry {memberId, name} per stored member from MemberRepository.findAll",
+              "the picker shows the names only; the memberId is the hidden option value and is never displayed (REQ-005-AC1)",
+              "no member field beyond the name and the hidden id is returned (REQ-003-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-003-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "MemberRepository",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "FeeService",
+          "label": "in-process fee record"
+        },
+        {
+          "type": "dependency",
+          "target": "BookingService",
+          "label": "HTTP/JSON cancel future bookings"
+        }
+      ],
+      "use_case_ids": [
+        "UC-02",
+        "UC-04"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "TeamService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "saveTeam",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "sport",
+              "type": "str"
+            },
+            {
+              "name": "playerIds",
+              "type": "List[str]"
+            }
+          ],
+          "returns": "Team",
+          "description": "Creates or edits a team with sport and players; the ids behind the picked names are stored.",
+          "contract": {
+            "pre": [
+              "the caller is an admin",
+              "sport is tennis or badminton"
+            ],
+            "post": [
+              "the team with sport and the players' ids is stored (REQ-005-AC1)",
+              "each player ends up in at most one team of that sport (REQ-005-AC2)",
+              "a player already in a tennis team may be added to a badminton team (REQ-005-AC3)"
+            ],
+            "errors": [
+              "reject the assignment when the member already plays in another team of the same sport (REQ-005-AC2)",
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-005-AC2",
+              "REQ-005-AC3",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "getTeam",
+          "params": [
+            {
+              "name": "teamId",
+              "type": "str"
+            }
+          ],
+          "returns": "Team",
+          "description": "Reads one team with its players' names; used by the court-booking service over the Members API and by the live-score service for team names.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the stored team with sport, name, playerIds and playerNames resolved through MemberRepository, so lists show the players' names and not their ids (REQ-005-AC1)",
+              "callers such as MatchService and ScoreService get homeTeamName/awayTeamName from the returned name (REQ-011-AC1, REQ-016-AC1)"
+            ],
+            "errors": [
+              "returns None when the team does not exist"
+            ],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-011-AC1",
+              "REQ-016-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listTeams",
+          "params": [],
+          "returns": "List[Team]",
+          "description": "Reads all teams with player names (read-only, no admin flag) for GET /api/teams and for team names in match lists and the scoreboard.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns every stored team with teamId, name, sport, playerIds and playerNames from TeamRepository.findAll (REQ-005-AC1)",
+              "the call needs no admin flag (REQ-022-AC2)",
+              "teams and their players are read from the persisted store and survive a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-005-AC1",
+              "REQ-022-AC2",
+              "REQ-019-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "TeamRepository",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "MemberRepository",
+          "label": ""
+        }
+      ],
+      "use_case_ids": [
+        "UC-04",
+        "UC-09",
+        "UC-11"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "FeeService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "setYearlyFee",
+          "params": [
+            {
+              "name": "year",
+              "type": "int"
+            },
+            {
+              "name": "amount",
+              "type": "Decimal"
+            }
+          ],
+          "returns": "FeeSchedule",
+          "description": "Board sets the club-wide fee amount for a year.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the amount for that year is stored (REQ-017-AC1)",
+              "every existing fee record of that year is updated to the new amount (REQ-017-AC1)",
+              "records created later for that year use this amount (REQ-017-AC1)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)",
+              "refuse a negative amount"
+            ],
+            "acceptance_criteria": [
+              "REQ-017-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "ensureFeeRecord",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "FeeRecord",
+          "description": "Makes sure a member has a fee record for a year, creating it with the club-wide amount when missing.",
+          "contract": {
+            "pre": [
+              "the member exists"
+            ],
+            "post": [
+              "the existing record is returned unchanged when present",
+              "otherwise a record with paid=false and the FeeSchedule amount of that year is created, persisted and survives a restart (REQ-017-AC1, REQ-017-AC2, REQ-019-AC1)",
+              "for the current year MemberRecord.feeStatus is set to open in the same transaction (REQ-017-AC2)",
+              "every member therefore has a fee record that the overdue reminder run can read (REQ-018-AC1, REQ-026-AC2)"
+            ],
+            "errors": [
+              "refuse when the member does not exist"
+            ],
+            "acceptance_criteria": [
+              "REQ-017-AC1",
+              "REQ-017-AC2",
+              "REQ-018-AC1",
+              "REQ-026-AC2",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "ensureFeeRecordsForYear",
+          "params": [
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "int",
+          "description": "Ensures a fee record exists for every stored member in the given year (used by the daily reminder run).",
+          "contract": {
+            "pre": [
+              "the caller is the daily reminder run"
+            ],
+            "post": [
+              "for every stored member a fee record for that year exists: missing records are created through ensureFeeRecord with the FeeSchedule amount of that year, existing records stay unchanged (REQ-017-AC2, REQ-018-AC1, REQ-026-AC2)",
+              "the new records are persisted and survive a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-017-AC2",
+              "REQ-018-AC1",
+              "REQ-026-AC2",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listOpenFeeRecords",
+          "params": [
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "List[FeeRecord]",
+          "description": "All unpaid fee records of a year with the member name, so the reminder job reads fee data only through the Fee API.",
+          "contract": {
+            "pre": [
+              "the caller is the daily reminder run or an admin"
+            ],
+            "post": [
+              "returns every fee record of that year with paid=false, each entry carrying memberId, member name, amount and year (REQ-018-AC1, REQ-018-AC2)",
+              "the member name is resolved inside the members-and-teams service; no repository of it is exposed to the caller"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-018-AC1",
+              "REQ-018-AC2"
+            ]
+          }
+        },
+        {
+          "name": "markPaid",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "FeeRecord",
+          "description": "Admin marks a member's fee for a year as paid.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the member's fee record for that year exists (created via ensureFeeRecord when missing) and carries paid=true (REQ-017-AC3)",
+              "MemberRecord.feeStatus of the current year is set to paid in the same transaction (REQ-003-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-017-AC3",
+              "REQ-003-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "getFeeRecord",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "FeeRecord",
+          "description": "Reads a member's fee record for a year.",
+          "contract": {
+            "pre": [
+              "the member exists"
+            ],
+            "post": [
+              "the record exists (created via ensureFeeRecord when missing) and uses the club-wide amount set for the year (REQ-017-AC1)",
+              "when not marked paid by 31 March of that year the status reads open (REQ-017-AC2)",
+              "when marked paid the status reads paid (REQ-017-AC3)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-017-AC1",
+              "REQ-017-AC2",
+              "REQ-017-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "FeeScheduleRepository",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "FeeRepository",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "MemberRepository",
+          "label": ""
+        }
+      ],
+      "use_case_ids": [
+        "UC-02",
+        "UC-12",
+        "UC-13"
+      ],
+      "component": "Members and Teams Service"
+    },
+    {
+      "name": "Court",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "sport",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-05",
+        "UC-06"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "Booking",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "courtId",
+          "type": "str"
+        },
+        {
+          "name": "memberId",
+          "type": "str"
+        },
+        {
+          "name": "start",
+          "type": "datetime"
+        },
+        {
+          "name": "end",
+          "type": "datetime"
+        },
+        {
+          "name": "matchId",
+          "type": "str"
+        },
+        {
+          "name": "status",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-06",
+        "UC-07",
+        "UC-08"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "Match",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "dateTime",
+          "type": "datetime"
+        },
+        {
+          "name": "sport",
+          "type": "str"
+        },
+        {
+          "name": "homeTeamId",
+          "type": "str"
+        },
+        {
+          "name": "awayTeamId",
+          "type": "str"
+        },
+        {
+          "name": "courtId",
+          "type": "str"
+        },
+        {
+          "name": "status",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-09",
+        "UC-10"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "CourtRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findById",
+          "params": [
+            {
+              "name": "courtId",
+              "type": "str"
+            }
+          ],
+          "returns": "Court",
+          "description": "Look up a court.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the court or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-028-AC1"
+            ]
+          }
+        },
+        {
+          "name": "findAll",
+          "params": [],
+          "returns": "List[Court]",
+          "description": "All courts.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns all courts"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-006-AC1"
+            ]
+          }
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "court",
+              "type": "Court"
+            }
+          ],
+          "returns": "Court",
+          "description": "Insert or update a court.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "the court is persisted (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-006-AC1",
+              "REQ-006-AC2",
+              "REQ-019-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-05",
+        "UC-07"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "BookingRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findById",
+          "params": [
+            {
+              "name": "bookingId",
+              "type": "str"
+            }
+          ],
+          "returns": "Booking",
+          "description": "Look up a booking.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the booking or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": []
+          }
+        },
+        {
+          "name": "findByCourtAndRange",
+          "params": [
+            {
+              "name": "courtId",
+              "type": "str"
+            },
+            {
+              "name": "start",
+              "type": "datetime"
+            },
+            {
+              "name": "end",
+              "type": "datetime"
+            }
+          ],
+          "returns": "List[Booking]",
+          "description": "Open bookings of a court that overlap a time range.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns all blocking bookings (status OPEN) with start < end and end > start (adjacent slots do not overlap)",
+              "club-match bookings carry status OPEN and are returned as well"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-008-AC1",
+              "REQ-008-AC2",
+              "REQ-010-AC2",
+              "REQ-010-AC3"
+            ]
+          }
+        },
+        {
+          "name": "countOpenByMember",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "int",
+          "description": "Number of open bookings of a member.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "cancelled bookings are not counted"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-007-AC2",
+              "REQ-009-AC1"
+            ]
+          }
+        },
+        {
+          "name": "findOpenByMember",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "List[Booking]",
+          "description": "Open bookings of one member for the My bookings list.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns only the bookings of that member with status OPEN, cancelled bookings are left out, no booking of another member is returned (REQ-028-AC1, REQ-028-AC3)",
+              "the rows are read from the persisted store and survive a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-028-AC1",
+              "REQ-028-AC3",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "findFutureByMember",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "List[Booking]",
+          "description": "Open bookings of a member whose slot has not started.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns only bookings with start in the future"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-027-AC1"
+            ]
+          }
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "booking",
+              "type": "Booking"
+            }
+          ],
+          "returns": "Booking",
+          "description": "Insert or update a booking.",
+          "contract": {
+            "pre": [
+              "start and end are set and end = start + 60 minutes"
+            ],
+            "post": [
+              "the booking is persisted and survives a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-007-AC1",
+              "REQ-010-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-02",
+        "UC-06",
+        "UC-07",
+        "UC-08",
+        "UC-09"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "MatchRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findById",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "Match",
+          "description": "Look up a match.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the match or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": []
+          }
+        },
+        {
+          "name": "findAll",
+          "params": [],
+          "returns": "List[Match]",
+          "description": "All matches.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns all matches"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-011-AC1"
+            ]
+          }
+        },
+        {
+          "name": "updateStatus",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            },
+            {
+              "name": "status",
+              "type": "str"
+            }
+          ],
+          "returns": "Match",
+          "description": "Updates the status of a match.",
+          "contract": {
+            "pre": [
+              "status is SCHEDULED, IN_PROGRESS or FINISHED"
+            ],
+            "post": [
+              "the match row carries the new status and the change survives a restart (REQ-015-AC1, REQ-019-AC1)"
+            ],
+            "errors": [
+              "refuse an unknown status"
+            ],
+            "acceptance_criteria": [
+              "REQ-015-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "match",
+              "type": "Match"
+            }
+          ],
+          "returns": "Match",
+          "description": "Insert or update a match.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "the match is persisted (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-011-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-09",
+        "UC-10"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "CourtService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "saveCourt",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "sport",
+              "type": "str"
+            }
+          ],
+          "returns": "Court",
+          "description": "Creates or edits a court with exactly one sport.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "the court and its sport are stored (REQ-006-AC1)",
+              "changing the sport to the other allowed sport is stored (REQ-006-AC2)"
+            ],
+            "errors": [
+              "refuse a sport other than tennis or badminton (REQ-006-AC1)",
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-006-AC1",
+              "REQ-006-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "listCourts",
+          "params": [],
+          "returns": "List[Court]",
+          "description": "Reads all courts for GET /api/courts (read-only, no admin flag).",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns every stored court with its name and sport, so lists and pickers show court names and not ids (REQ-006-AC1)",
+              "the call needs no admin flag, so the member booking form can fill its court dropdown (REQ-022-AC2, REQ-002-AC3)",
+              "courts are read from the persisted store and survive a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-006-AC1",
+              "REQ-019-AC1",
+              "REQ-022-AC2",
+              "REQ-002-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "CourtRepository",
+          "label": ""
+        }
+      ],
+      "use_case_ids": [
+        "UC-05",
+        "UC-07"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "BookingService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "bookCourt",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "courtId",
+              "type": "str"
+            },
+            {
+              "name": "start",
+              "type": "datetime"
+            }
+          ],
+          "returns": "Booking",
+          "description": "Books a fixed 60-minute court slot for a member alone.",
+          "contract": {
+            "pre": [
+              "the member is logged in",
+              "the court exists"
+            ],
+            "post": [
+              "the whole 60-minute slot (start to start + 60 minutes) lies inside the 08:00-22:00 window, the last permitted start being 21:00, and at most 14 days ahead (REQ-007-AC1)",
+              "the booking is stored for that member alone with end = start + 60 minutes and status OPEN (REQ-007-AC1, REQ-007-AC4)",
+              "the member's fee status is not checked, an overdue fee never blocks (REQ-025-AC1)",
+              "adjacent 60-minute slots of the same court can both be booked (REQ-008-AC2)"
+            ],
+            "errors": [
+              "reject when the slot is not entirely inside 08:00-22:00 (last permitted start 21:00) or lies more than 14 days ahead (REQ-007-AC3)",
+              "reject when the member already holds 3 open bookings (REQ-007-AC2)",
+              "reject when the court already has an overlapping open booking (REQ-008-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-007-AC1",
+              "REQ-007-AC2",
+              "REQ-007-AC3",
+              "REQ-007-AC4",
+              "REQ-008-AC1",
+              "REQ-008-AC2",
+              "REQ-021-AC1",
+              "REQ-025-AC1",
+              "REQ-025-AC2",
+              "REQ-002-AC3"
+            ]
+          }
+        },
+        {
+          "name": "cancelBooking",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "bookingId",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Cancels an own future booking.",
+          "contract": {
+            "pre": [
+              "the booking exists and belongs to the member"
+            ],
+            "post": [
+              "the booking status becomes CANCELLED and it no longer counts as open (REQ-009-AC1)",
+              "the cancelled entry leaves the My bookings list (REQ-028-AC2)"
+            ],
+            "errors": [
+              "reject when the booked slot has already started (REQ-009-AC2)",
+              "reject when the booking belongs to another member"
+            ],
+            "acceptance_criteria": [
+              "REQ-009-AC1",
+              "REQ-009-AC2",
+              "REQ-028-AC2"
+            ]
+          }
+        },
+        {
+          "name": "listMyBookings",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "List[dict]",
+          "description": "Open bookings of the logged-in member with court name, start and end.",
+          "contract": {
+            "pre": [
+              "the member is logged in"
+            ],
+            "post": [
+              "reads the member's own open bookings through BookingRepository.findOpenByMember and resolves the court name through CourtRepository.findById (REQ-028-AC1)",
+              "each entry carries bookingId, courtName, start and end (REQ-028-AC1)",
+              "only this member's bookings are returned, never another member's (REQ-028-AC3)"
+            ],
+            "errors": [
+              "returns an empty list when the member has no open booking"
+            ],
+            "acceptance_criteria": [
+              "REQ-028-AC1",
+              "REQ-028-AC2",
+              "REQ-028-AC3",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "bookCourtForMatch",
+          "params": [
+            {
+              "name": "adminId",
+              "type": "str"
+            },
+            {
+              "name": "courtId",
+              "type": "str"
+            },
+            {
+              "name": "start",
+              "type": "datetime"
+            },
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "Booking",
+          "description": "Admin books a court for a club match; also called by MatchService.scheduleMatch for the match's 60-minute slot.",
+          "contract": {
+            "pre": [
+              "the caller is an admin",
+              "the court exists"
+            ],
+            "post": [
+              "a free slot is stored as a club-match booking with matchId set, end = start + 60 minutes and status OPEN, so later overlap checks see it (REQ-010-AC1, REQ-010-AC3)",
+              "the same range check as member bookings is used (REQ-008-AC1)",
+              "the call runs in the caller's database transaction when it comes from scheduleMatch"
+            ],
+            "errors": [
+              "reject when an overlapping open booking exists for that court (REQ-010-AC2, REQ-008-AC1)",
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-010-AC1",
+              "REQ-010-AC2",
+              "REQ-010-AC3",
+              "REQ-008-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "cancelFutureBookingsForMember",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            }
+          ],
+          "returns": "int",
+          "description": "Cancels all future bookings of a member (called when the member is deleted).",
+          "contract": {
+            "pre": [
+              "the member is being deleted by an admin"
+            ],
+            "post": [
+              "every open booking whose slot has not started is set to CANCELLED and its slot becomes bookable again (REQ-027-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-027-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "BookingRepository",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "CourtRepository",
+          "label": ""
+        }
+      ],
+      "use_case_ids": [
+        "UC-02",
+        "UC-06",
+        "UC-07",
+        "UC-08",
+        "UC-09"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "MatchService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "scheduleMatch",
+          "params": [
+            {
+              "name": "adminId",
+              "type": "str"
+            },
+            {
+              "name": "dateTime",
+              "type": "datetime"
+            },
+            {
+              "name": "sport",
+              "type": "str"
+            },
+            {
+              "name": "homeTeamId",
+              "type": "str"
+            },
+            {
+              "name": "awayTeamId",
+              "type": "str"
+            },
+            {
+              "name": "courtId",
+              "type": "str"
+            }
+          ],
+          "returns": "Match",
+          "description": "Creates a scheduled club match and reserves its 60-minute court slot.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "home and away team are read through the Members API (TeamService.getTeam) and must exist and match the sport",
+              "the match is stored with status SCHEDULED (REQ-011-AC1)",
+              "the match's 60-minute court slot starting at dateTime is reserved by calling BookingService.bookCourtForMatch(adminId, courtId, dateTime, matchId) in the same database transaction, so the court is booked for that slot (REQ-010-AC3)",
+              "no live score state exists yet; it is created by ScoreService.startMatch when the referee starts scoring (REQ-012-AC1)"
+            ],
+            "errors": [
+              "reject when date and time, sport, home team, away team or court is missing (REQ-011-AC2)",
+              "when the slot is already booked the booking is refused, the match insert is rolled back and no match is stored (REQ-010-AC2, REQ-010-AC3)",
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-011-AC1",
+              "REQ-011-AC2",
+              "REQ-010-AC2",
+              "REQ-010-AC3",
+              "REQ-012-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "getMatch",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "Match",
+          "description": "Reads one match; used by the live-score service over the Booking API.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the stored match with sport, status, teams and court or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-012-AC1",
+              "REQ-016-AC1"
+            ]
+          }
+        },
+        {
+          "name": "updateMatchStatus",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            },
+            {
+              "name": "status",
+              "type": "str"
+            }
+          ],
+          "returns": "Match",
+          "description": "Propagates the live score state to the match (started, finished, reopened by undo).",
+          "contract": {
+            "pre": [
+              "status is SCHEDULED, IN_PROGRESS or FINISHED"
+            ],
+            "post": [
+              "the match status is stored through MatchRepository.updateStatus and persists (REQ-015-AC1)"
+            ],
+            "errors": [
+              "refuse an unknown status",
+              "refuse an unknown match"
+            ],
+            "acceptance_criteria": [
+              "REQ-015-AC1",
+              "REQ-012-AC2"
+            ]
+          }
+        },
+        {
+          "name": "listMatches",
+          "params": [],
+          "returns": "List[dict]",
+          "description": "Reads all matches for GET /api/matches; each entry carries matchId, dateTime, sport, status, courtId, courtName, homeTeamId, awayTeamId, homeTeamName and awayTeamName.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns every stored match from MatchRepository.findAll with its dateTime, sport and status (REQ-011-AC1)",
+              "the court name is resolved through CourtRepository.findById and both team names through TeamService.getTeam over the Members API, so the list shows court and team names, not only ids (REQ-011-AC1, REQ-022-AC2)",
+              "the call needs no admin flag (REQ-022-AC2)",
+              "matches, status and names are read from the persisted store and survive a restart (REQ-019-AC1)"
+            ],
+            "errors": [
+              "a match whose team no longer exists is listed with an empty team name instead of failing the whole list (REQ-027-AC2)"
+            ],
+            "acceptance_criteria": [
+              "REQ-011-AC1",
+              "REQ-012-AC1",
+              "REQ-015-AC1",
+              "REQ-019-AC1",
+              "REQ-022-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "MatchRepository",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "CourtRepository",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "TeamService",
+          "label": "HTTP/JSON Members API team names"
+        },
+        {
+          "type": "dependency",
+          "target": "BookingService",
+          "label": "reserve the court slot for the match"
+        }
+      ],
+      "use_case_ids": [
+        "UC-09",
+        "UC-10"
+      ],
+      "component": "Court Booking Service"
+    },
+    {
+      "name": "MatchScore",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "matchId",
+          "type": "str"
+        },
+        {
+          "name": "sport",
+          "type": "str"
+        },
+        {
+          "name": "status",
+          "type": "str"
+        },
+        {
+          "name": "winnerSide",
+          "type": "str"
+        },
+        {
+          "name": "points",
+          "type": "List[int]"
+        },
+        {
+          "name": "games",
+          "type": "List[int]"
+        },
+        {
+          "name": "finishedSets",
+          "type": "List[List[int]]"
+        },
+        {
+          "name": "finishedGames",
+          "type": "List[List[int]]"
+        },
+        {
+          "name": "history",
+          "type": "List[dict]"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-10",
+        "UC-11"
+      ],
+      "component": "Live Score Service"
+    },
+    {
+      "name": "MatchScoreRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findById",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Reads the score state of a match.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns the score state or None"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-012-AC1"
+            ]
+          }
+        },
+        {
+          "name": "findLive",
+          "params": [],
+          "returns": "List[MatchScore]",
+          "description": "Scores of matches in progress.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns all scores with status IN_PROGRESS, each with its current points and games for the live display"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-016-AC1"
+            ]
+          }
+        },
+        {
+          "name": "findFinished",
+          "params": [],
+          "returns": "List[MatchScore]",
+          "description": "Finished results with their finished sets/games as pairs.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns all scores with status FINISHED",
+              "each entry carries finishedSets and finishedGames as arrays of [home, away] pairs plus winnerSide, so the scoreboard can render each set/game as 'h:a' (REQ-016-AC1, REQ-016-AC3)",
+              "the rows are read from the persisted store and survive a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-016-AC1",
+              "REQ-016-AC3",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "score",
+              "type": "MatchScore"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Stores the score state including the pair arrays and history.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "a new score state is inserted or an existing one updated",
+              "scores, finished sets/games and history are persisted and survive a restart (REQ-019-AC1)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-019-AC1",
+              "REQ-012-AC1",
+              "REQ-016-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-10",
+        "UC-11"
+      ],
+      "component": "Live Score Service"
+    },
+    {
+      "name": "TennisScorer",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "addPoint",
+          "params": [
+            {
+              "name": "score",
+              "type": "MatchScore"
+            },
+            {
+              "name": "side",
+              "type": "str"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Applies one tennis point with standard points, games, sets, tiebreak and best of 3.",
+          "contract": {
+            "pre": [
+              "the match status is IN_PROGRESS",
+              "side is HOME or AWAY"
+            ],
+            "post": [
+              "the point is added, the previous state is pushed to the history for undo and points holds the raw point counts that are displayed as 0/15/30/40/Ad (REQ-012-AC1, REQ-016-AC1)",
+              "a game needs 4 points and a 2-point lead; a set needs 6 games with a 2-game lead, so 6-5 plus the next game ends the set 7-5 (REQ-013-AC2)",
+              "at 6-6 the next game is played as a tiebreak and its winner takes the set 7-6 (REQ-013-AC1)",
+              "each won set is appended to finishedSets as a [home, away] pair (REQ-013-AC2, REQ-016-AC3)",
+              "when a side has won two sets the match status becomes FINISHED and winnerSide is set (REQ-013-AC3, REQ-015-AC1)"
+            ],
+            "errors": [
+              "refuse to add a point when the match is already finished"
+            ],
+            "acceptance_criteria": [
+              "REQ-013-AC1",
+              "REQ-013-AC2",
+              "REQ-013-AC3",
+              "REQ-015-AC1",
+              "REQ-012-AC1",
+              "REQ-016-AC3"
+            ]
+          }
+        },
+        {
+          "name": "undo",
+          "params": [
+            {
+              "name": "score",
+              "type": "MatchScore"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Reverts the last point entry.",
+          "contract": {
+            "pre": [
+              "the match history is not empty"
+            ],
+            "post": [
+              "the score, including finishedSets, is restored to the state before the last entry and the entry is removed from the history (REQ-012-AC2)",
+              "a match that was finished by that entry is IN_PROGRESS again"
+            ],
+            "errors": [
+              "refuse when there is no entry to undo"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-10"
+      ],
+      "component": "Live Score Service"
+    },
+    {
+      "name": "BadmintonScorer",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "addPoint",
+          "params": [
+            {
+              "name": "score",
+              "type": "MatchScore"
+            },
+            {
+              "name": "side",
+              "type": "str"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Applies one rally point with the badminton rules.",
+          "contract": {
+            "pre": [
+              "the match status is IN_PROGRESS",
+              "side is HOME or AWAY"
+            ],
+            "post": [
+              "the rally point is added, the previous state is pushed to the history and points holds the points of the current game (REQ-012-AC1, REQ-016-AC1)",
+              "a game is won at 21 points with a 2-point lead, so 20-20 continues and 22-20 wins the game (REQ-014-AC1)",
+              "the game is capped at 30, so at 29-29 the next point wins 30-29 (REQ-014-AC2)",
+              "each won game is appended to finishedGames as a [home, away] pair (REQ-014-AC1, REQ-016-AC3)",
+              "when a side has won two games the match status becomes FINISHED and winnerSide is set (REQ-014-AC3, REQ-015-AC1)"
+            ],
+            "errors": [
+              "refuse to add a point when the match is already finished"
+            ],
+            "acceptance_criteria": [
+              "REQ-014-AC1",
+              "REQ-014-AC2",
+              "REQ-014-AC3",
+              "REQ-015-AC1",
+              "REQ-012-AC1",
+              "REQ-016-AC3"
+            ]
+          }
+        },
+        {
+          "name": "undo",
+          "params": [
+            {
+              "name": "score",
+              "type": "MatchScore"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Reverts the last point entry.",
+          "contract": {
+            "pre": [
+              "the match history is not empty"
+            ],
+            "post": [
+              "the score, including finishedGames, is restored to the state before the last entry (REQ-012-AC2)"
+            ],
+            "errors": [
+              "refuse when there is no entry to undo"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-10"
+      ],
+      "component": "Live Score Service"
+    },
+    {
+      "name": "ScoreService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "startMatch",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Creates the live score state of a scheduled match and sets it in progress.",
+          "contract": {
+            "pre": [
+              "the caller is a logged-in admin acting as referee"
+            ],
+            "post": [
+              "the match is read through the Booking API (MatchService.getMatch)",
+              "a MatchScore for the match is created with the match's sport, status IN_PROGRESS, empty points, games, finishedSets, finishedGames and history and is stored (REQ-012-AC1, REQ-016-AC1)",
+              "the match status is set to IN_PROGRESS through MatchService.updateMatchStatus"
+            ],
+            "errors": [
+              "deny when the caller is a normal member (REQ-012-AC3, REQ-002-AC1)",
+              "refuse when the match does not exist",
+              "refuse when a score state already exists for the match"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC1",
+              "REQ-012-AC3",
+              "REQ-016-AC1",
+              "REQ-015-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "enterPoint",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            },
+            {
+              "name": "side",
+              "type": "str"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Referee enters one point; picks the scorer of the match sport.",
+          "contract": {
+            "pre": [
+              "the caller is a logged-in admin acting as referee"
+            ],
+            "post": [
+              "for a SCHEDULED match without score state startMatch is executed first, so the sport is always known",
+              "the score state is read and the scorer of the match sport is applied, so the score is updated accordingly (REQ-012-AC1)",
+              "when the scoring rules decide the match it becomes FINISHED automatically (REQ-015-AC1)",
+              "the FINISHED status is propagated to the match through MatchService.updateMatchStatus, so the scoreboard shows it within the poll interval (REQ-015-AC1, REQ-016-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is a normal member (REQ-012-AC3, REQ-002-AC1)",
+              "refuse when the match is already finished"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC1",
+              "REQ-012-AC3",
+              "REQ-013-AC1",
+              "REQ-013-AC2",
+              "REQ-013-AC3",
+              "REQ-014-AC1",
+              "REQ-014-AC2",
+              "REQ-014-AC3",
+              "REQ-015-AC1",
+              "REQ-002-AC1"
+            ]
+          }
+        },
+        {
+          "name": "undoLastEntry",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Referee undoes the last score entry.",
+          "contract": {
+            "pre": [
+              "the caller is a logged-in admin",
+              "the match history is not empty"
+            ],
+            "post": [
+              "the score returns to its state before that entry (REQ-012-AC2)",
+              "a match reopened by the undo is set back to IN_PROGRESS on the match as well through MatchService.updateMatchStatus, so Match.status and MatchScore.status stay equal"
+            ],
+            "errors": [
+              "deny when the caller is a normal member (REQ-012-AC3)",
+              "refuse when there is no entry to undo"
+            ],
+            "acceptance_criteria": [
+              "REQ-012-AC2",
+              "REQ-012-AC3"
+            ]
+          }
+        },
+        {
+          "name": "correctResult",
+          "params": [
+            {
+              "name": "matchId",
+              "type": "str"
+            },
+            {
+              "name": "correctedResult",
+              "type": "dict"
+            }
+          ],
+          "returns": "MatchScore",
+          "description": "Admin corrects the result of a finished match.",
+          "contract": {
+            "pre": [
+              "the caller is a logged-in admin",
+              "the match is FINISHED"
+            ],
+            "post": [
+              "the corrected finishedSets/finishedGames pairs and winnerSide are stored and shown on the scoreboard (REQ-015-AC2)",
+              "the match stays FINISHED"
+            ],
+            "errors": [
+              "deny when the caller is a normal member (REQ-012-AC3)"
+            ],
+            "acceptance_criteria": [
+              "REQ-015-AC2",
+              "REQ-012-AC3"
+            ]
+          }
+        },
+        {
+          "name": "getScoreboard",
+          "params": [],
+          "returns": "ScoreboardView",
+          "description": "Live and finished scores for the public scoreboard, including team names and the finished pairs.",
+          "contract": {
+            "pre": [
+              "no login is required"
+            ],
+            "post": [
+              "live and finished matches are returned (REQ-016-AC1, REQ-016-AC3)",
+              "each live entry carries points and games of the current game; tennis points are displayed as 0/15/30/40/Ad by the page (REQ-016-AC1)",
+              "each finished entry carries finishedSets and finishedGames as arrays of [home, away] pairs and winnerTeamName (REQ-016-AC1, REQ-016-AC3)",
+              "homeTeamName, awayTeamName and winnerTeamName are resolved via MatchService.getMatch (team ids) and TeamService.getTeam (team names) over the Booking and Members APIs",
+              "the newest entries are included so polling every 1-2 s is within 2 s; 5 simultaneous matches and 200 viewers are served (REQ-016-AC2, REQ-021-AC2)"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-016-AC1",
+              "REQ-016-AC2",
+              "REQ-016-AC3",
+              "REQ-021-AC2",
+              "REQ-002-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "MatchScoreRepository",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "TennisScorer",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "BadmintonScorer",
+          "label": ""
+        },
+        {
+          "type": "dependency",
+          "target": "MatchService",
+          "label": "HTTP/JSON Booking API match read and status"
+        },
+        {
+          "type": "dependency",
+          "target": "TeamService",
+          "label": "HTTP/JSON Members API team names"
+        }
+      ],
+      "use_case_ids": [
+        "UC-10",
+        "UC-11"
+      ],
+      "component": "Live Score Service"
+    },
+    {
+      "name": "Reminder",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "memberId",
+          "type": "str"
+        },
+        {
+          "name": "year",
+          "type": "int"
+        },
+        {
+          "name": "memberName",
+          "type": "str"
+        },
+        {
+          "name": "amount",
+          "type": "Decimal"
+        },
+        {
+          "name": "daysOverdue",
+          "type": "int"
+        },
+        {
+          "name": "writtenAt",
+          "type": "datetime"
+        }
+      ],
+      "methods": [],
+      "relations": [],
+      "use_case_ids": [
+        "UC-13"
+      ],
+      "component": "Reminder Job"
+    },
+    {
+      "name": "ReminderRepository",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "existsForMemberAndYear",
+          "params": [
+            {
+              "name": "memberId",
+              "type": "str"
+            },
+            {
+              "name": "year",
+              "type": "int"
+            }
+          ],
+          "returns": "bool",
+          "description": "Whether a reminder for this member and overdue year already exists.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns true only when a reminder row for memberId and year exists"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-026-AC1"
+            ]
+          }
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "reminder",
+              "type": "Reminder"
+            }
+          ],
+          "returns": "Reminder",
+          "description": "Writes one reminder.",
+          "contract": {
+            "pre": [
+              "no reminder exists for this member and year"
+            ],
+            "post": [
+              "the reminder with member name, amount and days overdue is stored and survives a restart (REQ-018-AC1, REQ-019-AC1)"
+            ],
+            "errors": [
+              "a unique constraint on memberId+year refuses a second reminder (REQ-026-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-018-AC1",
+              "REQ-026-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "findAll",
+          "params": [],
+          "returns": "List[Reminder]",
+          "description": "All reminders for the board's list.",
+          "contract": {
+            "pre": [],
+            "post": [
+              "returns every stored reminder"
+            ],
+            "errors": [],
+            "acceptance_criteria": [
+              "REQ-018-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-13"
+      ],
+      "component": "Reminder Job"
+    },
+    {
+      "name": "ReminderService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "createOverdueReminders",
+          "params": [
+            {
+              "name": "today",
+              "type": "date"
+            }
+          ],
+          "returns": "int",
+          "description": "Writes one reminder per member whose fee is unpaid after 31 March and who has none for that year.",
+          "contract": {
+            "pre": [
+              "the daily job runs"
+            ],
+            "post": [
+              "fee records for the overdue year are ensured through the Fee API, FeeService.ensureFeeRecordsForYear, so no overdue member is skipped (REQ-017-AC2, REQ-018-AC1, REQ-026-AC2)",
+              "the unpaid fee records of that year are read through the Fee API, FeeService.listOpenFeeRecords, each entry already carrying the member name and amount; this job reads no member or fee repository of the members-and-teams service",
+              "exactly one reminder with member name, amount and days overdue is written for each overdue member without a reminder for that year (REQ-018-AC1, REQ-026-AC2)",
+              "no e-mail is sent (REQ-018-AC3)"
+            ],
+            "errors": [
+              "a member who already has a reminder for that overdue year gets no second one (REQ-026-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-018-AC1",
+              "REQ-018-AC3",
+              "REQ-017-AC2",
+              "REQ-026-AC1",
+              "REQ-026-AC2"
+            ]
+          }
+        },
+        {
+          "name": "getReminders",
+          "params": [],
+          "returns": "List[Reminder]",
+          "description": "Reminder list for the board.",
+          "contract": {
+            "pre": [
+              "the caller is an admin"
+            ],
+            "post": [
+              "each entry shows member name, fee amount and days overdue (REQ-018-AC2)"
+            ],
+            "errors": [
+              "deny when the caller is not an admin (REQ-002-AC1)"
+            ],
+            "acceptance_criteria": [
+              "REQ-018-AC2",
+              "REQ-002-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "FeeService",
+          "label": "HTTP/JSON Fee API (ensure fee records, list open fees)"
+        },
+        {
+          "type": "dependency",
+          "target": "ReminderRepository",
+          "label": ""
+        }
+      ],
+      "use_case_ids": [
+        "UC-13"
+      ],
+      "component": "Reminder Job"
+    },
+    {
+      "name": "ReminderJob",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "runAt",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "runDaily",
+          "params": [],
+          "returns": "int",
+          "description": "Daily scheduler entry that triggers the reminder run.",
+          "contract": {
+            "pre": [
+              "the scheduler fires once per day"
+            ],
+            "post": [
+              "the reminder run is executed and the number of written reminders is returned (REQ-018-AC1)"
+            ],
+            "errors": [
+              "a failed run is logged and retried on the next day"
+            ],
+            "acceptance_criteria": [
+              "REQ-018-AC1",
+              "REQ-018-AC3"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "ReminderService",
+          "label": ""
+        }
+      ],
+      "use_case_ids": [
+        "UC-13"
+      ],
+      "component": "Reminder Job"
+    },
+    {
+      "name": "BackupService",
+      "kind": "class",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "createDailyBackup",
+          "params": [],
+          "returns": "str",
+          "description": "Creates one backup of the stored data per day.",
+          "contract": {
+            "pre": [
+              "the backup job runs"
+            ],
+            "post": [
+              "one backup of the database component's stored data exists for the day (REQ-020-AC1)",
+              "all member, team, court, booking, match, score, fee and reminder data is stored in the shared database and survives a restart (REQ-019-AC1)"
+            ],
+            "errors": [
+              "a backup is only written once per day"
+            ],
+            "acceptance_criteria": [
+              "REQ-020-AC1",
+              "REQ-019-AC1"
+            ]
+          }
+        },
+        {
+          "name": "restore",
+          "params": [
+            {
+              "name": "backupPath",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "description": "Restores the stored data from a backup.",
+          "contract": {
+            "pre": [
+              "the backup file exists"
+            ],
+            "post": [
+              "members, teams, courts, bookings, matches, scores, fees and reminders are present and unchanged (REQ-019-AC1, REQ-020-AC2)"
+            ],
+            "errors": [
+              "refuse a missing or unreadable backup file"
+            ],
+            "acceptance_criteria": [
+              "REQ-019-AC1",
+              "REQ-020-AC2"
+            ]
+          }
+        }
+      ],
+      "relations": [],
+      "use_case_ids": [
+        "UC-14"
+      ],
+      "component": "Backup Job"
+    },
+    {
+      "name": "BackupJob",
+      "kind": "class",
+      "attributes": [
+        {
+          "name": "runAt",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "runDaily",
+          "params": [],
+          "returns": "str",
+          "description": "Daily scheduler entry that triggers the backup.",
+          "contract": {
+            "pre": [
+              "the scheduler fires once per day"
+            ],
+            "post": [
+              "BackupService.createDailyBackup has been called once (REQ-020-AC1)"
+            ],
+            "errors": [
+              "a failed backup is logged and retried the next day"
+            ],
+            "acceptance_criteria": [
+              "REQ-020-AC1"
+            ]
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "dependency",
+          "target": "BackupService",
+          "label": ""
+        }
+      ],
+      "use_case_ids": [
+        "UC-14"
+      ],
+      "component": "Backup Job"
+    }
+  ],
+  "components": [
+    {
+      "name": "Web Front End",
+      "provides": [
+        "Web UI"
+      ],
+      "requires": [
+        "Members API",
+        "Fee API",
+        "Booking API",
+        "Score API",
+        "Reminder API",
+        "Backup API"
+      ]
+    },
+    {
+      "name": "Members and Teams Service",
+      "provides": [
+        "Members API",
+        "Fee API"
+      ],
+      "requires": [
+        "Database",
+        "Booking API"
+      ]
+    },
+    {
+      "name": "Court Booking Service",
+      "provides": [
+        "Booking API"
+      ],
+      "requires": [
+        "Database",
+        "Members API"
+      ]
+    },
+    {
+      "name": "Live Score Service",
+      "provides": [
+        "Score API"
+      ],
+      "requires": [
+        "Database",
+        "Booking API",
+        "Members API"
+      ]
+    },
+    {
+      "name": "Reminder Job",
+      "provides": [
+        "Reminder API"
+      ],
+      "requires": [
+        "Database",
+        "Fee API"
+      ]
+    },
+    {
+      "name": "Backup Job",
+      "provides": [
+        "Backup API"
+      ],
+      "requires": [
+        "Database"
+      ]
+    },
+    {
+      "name": "Database",
+      "provides": [
+        "Database"
+      ],
+      "requires": []
+    }
+  ],
+  "deployment_nodes": [
+    {
+      "name": "Application Server",
+      "runs": [
+        "Web Front End",
+        "Members and Teams Service",
+        "Court Booking Service",
+        "Live Score Service",
+        "Reminder Job",
+        "Backup Job",
+        "Database"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "use_case_id": "UC-01",
+      "name": "Member logs in",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "AuthController",
+          "call": "login"
+        },
+        {
+          "from": "AuthController",
+          "to": "AuthService",
+          "call": "login"
+        },
+        {
+          "from": "AuthService",
+          "to": "MemberRepository",
+          "call": "findByEmail"
+        }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "use_case_id": "UC-02",
+      "name": "Admin deletes a member",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "MemberAdminController",
+          "call": "deleteMember"
+        },
+        {
+          "from": "MemberAdminController",
+          "to": "MemberAdminService",
+          "call": "deleteMember"
+        },
+        {
+          "from": "MemberAdminService",
+          "to": "BookingService",
+          "call": "cancelFutureBookingsForMember"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "findFutureByMember"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "save"
+        },
+        {
+          "from": "MemberAdminService",
+          "to": "MemberRepository",
+          "call": "delete"
+        }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "use_case_id": "UC-02",
+      "name": "Admin creates a member with initial password and fee record",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "MemberAdminController",
+          "call": "createMember"
+        },
+        {
+          "from": "MemberAdminController",
+          "to": "MemberAdminService",
+          "call": "createMember"
+        },
+        {
+          "from": "MemberAdminService",
+          "to": "MemberRepository",
+          "call": "save"
+        },
+        {
+          "from": "MemberAdminService",
+          "to": "FeeService",
+          "call": "ensureFeeRecord"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeScheduleRepository",
+          "call": "findSchedule"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeRepository",
+          "call": "findOrCreate"
+        },
+        {
+          "from": "FeeService",
+          "to": "MemberRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "use_case_id": "UC-03",
+      "name": "Member changes own password",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "AuthController",
+          "call": "changePassword"
+        },
+        {
+          "from": "AuthController",
+          "to": "AuthService",
+          "call": "changePassword"
+        },
+        {
+          "from": "AuthService",
+          "to": "MemberRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-05",
+      "use_case_id": "UC-04",
+      "name": "Admin assigns a player to a team by name",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "TeamCourtController",
+          "call": "listMembers"
+        },
+        {
+          "from": "TeamCourtController",
+          "to": "MemberAdminService",
+          "call": "listMemberNames"
+        },
+        {
+          "from": "MemberAdminService",
+          "to": "MemberRepository",
+          "call": "findAll"
+        },
+        {
+          "from": "Admin",
+          "to": "TeamCourtController",
+          "call": "saveTeam"
+        },
+        {
+          "from": "TeamCourtController",
+          "to": "TeamService",
+          "call": "saveTeam"
+        },
+        {
+          "from": "TeamService",
+          "to": "MemberRepository",
+          "call": "findById"
+        },
+        {
+          "from": "TeamService",
+          "to": "TeamRepository",
+          "call": "save"
+        },
+        {
+          "from": "TeamCourtController",
+          "to": "TeamService",
+          "call": "listTeams"
+        }
+      ]
+    },
+    {
+      "id": "SC-06",
+      "use_case_id": "UC-05",
+      "name": "Admin changes a court sport",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "TeamCourtController",
+          "call": "saveCourt"
+        },
+        {
+          "from": "TeamCourtController",
+          "to": "CourtService",
+          "call": "saveCourt"
+        },
+        {
+          "from": "CourtService",
+          "to": "CourtRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-07",
+      "use_case_id": "UC-06",
+      "name": "Member books a free court slot",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "BookingController",
+          "call": "bookCourt"
+        },
+        {
+          "from": "BookingController",
+          "to": "BookingService",
+          "call": "bookCourt"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "countOpenByMember"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "findByCourtAndRange"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-08",
+      "use_case_id": "UC-07",
+      "name": "Member cancels an own booking",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "BookingController",
+          "call": "cancelBooking"
+        },
+        {
+          "from": "BookingController",
+          "to": "BookingService",
+          "call": "cancelBooking"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "findById"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-19",
+      "use_case_id": "UC-07",
+      "name": "Member views and cancels an own booking from My bookings",
+      "messages": [
+        {
+          "from": "Member",
+          "to": "BookingController",
+          "call": "listMyBookings"
+        },
+        {
+          "from": "BookingController",
+          "to": "BookingService",
+          "call": "listMyBookings"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "findOpenByMember"
+        },
+        {
+          "from": "BookingService",
+          "to": "CourtRepository",
+          "call": "findById"
+        },
+        {
+          "from": "Member",
+          "to": "BookingController",
+          "call": "cancelBooking"
+        },
+        {
+          "from": "BookingController",
+          "to": "BookingService",
+          "call": "cancelBooking"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "findById"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-09",
+      "use_case_id": "UC-08",
+      "name": "Admin books a court for a club match",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "BookingController",
+          "call": "bookCourtForMatch"
+        },
+        {
+          "from": "BookingController",
+          "to": "BookingService",
+          "call": "bookCourtForMatch"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "findByCourtAndRange"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-10",
+      "use_case_id": "UC-09",
+      "name": "Admin schedules a club match",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "MatchAdminController",
+          "call": "scheduleMatch"
+        },
+        {
+          "from": "MatchAdminController",
+          "to": "MatchService",
+          "call": "scheduleMatch"
+        },
+        {
+          "from": "MatchService",
+          "to": "TeamService",
+          "call": "getTeam"
+        },
+        {
+          "from": "MatchService",
+          "to": "MatchRepository",
+          "call": "save"
+        },
+        {
+          "from": "MatchService",
+          "to": "BookingService",
+          "call": "bookCourtForMatch"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "findByCourtAndRange"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-20",
+      "use_case_id": "UC-09",
+      "name": "Admin schedules a match and its court is reserved",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "MatchAdminController",
+          "call": "scheduleMatch"
+        },
+        {
+          "from": "MatchAdminController",
+          "to": "MatchService",
+          "call": "scheduleMatch"
+        },
+        {
+          "from": "MatchService",
+          "to": "TeamService",
+          "call": "getTeam"
+        },
+        {
+          "from": "MatchService",
+          "to": "MatchRepository",
+          "call": "save"
+        },
+        {
+          "from": "MatchService",
+          "to": "BookingService",
+          "call": "bookCourtForMatch"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "findByCourtAndRange"
+        },
+        {
+          "from": "BookingService",
+          "to": "BookingRepository",
+          "call": "save"
+        },
+        {
+          "from": "MatchAdminController",
+          "to": "MatchAdminController",
+          "call": "listMatches"
+        },
+        {
+          "from": "MatchAdminController",
+          "to": "MatchService",
+          "call": "listMatches"
+        },
+        {
+          "from": "MatchService",
+          "to": "MatchRepository",
+          "call": "findAll"
+        },
+        {
+          "from": "MatchService",
+          "to": "CourtRepository",
+          "call": "findById"
+        },
+        {
+          "from": "MatchService",
+          "to": "TeamService",
+          "call": "getTeam"
+        }
+      ]
+    },
+    {
+      "id": "SC-11",
+      "use_case_id": "UC-10",
+      "name": "Referee starts a match and enters a tennis point",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "ScoreController",
+          "call": "startMatch"
+        },
+        {
+          "from": "ScoreController",
+          "to": "ScoreService",
+          "call": "startMatch"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchService",
+          "call": "getMatch"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchScoreRepository",
+          "call": "save"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchService",
+          "call": "updateMatchStatus"
+        },
+        {
+          "from": "MatchService",
+          "to": "MatchRepository",
+          "call": "updateStatus"
+        },
+        {
+          "from": "Admin",
+          "to": "ScoreController",
+          "call": "enterPoint"
+        },
+        {
+          "from": "ScoreController",
+          "to": "ScoreService",
+          "call": "enterPoint"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchScoreRepository",
+          "call": "findById"
+        },
+        {
+          "from": "ScoreService",
+          "to": "TennisScorer",
+          "call": "addPoint"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchScoreRepository",
+          "call": "save"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchService",
+          "call": "updateMatchStatus"
+        }
+      ]
+    },
+    {
+      "id": "SC-12",
+      "use_case_id": "UC-10",
+      "name": "Referee undoes the last entry and admin corrects a result",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "ScoreController",
+          "call": "undoLastEntry"
+        },
+        {
+          "from": "ScoreController",
+          "to": "ScoreService",
+          "call": "undoLastEntry"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchScoreRepository",
+          "call": "findById"
+        },
+        {
+          "from": "ScoreService",
+          "to": "TennisScorer",
+          "call": "undo"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchScoreRepository",
+          "call": "save"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchService",
+          "call": "updateMatchStatus"
+        },
+        {
+          "from": "MatchService",
+          "to": "MatchRepository",
+          "call": "updateStatus"
+        },
+        {
+          "from": "Admin",
+          "to": "ScoreController",
+          "call": "correctResult"
+        },
+        {
+          "from": "ScoreController",
+          "to": "ScoreService",
+          "call": "correctResult"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchScoreRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-13",
+      "use_case_id": "UC-11",
+      "name": "Visitor opens the live scoreboard",
+      "messages": [
+        {
+          "from": "Visitor",
+          "to": "ScoreboardPoller",
+          "call": "poll"
+        },
+        {
+          "from": "ScoreboardPoller",
+          "to": "ScoreboardController",
+          "call": "getScoreboard"
+        },
+        {
+          "from": "ScoreboardController",
+          "to": "ScoreService",
+          "call": "getScoreboard"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchScoreRepository",
+          "call": "findLive"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchScoreRepository",
+          "call": "findFinished"
+        },
+        {
+          "from": "ScoreService",
+          "to": "MatchService",
+          "call": "getMatch"
+        },
+        {
+          "from": "ScoreService",
+          "to": "TeamService",
+          "call": "getTeam"
+        },
+        {
+          "from": "ScoreboardPoller",
+          "to": "IndexPage",
+          "call": "formatScore"
+        }
+      ]
+    },
+    {
+      "id": "SC-14",
+      "use_case_id": "UC-12",
+      "name": "Board sets the fee amount and an admin marks a fee paid",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "FeeController",
+          "call": "setYearlyFee"
+        },
+        {
+          "from": "FeeController",
+          "to": "FeeService",
+          "call": "setYearlyFee"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeScheduleRepository",
+          "call": "saveSchedule"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeRepository",
+          "call": "updateAmountForYear"
+        },
+        {
+          "from": "Admin",
+          "to": "FeeController",
+          "call": "markPaid"
+        },
+        {
+          "from": "FeeController",
+          "to": "FeeService",
+          "call": "markPaid"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeRepository",
+          "call": "findOrCreate"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeRepository",
+          "call": "save"
+        },
+        {
+          "from": "FeeService",
+          "to": "MemberRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-15",
+      "use_case_id": "UC-13",
+      "name": "Daily reminder job runs",
+      "messages": [
+        {
+          "from": "ReminderJob",
+          "to": "ReminderService",
+          "call": "createOverdueReminders"
+        },
+        {
+          "from": "ReminderService",
+          "to": "FeeService",
+          "call": "ensureFeeRecordsForYear"
+        },
+        {
+          "from": "FeeService",
+          "to": "MemberRepository",
+          "call": "findAll"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeScheduleRepository",
+          "call": "findSchedule"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeRepository",
+          "call": "findOrCreate"
+        },
+        {
+          "from": "ReminderService",
+          "to": "FeeService",
+          "call": "listOpenFeeRecords"
+        },
+        {
+          "from": "FeeService",
+          "to": "FeeRepository",
+          "call": "listOpenForYear"
+        },
+        {
+          "from": "FeeService",
+          "to": "MemberRepository",
+          "call": "findById"
+        },
+        {
+          "from": "ReminderService",
+          "to": "ReminderRepository",
+          "call": "existsForMemberAndYear"
+        },
+        {
+          "from": "ReminderService",
+          "to": "ReminderRepository",
+          "call": "save"
+        }
+      ]
+    },
+    {
+      "id": "SC-16",
+      "use_case_id": "UC-13",
+      "name": "Board opens the reminder list",
+      "messages": [
+        {
+          "from": "Admin",
+          "to": "ReminderController",
+          "call": "getReminders"
+        },
+        {
+          "from": "ReminderController",
+          "to": "ReminderService",
+          "call": "getReminders"
+        },
+        {
+          "from": "ReminderService",
+          "to": "ReminderRepository",
+          "call": "findAll"
+        }
+      ]
+    },
+    {
+      "id": "SC-17",
+      "use_case_id": "UC-14",
+      "name": "Daily backup runs and data is restored",
+      "messages": [
+        {
+          "from": "BackupJob",
+          "to": "BackupService",
+          "call": "createDailyBackup"
+        },
+        {
+          "from": "Admin",
+          "to": "BackupController",
+          "call": "restore"
+        },
+        {
+          "from": "BackupController",
+          "to": "BackupService",
+          "call": "restore"
+        }
+      ]
+    },
+    {
+      "id": "SC-18",
+      "use_case_id": "UC-05",
+      "name": "Booking form and club-match list load the court and team lists",
+      "messages": [
+        {
+          "from": "IndexPage",
+          "to": "TeamCourtController",
+          "call": "listCourts"
+        },
+        {
+          "from": "TeamCourtController",
+          "to": "CourtService",
+          "call": "listCourts"
+        },
+        {
+          "from": "CourtService",
+          "to": "CourtRepository",
+          "call": "findAll"
+        },
+        {
+          "from": "IndexPage",
+          "to": "TeamCourtController",
+          "call": "listTeams"
+        },
+        {
+          "from": "TeamCourtController",
+          "to": "TeamService",
+          "call": "listTeams"
+        },
+        {
+          "from": "TeamService",
+          "to": "MemberRepository",
+          "call": "findById"
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT-01",
+      "use_case_id": "UC-06",
+      "name": "Book a court",
+      "steps": [
+        "Member opens the booking page of the web front end",
+        "Member picks a court from the dropdown of court names and a start time",
+        {
+          "if": "the 60-minute slot does not lie entirely inside 08:00-22:00 (last permitted start 21:00) or lies more than 14 days ahead",
+          "then": [
+            "Show the booking rule violation and reject the booking (REQ-007-AC3)"
+          ],
+          "else": [
+            {
+              "if": "the member already holds 3 open bookings",
+              "then": [
+                "Reject the booking (REQ-007-AC2)"
+              ],
+              "else": [
+                {
+                  "if": "the court already has an overlapping open booking",
+                  "then": [
+                    "Reject the booking (REQ-008-AC1)"
+                  ],
+                  "else": [
+                    "Store the booking for this member alone with a 60-minute slot (REQ-007-AC1, REQ-007-AC4)",
+                    "The member's fee status is not checked, an overdue fee does not block (REQ-025-AC1)",
+                    "Show the confirmation and the updated open booking count"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ACT-02",
+      "use_case_id": "UC-10",
+      "name": "Enter a match score point by point",
+      "steps": [
+        "Admin selects a scheduled match and acts as referee",
+        "The live score state for the match sport is created and the match is in progress (REQ-012-AC1, REQ-016-AC1)",
+        {
+          "while": "the match is not decided",
+          "do": [
+            "Referee enters a point for one side",
+            "Pick the scorer of the match sport (tennis or badminton)",
+            "Apply the scoring rules to points, games and sets; each won set/game is appended as a [home, away] pair",
+            {
+              "if": "the scoring rules decide the match",
+              "then": [
+                "Mark the score finished and propagate the finished state to the match (REQ-015-AC1)",
+                "Publish the result so the scoreboard shows it within the poll interval (REQ-016-AC2)"
+              ],
+              "else": [
+                "Save the new score state and the history entry"
+              ]
+            },
+            {
+              "if": "the referee undoes the last entry",
+              "then": [
+                "Restore the score state, including the finished sets/games, before that entry (REQ-012-AC2)",
+                "Propagate IN_PROGRESS to the match when the undo reopens a finished match"
+              ],
+              "else": [
+                "Continue with the next point"
+              ]
+            }
+          ]
+        },
+        {
+          "if": "an admin corrects a finished result",
+          "then": [
+            "Store and show the corrected result and render a short confirmation (REQ-015-AC2)"
+          ],
+          "else": []
+        }
+      ]
+    },
+    {
+      "id": "ACT-03",
+      "use_case_id": "UC-07",
+      "name": "View own bookings and cancel one",
+      "steps": [
+        "Member opens 'My bookings'",
+        "The read-only endpoint returns only the member's own open bookings",
+        {
+          "while": "open bookings of the member exist",
+          "do": [
+            "Show court name, start and end of each entry (REQ-028-AC1)",
+            {
+              "if": "the member presses Cancel on an entry",
+              "then": [
+                {
+                  "if": "the booked slot has already started",
+                  "then": [
+                    "Reject the cancellation (REQ-009-AC2)"
+                  ],
+                  "else": [
+                    "Cancel the booking, it no longer counts as open (REQ-009-AC1)",
+                    "Remove the entry from the list (REQ-028-AC2)"
+                  ]
+                }
+              ],
+              "else": [
+                "Leave the entry unchanged"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "API-69",
+      "method": "GET",
+      "path": "/",
+      "summary": "Serves the single start page with the login block and all member and admin sections.",
+      "request": [],
+      "response": "html",
+      "errors": [],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-05",
+        "UC-06",
+        "UC-07",
+        "UC-08",
+        "UC-09",
+        "UC-10",
+        "UC-11",
+        "UC-12",
+        "UC-13",
+        "UC-14"
+      ],
+      "handler": "IndexPage.render"
+    },
+    {
+      "id": "API-34",
+      "method": "GET",
+      "path": "/login",
+      "summary": "Shows the login page with the credential form.",
+      "request": [],
+      "response": "html",
+      "errors": [],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-01"
+      ],
+      "handler": "AuthController.login"
+    },
+    {
+      "id": "API-35",
+      "method": "POST",
+      "path": "/login",
+      "summary": "Checks the submitted credentials and starts a session.",
+      "request": [
+        {
+          "name": "email",
+          "type": "str"
+        },
+        {
+          "name": "password",
+          "type": "str"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 email or password is empty",
+        "401 unknown email or wrong password"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-01"
+      ],
+      "handler": "AuthController.login"
+    },
+    {
+      "id": "API-36",
+      "method": "GET",
+      "path": "/password",
+      "summary": "Shows the change-own-password form for the logged-in member.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-03"
+      ],
+      "handler": "AuthController.changePassword"
+    },
+    {
+      "id": "API-37",
+      "method": "POST",
+      "path": "/password",
+      "summary": "Changes the password of the logged-in member.",
+      "request": [
+        {
+          "name": "newPassword",
+          "type": "str"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 new password is empty",
+        "401 not logged in"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-03"
+      ],
+      "handler": "AuthController.changePassword"
+    },
+    {
+      "id": "API-38",
+      "method": "GET",
+      "path": "/members",
+      "summary": "Lists all members for the admin.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "MemberAdminController.listMembers"
+    },
+    {
+      "id": "API-39",
+      "method": "GET",
+      "path": "/members/new",
+      "summary": "Shows the form to create a member account.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "MemberAdminController.createMember"
+    },
+    {
+      "id": "API-40",
+      "method": "POST",
+      "path": "/members",
+      "summary": "Creates a member account with an initial password.",
+      "request": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "email",
+          "type": "str"
+        },
+        {
+          "name": "initialPassword",
+          "type": "str"
+        },
+        {
+          "name": "adminFlag",
+          "type": "bool"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 name, email or initial password is empty",
+        "409 the email is already used",
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "MemberAdminController.createMember"
+    },
+    {
+      "id": "API-41",
+      "method": "GET",
+      "path": "/members/{memberId}/edit",
+      "summary": "Shows the edit form of one member.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin",
+        "404 the member doesn't exist"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "MemberAdminController.updateMember"
+    },
+    {
+      "id": "API-42",
+      "method": "POST",
+      "path": "/members/{memberId}",
+      "summary": "Saves the edited data of a member.",
+      "request": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "email",
+          "type": "str"
+        },
+        {
+          "name": "adminFlag",
+          "type": "bool"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 name or email is empty",
+        "409 the email is already used",
+        "401 not logged in",
+        "403 not an admin",
+        "404 the member doesn't exist"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "MemberAdminController.updateMember"
+    },
+    {
+      "id": "API-43",
+      "method": "POST",
+      "path": "/members/{memberId}/admin",
+      "summary": "Sets or clears the admin flag of a member.",
+      "request": [
+        {
+          "name": "adminFlag",
+          "type": "bool"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin",
+        "404 the member doesn't exist"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "MemberAdminController.setAdminFlag"
+    },
+    {
+      "id": "API-44",
+      "method": "POST",
+      "path": "/members/{memberId}/delete",
+      "summary": "Deletes a member and cancels their future bookings.",
+      "request": [],
+      "response": "redirect",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin",
+        "404 the member doesn't exist"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-02"
+      ],
+      "handler": "MemberAdminController.deleteMember"
+    },
+    {
+      "id": "API-45",
+      "method": "GET",
+      "path": "/teams/new",
+      "summary": "Shows the form to create or edit a team with its players.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-04"
+      ],
+      "handler": "TeamCourtController.saveTeam"
+    },
+    {
+      "id": "API-46",
+      "method": "POST",
+      "path": "/teams",
+      "summary": "Creates or edits a team with sport and assigned players.",
+      "request": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "sport",
+          "type": "str"
+        },
+        {
+          "name": "playerIds",
+          "type": "list[str]"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 name or sport is empty",
+        "400 an assigned player doesn't exist",
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-04"
+      ],
+      "handler": "TeamCourtController.saveTeam"
+    },
+    {
+      "id": "API-47",
+      "method": "GET",
+      "path": "/courts/new",
+      "summary": "Shows the form to create or edit a court.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-05"
+      ],
+      "handler": "TeamCourtController.saveCourt"
+    },
+    {
+      "id": "API-48",
+      "method": "POST",
+      "path": "/courts",
+      "summary": "Creates or edits a court with exactly one sport.",
+      "request": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "sport",
+          "type": "str"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 name is empty or sport is not a single valid sport",
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-05"
+      ],
+      "handler": "TeamCourtController.saveCourt"
+    },
+    {
+      "id": "API-70",
+      "method": "GET",
+      "path": "/api/courts",
+      "summary": "Returns all courts as read-only JSON for the court picker and admin court list.",
+      "request": [],
+      "response": "list[Court]",
+      "errors": [],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-05",
+        "UC-06",
+        "UC-08"
+      ],
+      "handler": "TeamCourtController.listCourts"
+    },
+    {
+      "id": "API-71",
+      "method": "GET",
+      "path": "/api/teams",
+      "summary": "Returns all teams with their players as read-only JSON for team lists and names.",
+      "request": [],
+      "response": "list[Team]",
+      "errors": [],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-04",
+        "UC-09",
+        "UC-11"
+      ],
+      "handler": "TeamCourtController.listTeams"
+    },
+    {
+      "id": "API-72",
+      "method": "GET",
+      "path": "/api/matches",
+      "summary": "Returns all matches with team names, sport and status as read-only JSON.",
+      "request": [],
+      "response": "list[dict]",
+      "errors": [],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-09",
+        "UC-10",
+        "UC-11"
+      ],
+      "handler": "MatchAdminController.listMatches"
+    },
+    {
+      "id": "API-73",
+      "method": "GET",
+      "path": "/api/bookings/mine",
+      "summary": "Returns the logged-in member's own open bookings (court name, start, end) as read-only JSON.",
+      "request": [],
+      "response": "list[dict]",
+      "errors": [
+        "403 not logged in"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-07"
+      ],
+      "handler": "BookingController.listMyBookings"
+    },
+    {
+      "id": "API-49",
+      "method": "GET",
+      "path": "/bookings/new",
+      "summary": "Shows the court-booking page with free 60-minute slots.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-06"
+      ],
+      "handler": "BookingController.bookCourt"
+    },
+    {
+      "id": "API-50",
+      "method": "POST",
+      "path": "/bookings",
+      "summary": "Books a free 60-minute court slot for the logged-in member.",
+      "request": [
+        {
+          "name": "courtId",
+          "type": "str"
+        },
+        {
+          "name": "start",
+          "type": "datetime"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 start is not a valid slot time",
+        "409 the slot is not available",
+        "401 not logged in"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-06"
+      ],
+      "handler": "BookingController.bookCourt"
+    },
+    {
+      "id": "API-51",
+      "method": "POST",
+      "path": "/bookings/{bookingId}/cancel",
+      "summary": "Cancels one of the logged-in member's future bookings.",
+      "request": [],
+      "response": "redirect",
+      "errors": [
+        "401 not logged in",
+        "403 the booking belongs to another member",
+        "404 the booking doesn't exist",
+        "409 the booking is already cancelled or has started"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-07"
+      ],
+      "handler": "BookingController.cancelBooking"
+    },
+    {
+      "id": "API-52",
+      "method": "GET",
+      "path": "/matches/new",
+      "summary": "Shows the form to schedule a club match.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-09"
+      ],
+      "handler": "MatchAdminController.scheduleMatch"
+    },
+    {
+      "id": "API-53",
+      "method": "POST",
+      "path": "/matches",
+      "summary": "Creates a scheduled club match on a court.",
+      "request": [
+        {
+          "name": "dateTime",
+          "type": "datetime"
+        },
+        {
+          "name": "sport",
+          "type": "str"
+        },
+        {
+          "name": "homeTeamId",
+          "type": "str"
+        },
+        {
+          "name": "awayTeamId",
+          "type": "str"
+        },
+        {
+          "name": "courtId",
+          "type": "str"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 dateTime or sport is invalid, or home and away team are the same",
+        "404 the home team, away team or court doesn't exist",
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-09"
+      ],
+      "handler": "MatchAdminController.scheduleMatch"
+    },
+    {
+      "id": "API-54",
+      "method": "GET",
+      "path": "/matches/{matchId}/booking",
+      "summary": "Shows the form to book a court for a club match.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin",
+        "404 the match doesn't exist"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-08"
+      ],
+      "handler": "BookingController.bookCourtForMatch"
+    },
+    {
+      "id": "API-55",
+      "method": "POST",
+      "path": "/matches/{matchId}/booking",
+      "summary": "Books a court slot for a club match on behalf of the club.",
+      "request": [
+        {
+          "name": "courtId",
+          "type": "str"
+        },
+        {
+          "name": "start",
+          "type": "datetime"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 start is not a valid slot time",
+        "404 the match or court doesn't exist",
+        "409 the slot is not available",
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-08"
+      ],
+      "handler": "BookingController.bookCourtForMatch"
+    },
+    {
+      "id": "API-56",
+      "method": "POST",
+      "path": "/matches/{matchId}/start",
+      "summary": "Starts scoring a scheduled match as referee.",
+      "request": [],
+      "response": "MatchScore",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin",
+        "404 the match doesn't exist",
+        "409 the match is already in progress or finished"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-10"
+      ],
+      "handler": "ScoreController.startMatch"
+    },
+    {
+      "id": "API-57",
+      "method": "POST",
+      "path": "/matches/{matchId}/points",
+      "summary": "Enters one point for the given side of a match in progress.",
+      "request": [
+        {
+          "name": "side",
+          "type": "str"
+        }
+      ],
+      "response": "MatchScore",
+      "errors": [
+        "400 side is neither home nor away",
+        "401 not logged in",
+        "403 not an admin",
+        "404 the match doesn't exist",
+        "409 the match is not in progress"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-10"
+      ],
+      "handler": "ScoreController.enterPoint"
+    },
+    {
+      "id": "API-58",
+      "method": "POST",
+      "path": "/matches/{matchId}/undo",
+      "summary": "Undoes the last score entry of a match.",
+      "request": [],
+      "response": "MatchScore",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin",
+        "404 the match doesn't exist",
+        "409 there is no entry to undo"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-10"
+      ],
+      "handler": "ScoreController.undoLastEntry"
+    },
+    {
+      "id": "API-59",
+      "method": "POST",
+      "path": "/matches/{matchId}/result",
+      "summary": "Corrects the result of a finished match as admin.",
+      "request": [
+        {
+          "name": "correctedResult",
+          "type": "dict"
+        }
+      ],
+      "response": "MatchScore",
+      "errors": [
+        "400 the corrected result is not valid for the sport",
+        "401 not logged in",
+        "403 not an admin",
+        "404 the match doesn't exist",
+        "409 the match is not finished"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-10"
+      ],
+      "handler": "ScoreController.correctResult"
+    },
+    {
+      "id": "API-60",
+      "method": "GET",
+      "path": "/scoreboard",
+      "summary": "Shows the public live scoreboard page that polls the JSON endpoint.",
+      "request": [],
+      "response": "html",
+      "errors": [],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-11"
+      ],
+      "handler": "ScoreboardController.getScoreboard"
+    },
+    {
+      "id": "API-61",
+      "method": "GET",
+      "path": "/api/scoreboard",
+      "summary": "Returns live and finished scores as JSON for the polling scoreboard.",
+      "request": [],
+      "response": "dict",
+      "errors": [],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-11"
+      ],
+      "handler": "ScoreboardController.getScoreboard"
+    },
+    {
+      "id": "API-62",
+      "method": "GET",
+      "path": "/fees/schedule",
+      "summary": "Shows the form to set the club-wide yearly fee.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-12"
+      ],
+      "handler": "FeeController.setYearlyFee"
+    },
+    {
+      "id": "API-63",
+      "method": "POST",
+      "path": "/fees/schedule",
+      "summary": "Sets the club-wide fee amount for a year and applies it to that year's fee records.",
+      "request": [
+        {
+          "name": "year",
+          "type": "int"
+        },
+        {
+          "name": "amount",
+          "type": "Decimal"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 year is invalid or amount is negative",
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-12"
+      ],
+      "handler": "FeeController.setYearlyFee"
+    },
+    {
+      "id": "API-64",
+      "method": "GET",
+      "path": "/fees/{memberId}/{year}",
+      "summary": "Shows a member's fee record for a year.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin",
+        "404 the member or fee record doesn't exist"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-12"
+      ],
+      "handler": "FeeController.getFeeRecord"
+    },
+    {
+      "id": "API-65",
+      "method": "POST",
+      "path": "/fees/{memberId}/{year}/paid",
+      "summary": "Marks a member's fee for a year as paid.",
+      "request": [],
+      "response": "redirect",
+      "errors": [
+        "400 year is invalid",
+        "401 not logged in",
+        "403 not an admin",
+        "404 the member or fee record doesn't exist"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-12"
+      ],
+      "handler": "FeeController.markPaid"
+    },
+    {
+      "id": "API-66",
+      "method": "GET",
+      "path": "/reminders",
+      "summary": "Shows the list of written overdue-fee reminders to the board.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-13"
+      ],
+      "handler": "ReminderController.getReminders"
+    },
+    {
+      "id": "API-67",
+      "method": "GET",
+      "path": "/backup",
+      "summary": "Shows the form to restore stored data from a backup.",
+      "request": [],
+      "response": "html",
+      "errors": [
+        "401 not logged in",
+        "403 not an admin"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-14"
+      ],
+      "handler": "BackupController.restore"
+    },
+    {
+      "id": "API-68",
+      "method": "POST",
+      "path": "/backup/restore",
+      "summary": "Restores the stored data from the chosen daily backup.",
+      "request": [
+        {
+          "name": "backupPath",
+          "type": "str"
+        }
+      ],
+      "response": "redirect",
+      "errors": [
+        "400 backup path is empty",
+        "401 not logged in",
+        "403 not an admin",
+        "404 the backup doesn't exist"
+      ],
+      "component": "Web Front End",
+      "use_case_ids": [
+        "UC-14"
+      ],
+      "handler": "BackupController.restore"
+    }
+  ]
+}

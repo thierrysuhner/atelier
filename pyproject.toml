@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coding-with-ai-env"
+version = "0.1.0"
+description = "Multi-agent, LLM-based software engineering environment (Coding with AI, HSG, WS 2026)"
+readme = "README.md"
+requires-python = ">=3.12"
+# Pinned: the recorded answers in tests/llm_cache replay only with the same SDK.
+# openai-agents 0.25.0 changed the text a failing tool call returns to the model,
+# which changes the next call's cache key.
+dependencies = [
+    "openai-agents==0.24.0",
+    "openai==3.58.0",
+    # Claude models through Anthropic's own API, for the comparison (step 58).
+    "anthropic==2.20.0",
+    "python-dotenv==1.2.4",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.4",
+    "mcp==2.3.0",
+    "tree-sitter==0.27.0",
+    "tree-sitter-language-pack==1.25.2",
+    "httpx==0.28.1",
+    # The web API (step 22). Starlette and uvicorn come with mcp; pinned here because the
+    # API uses them directly.
+    "fastapi==0.165.0",
+    "starlette==1.10.0",
+    "uvicorn==0.54.0",
+    # Voice input (step 23): speech to text on this computer.
+    "faster-whisper==1.2.1",
+    # PyAV 19 dropped an argument faster-whisper 1.2.1 still passes (metadata_errors).
+    "av==16.0.1",
+    # Contradictions between requirements (step 36): limits checked by an SMT solver.
+    "z3-solver==5.5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    # Checks that the generated design/openapi.yaml is valid OpenAPI (step 37, tests only).
+    "openapi-spec-validator==0.9.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "real_import_check: runs the Developer's import check in real Docker",
+    "real_quality_check: runs the linter and type checker in real Docker (step 38)",
+    "slow: loads a model or does real work (voice input's speech model)",
+    "docker: needs a running Docker (set by tests/conftest.py from the Docker gate)",
+    "e2e: a whole project through the API, with recorded model answers and Docker",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Generated projects (the agents' code, not ours), kept as they were made.
+extend-exclude = ["showcases"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

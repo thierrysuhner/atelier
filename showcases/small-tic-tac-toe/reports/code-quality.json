@@ -1,0 +1,43 @@
+{
+ "results": [
+  {
+   "fingerprint": "2dcc9ee103816bf08718",
+   "time": "2026-12-08T09:09:52+00:00",
+   "findings": [],
+   "note": null
+  },
+  {
+   "fingerprint": "db3342e70a4fde3098b0",
+   "time": "2026-12-08T09:09:49+00:00",
+   "findings": [],
+   "note": null
+  },
+  {
+   "fingerprint": "4eaff60eadcb5a5b85d1",
+   "time": "2026-12-08T09:02:14+00:00",
+   "findings": [
+    {
+     "tool": "tsc",
+     "file": "src/main.ts",
+     "line": 1,
+     "code": "TS2591",
+     "message": "Cannot find name 'node:url'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+     "severity": "warning",
+     "text": "src/main.ts:1: Cannot find name 'node:url'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig. (tsc TS2591)",
+     "key": "src/main.ts: TS2591 Cannot find name 'node:url'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig."
+    },
+    {
+     "tool": "tsc",
+     "file": "src/main.ts",
+     "line": 17,
+     "code": "TS2591",
+     "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+     "severity": "warning",
+     "text": "src/main.ts:17: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig. (tsc TS2591)",
+     "key": "src/main.ts: TS2591 Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig."
+    }
+   ],
+   "note": null
+  }
+ ]
+}

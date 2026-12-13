@@ -1,0 +1,2295 @@
+{
+ "nodes": {
+  "ACT-01": {
+   "kind": "activity",
+   "label": "Make a move"
+  },
+  "ACT-02": {
+   "kind": "activity",
+   "label": "Start a new game"
+  },
+  "REQ-001": {
+   "kind": "requirement",
+   "label": "Local two-player board"
+  },
+  "REQ-001-AC1": {
+   "kind": "criterion",
+   "label": "Given a game in progress, when a player clicks an empty square, then that square shows the current player's symbol and, if the move does not end the game, the turn passes to the other player."
+  },
+  "REQ-001-AC2": {
+   "kind": "criterion",
+   "label": "Given an empty square, when a player taps it, then the move is registered exactly as a click would be."
+  },
+  "REQ-001-AC3": {
+   "kind": "criterion",
+   "label": "Given a new game, when it starts, then the board is empty and player 1 (X) moves first."
+  },
+  "REQ-002": {
+   "kind": "requirement",
+   "label": "Fixed symbols, turn indicator and result indicator"
+  },
+  "REQ-002-AC1": {
+   "kind": "criterion",
+   "label": "Given a fresh game, when the board is displayed, then the indicator reads \"X's turn\"."
+  },
+  "REQ-002-AC2": {
+   "kind": "criterion",
+   "label": "Given X has just played a move that does not end the game, when the board updates, then the indicator reads \"O's turn\"."
+  },
+  "REQ-002-AC3": {
+   "kind": "criterion",
+   "label": "Given any game in progress, when a player makes a move, then the placed symbol is X for player 1 and O for player 2."
+  },
+  "REQ-002-AC4": {
+   "kind": "criterion",
+   "label": "Given a move that ends the game, when the board updates, then the turn does not pass and the indicator shows the game result (winner or draw) instead of \"X's turn\"/\"O's turn\"."
+  },
+  "REQ-003": {
+   "kind": "requirement",
+   "label": "Win and draw detection with announcement"
+  },
+  "REQ-003-AC1": {
+   "kind": "criterion",
+   "label": "Given X occupies three squares in a row, when X places the third symbol, then the system announces X as the winner and highlights the winning line."
+  },
+  "REQ-003-AC2": {
+   "kind": "criterion",
+   "label": "Given the board becomes full with no three in a row, when the last move is made, then the system announces a draw and highlights it."
+  },
+  "REQ-003-AC3": {
+   "kind": "criterion",
+   "label": "Given a game has ended in a win or draw, when the player looks at the board, then the final board and the highlight remain visible until a new game is started."
+  },
+  "REQ-003-AC4": {
+   "kind": "criterion",
+   "label": "Given a move that completes three in a row or fills the board, when the move is made, then the game ends immediately on that move and no further turn is passed to the other player."
+  },
+  "REQ-004": {
+   "kind": "requirement",
+   "label": "Ignore invalid moves"
+  },
+  "REQ-004-AC1": {
+   "kind": "criterion",
+   "label": "Given a square already holding X or O, when a player clicks it, then the board does not change and the turn indicator does not change."
+  },
+  "REQ-004-AC2": {
+   "kind": "criterion",
+   "label": "Given a game that ended in a win or draw, when a player clicks any empty square, then no move is made and the result announcement stays unchanged."
+  },
+  "REQ-005": {
+   "kind": "requirement",
+   "label": "Start a new game"
+  },
+  "REQ-005-AC1": {
+   "kind": "criterion",
+   "label": "Given a finished game, when the player activates \"new game\", then the board is empty and the indicator reads \"X's turn\"."
+  },
+  "REQ-005-AC2": {
+   "kind": "criterion",
+   "label": "Given a game still in progress, when the player activates \"new game\", then the board is cleared immediately and the indicator reads \"X's turn\"."
+  },
+  "REQ-005-AC3": {
+   "kind": "criterion",
+   "label": "Given a game in progress, when the player looks at the screen, then the \"new game\" control is available at all times."
+  },
+  "REQ-006": {
+   "kind": "requirement",
+   "label": "No history or persistence"
+  },
+  "REQ-006-AC1": {
+   "kind": "criterion",
+   "label": "Given several finished games, when a new game is started, then no per-game results, history or scores from earlier games are shown; only the running score of REQ-008 is kept."
+  },
+  "REQ-006-AC2": {
+   "kind": "criterion",
+   "label": "Given a game in progress, when the browser page is reloaded, then the board comes up empty as a fresh game."
+  },
+  "REQ-007": {
+   "kind": "requirement",
+   "label": "Runs locally in the browser"
+  },
+  "REQ-007-AC1": {
+   "kind": "criterion",
+   "label": "Given the game files on a local machine, when the page is opened in a browser, then the game is playable without a network connection to a server."
+  },
+  "REQ-008": {
+   "kind": "requirement",
+   "label": "Running score for the page session"
+  },
+  "REQ-008-AC1": {
+   "kind": "criterion",
+   "label": "Given a freshly loaded page, when the board is displayed, then the score shows 0 wins for X, 0 wins for O and 0 draws."
+  },
+  "REQ-008-AC2": {
+   "kind": "criterion",
+   "label": "Given a game in progress, when a move ends the game with X as the winner, then the X win count increases by exactly one and the O win count and the draw count are unchanged."
+  },
+  "REQ-008-AC3": {
+   "kind": "criterion",
+   "label": "Given a game in progress, when a move ends the game with O as the winner, then the O win count increases by exactly one and the X win count and the draw count are unchanged."
+  },
+  "REQ-008-AC4": {
+   "kind": "criterion",
+   "label": "Given a game in progress, when a move fills the board with no winner, then the draw count increases by exactly one and both win counts are unchanged."
+  },
+  "SC-01": {
+   "kind": "scenario",
+   "label": "Player makes a move"
+  },
+  "SC-02": {
+   "kind": "scenario",
+   "label": "Move completes a line or fills the board"
+  },
+  "SC-03": {
+   "kind": "scenario",
+   "label": "Player starts a new game"
+  },
+  "SC-04": {
+   "kind": "scenario",
+   "label": "Player opens the page locally"
+  },
+  "UC-01": {
+   "kind": "use_case",
+   "label": "Make a move"
+  },
+  "UC-02": {
+   "kind": "use_case",
+   "label": "Announce win or draw"
+  },
+  "UC-03": {
+   "kind": "use_case",
+   "label": "Start a new game"
+  },
+  "UC-04": {
+   "kind": "use_case",
+   "label": "Open the game locally in the browser"
+  },
+  "class:Cell": {
+   "kind": "class",
+   "label": "Cell"
+  },
+  "class:Game": {
+   "kind": "class",
+   "label": "Game"
+  },
+  "class:GameController": {
+   "kind": "class",
+   "label": "GameController"
+  },
+  "class:GameResult": {
+   "kind": "class",
+   "label": "GameResult"
+  },
+  "class:GameStatus": {
+   "kind": "class",
+   "label": "GameStatus"
+  },
+  "class:GameView": {
+   "kind": "class",
+   "label": "GameView"
+  },
+  "class:MoveResult": {
+   "kind": "class",
+   "label": "MoveResult"
+  },
+  "class:PlayerSymbol": {
+   "kind": "class",
+   "label": "PlayerSymbol"
+  },
+  "class:Score": {
+   "kind": "class",
+   "label": "Score"
+  },
+  "class:WinChecker": {
+   "kind": "class",
+   "label": "WinChecker"
+  },
+  "class:WinKind": {
+   "kind": "class",
+   "label": "WinKind"
+  },
+  "class:WinResult": {
+   "kind": "class",
+   "label": "WinResult"
+  },
+  "component:Core": {
+   "kind": "component",
+   "label": "Core"
+  },
+  "component:Web": {
+   "kind": "component",
+   "label": "Web"
+  },
+  "deploy:Local Browser": {
+   "kind": "deploy",
+   "label": "Local Browser"
+  },
+  "file:src/cell.ts": {
+   "kind": "file",
+   "label": "src/cell.ts"
+  },
+  "file:src/game-controller.ts": {
+   "kind": "file",
+   "label": "src/game-controller.ts"
+  },
+  "file:src/game-controller.ts:123": {
+   "kind": "file",
+   "label": "src/game-controller.ts"
+  },
+  "file:src/game-controller.ts:46": {
+   "kind": "file",
+   "label": "src/game-controller.ts"
+  },
+  "file:src/game-controller.ts:87": {
+   "kind": "file",
+   "label": "src/game-controller.ts"
+  },
+  "file:src/game-result.ts": {
+   "kind": "file",
+   "label": "src/game-result.ts"
+  },
+  "file:src/game-status.ts": {
+   "kind": "file",
+   "label": "src/game-status.ts"
+  },
+  "file:src/game-view.ts": {
+   "kind": "file",
+   "label": "src/game-view.ts"
+  },
+  "file:src/game-view.ts:103": {
+   "kind": "file",
+   "label": "src/game-view.ts"
+  },
+  "file:src/game-view.ts:137": {
+   "kind": "file",
+   "label": "src/game-view.ts"
+  },
+  "file:src/game-view.ts:163": {
+   "kind": "file",
+   "label": "src/game-view.ts"
+  },
+  "file:src/game.ts": {
+   "kind": "file",
+   "label": "src/game.ts"
+  },
+  "file:src/game.ts:115": {
+   "kind": "file",
+   "label": "src/game.ts"
+  },
+  "file:src/game.ts:124": {
+   "kind": "file",
+   "label": "src/game.ts"
+  },
+  "file:src/game.ts:133": {
+   "kind": "file",
+   "label": "src/game.ts"
+  },
+  "file:src/game.ts:142": {
+   "kind": "file",
+   "label": "src/game.ts"
+  },
+  "file:src/game.ts:153": {
+   "kind": "file",
+   "label": "src/game.ts"
+  },
+  "file:src/game.ts:45": {
+   "kind": "file",
+   "label": "src/game.ts"
+  },
+  "file:src/game.ts:73": {
+   "kind": "file",
+   "label": "src/game.ts"
+  },
+  "file:src/move-result.ts": {
+   "kind": "file",
+   "label": "src/move-result.ts"
+  },
+  "file:src/player-symbol.ts": {
+   "kind": "file",
+   "label": "src/player-symbol.ts"
+  },
+  "file:src/score.ts": {
+   "kind": "file",
+   "label": "src/score.ts"
+  },
+  "file:src/score.ts:35": {
+   "kind": "file",
+   "label": "src/score.ts"
+  },
+  "file:src/score.ts:49": {
+   "kind": "file",
+   "label": "src/score.ts"
+  },
+  "file:src/score.ts:65": {
+   "kind": "file",
+   "label": "src/score.ts"
+  },
+  "file:src/score.ts:75": {
+   "kind": "file",
+   "label": "src/score.ts"
+  },
+  "file:src/score.ts:85": {
+   "kind": "file",
+   "label": "src/score.ts"
+  },
+  "file:src/win-checker.ts": {
+   "kind": "file",
+   "label": "src/win-checker.ts"
+  },
+  "file:src/win-checker.ts:32": {
+   "kind": "file",
+   "label": "src/win-checker.ts"
+  },
+  "file:src/win-kind.ts": {
+   "kind": "file",
+   "label": "src/win-kind.ts"
+  },
+  "file:src/win-result.ts": {
+   "kind": "file",
+   "label": "src/win-result.ts"
+  },
+  "method:Game.Game": {
+   "kind": "method",
+   "label": "Game.Game"
+  },
+  "method:Game.getCells": {
+   "kind": "method",
+   "label": "Game.getCells"
+  },
+  "method:Game.getCurrentPlayer": {
+   "kind": "method",
+   "label": "Game.getCurrentPlayer"
+  },
+  "method:Game.getHighlight": {
+   "kind": "method",
+   "label": "Game.getHighlight"
+  },
+  "method:Game.getStatus": {
+   "kind": "method",
+   "label": "Game.getStatus"
+  },
+  "method:Game.playMove": {
+   "kind": "method",
+   "label": "Game.playMove"
+  },
+  "method:Game.reset": {
+   "kind": "method",
+   "label": "Game.reset"
+  },
+  "method:GameController.GameController": {
+   "kind": "method",
+   "label": "GameController.GameController"
+  },
+  "method:GameController.handleNewGame": {
+   "kind": "method",
+   "label": "GameController.handleNewGame"
+  },
+  "method:GameController.handleSquareClick": {
+   "kind": "method",
+   "label": "GameController.handleSquareClick"
+  },
+  "method:GameView.bindNewGame": {
+   "kind": "method",
+   "label": "GameView.bindNewGame"
+  },
+  "method:GameView.bindSquareClick": {
+   "kind": "method",
+   "label": "GameView.bindSquareClick"
+  },
+  "method:GameView.render": {
+   "kind": "method",
+   "label": "GameView.render"
+  },
+  "method:Score.Score": {
+   "kind": "method",
+   "label": "Score.Score"
+  },
+  "method:Score.getDraws": {
+   "kind": "method",
+   "label": "Score.getDraws"
+  },
+  "method:Score.getOWins": {
+   "kind": "method",
+   "label": "Score.getOWins"
+  },
+  "method:Score.getXWins": {
+   "kind": "method",
+   "label": "Score.getXWins"
+  },
+  "method:Score.record": {
+   "kind": "method",
+   "label": "Score.record"
+  },
+  "method:WinChecker.evaluate": {
+   "kind": "method",
+   "label": "WinChecker.evaluate"
+  },
+  "test:tests/dom-render.test.ts::test_uc01_dom_indicator_reads_o_turn_after_a_non_ending_move": {
+   "kind": "test",
+   "label": "test_uc01_dom_indicator_reads_o_turn_after_a_non_ending_move"
+  },
+  "test:tests/dom-render.test.ts::test_uc01_dom_log_records_every_render": {
+   "kind": "test",
+   "label": "test_uc01_dom_log_records_every_render"
+  },
+  "test:tests/dom-render.test.ts::test_uc01_fresh_board_dom_shows_x_turn": {
+   "kind": "test",
+   "label": "test_uc01_fresh_board_dom_shows_x_turn"
+  },
+  "test:tests/dom-render.test.ts::test_uc01_rendered_indicator_matches_the_given_turn_text": {
+   "kind": "test",
+   "label": "test_uc01_rendered_indicator_matches_the_given_turn_text"
+  },
+  "test:tests/dom-render.test.ts::test_uc02_dom_announces_a_draw_and_highlights_the_board": {
+   "kind": "test",
+   "label": "test_uc02_dom_announces_a_draw_and_highlights_the_board"
+  },
+  "test:tests/dom-render.test.ts::test_uc02_dom_announces_winner_and_marks_the_winning_line": {
+   "kind": "test",
+   "label": "test_uc02_dom_announces_winner_and_marks_the_winning_line"
+  },
+  "test:tests/dom-render.test.ts::test_uc02_dom_draw_stays_until_new_game": {
+   "kind": "test",
+   "label": "test_uc02_dom_draw_stays_until_new_game"
+  },
+  "test:tests/dom-render.test.ts::test_uc02_dom_final_board_and_highlight_stay_until_new_game": {
+   "kind": "test",
+   "label": "test_uc02_dom_final_board_and_highlight_stay_until_new_game"
+  },
+  "test:tests/dom-render.test.ts::test_uc02_dom_keeps_the_score_on_the_page_after_a_new_game": {
+   "kind": "test",
+   "label": "test_uc02_dom_keeps_the_score_on_the_page_after_a_new_game"
+  },
+  "test:tests/dom-render.test.ts::test_uc02_dom_shows_the_running_score": {
+   "kind": "test",
+   "label": "test_uc02_dom_shows_the_running_score"
+  },
+  "test:tests/moves.test.ts::test_uc01_click_empty_square_places_symbol_and_passes_turn": {
+   "kind": "test",
+   "label": "test_uc01_click_empty_square_places_symbol_and_passes_turn"
+  },
+  "test:tests/moves.test.ts::test_uc01_click_on_occupied_square_changes_nothing": {
+   "kind": "test",
+   "label": "test_uc01_click_on_occupied_square_changes_nothing"
+  },
+  "test:tests/moves.test.ts::test_uc01_fresh_board_shows_x_turn": {
+   "kind": "test",
+   "label": "test_uc01_fresh_board_shows_x_turn"
+  },
+  "test:tests/moves.test.ts::test_uc01_new_game_starts_with_empty_board_and_x": {
+   "kind": "test",
+   "label": "test_uc01_new_game_starts_with_empty_board_and_x"
+  },
+  "test:tests/moves.test.ts::test_uc01_play_move_on_occupied_square_is_ignored": {
+   "kind": "test",
+   "label": "test_uc01_play_move_on_occupied_square_is_ignored"
+  },
+  "test:tests/moves.test.ts::test_uc01_play_move_updates_cells_and_current_player": {
+   "kind": "test",
+   "label": "test_uc01_play_move_updates_cells_and_current_player"
+  },
+  "test:tests/moves.test.ts::test_uc01_player_one_is_x_and_player_two_is_o": {
+   "kind": "test",
+   "label": "test_uc01_player_one_is_x_and_player_two_is_o"
+  },
+  "test:tests/moves.test.ts::test_uc01_tap_on_occupied_square_is_registered_like_a_click_on_it": {
+   "kind": "test",
+   "label": "test_uc01_tap_on_occupied_square_is_registered_like_a_click_on_it"
+  },
+  "test:tests/moves.test.ts::test_uc01_tap_registers_move_exactly_as_a_click": {
+   "kind": "test",
+   "label": "test_uc01_tap_registers_move_exactly_as_a_click"
+  },
+  "test:tests/moves.test.ts::test_uc01_turn_indicator_switches_after_a_non_ending_move": {
+   "kind": "test",
+   "label": "test_uc01_turn_indicator_switches_after_a_non_ending_move"
+  },
+  "test:tests/newgame.test.ts::test_uc03_game_keeps_no_scores_between_games": {
+   "kind": "test",
+   "label": "test_uc03_game_keeps_no_scores_between_games"
+  },
+  "test:tests/newgame.test.ts::test_uc03_new_game_after_a_draw_clears_the_board": {
+   "kind": "test",
+   "label": "test_uc03_new_game_after_a_draw_clears_the_board"
+  },
+  "test:tests/newgame.test.ts::test_uc03_new_game_after_a_finished_game_clears_the_board": {
+   "kind": "test",
+   "label": "test_uc03_new_game_after_a_finished_game_clears_the_board"
+  },
+  "test:tests/newgame.test.ts::test_uc03_new_game_control_is_bound_when_the_page_loads": {
+   "kind": "test",
+   "label": "test_uc03_new_game_control_is_bound_when_the_page_loads"
+  },
+  "test:tests/newgame.test.ts::test_uc03_new_game_control_works_before_during_and_after_a_game": {
+   "kind": "test",
+   "label": "test_uc03_new_game_control_works_before_during_and_after_a_game"
+  },
+  "test:tests/newgame.test.ts::test_uc03_new_game_during_play_clears_the_board_immediately": {
+   "kind": "test",
+   "label": "test_uc03_new_game_during_play_clears_the_board_immediately"
+  },
+  "test:tests/newgame.test.ts::test_uc03_new_game_shows_no_results_from_earlier_games": {
+   "kind": "test",
+   "label": "test_uc03_new_game_shows_no_results_from_earlier_games"
+  },
+  "test:tests/newgame.test.ts::test_uc03_reset_on_a_finished_game_reports_a_fresh_game": {
+   "kind": "test",
+   "label": "test_uc03_reset_on_a_finished_game_reports_a_fresh_game"
+  },
+  "test:tests/newgame.test.ts::test_uc04_game_state_is_not_shared_between_instances": {
+   "kind": "test",
+   "label": "test_uc04_game_state_is_not_shared_between_instances"
+  },
+  "test:tests/newgame.test.ts::test_uc04_reloading_after_a_finished_game_gives_a_fresh_game": {
+   "kind": "test",
+   "label": "test_uc04_reloading_after_a_finished_game_gives_a_fresh_game"
+  },
+  "test:tests/newgame.test.ts::test_uc04_reloading_the_page_gives_a_fresh_empty_game": {
+   "kind": "test",
+   "label": "test_uc04_reloading_the_page_gives_a_fresh_empty_game"
+  },
+  "test:tests/properties.test.ts::test_uc01_all_nine_squares_are_bound_for_click_and_tap": {
+   "kind": "test",
+   "label": "test_uc01_all_nine_squares_are_bound_for_click_and_tap"
+  },
+  "test:tests/properties.test.ts::test_uc01_every_square_registers_a_tap_exactly_as_a_click": {
+   "kind": "test",
+   "label": "test_uc01_every_square_registers_a_tap_exactly_as_a_click"
+  },
+  "test:tests/properties.test.ts::test_uc01_fresh_board_reads_x_turn_whichever_square_is_played": {
+   "kind": "test",
+   "label": "test_uc01_fresh_board_reads_x_turn_whichever_square_is_played"
+  },
+  "test:tests/properties.test.ts::test_uc03_new_game_control_is_available_after_any_opening_move": {
+   "kind": "test",
+   "label": "test_uc03_new_game_control_is_available_after_any_opening_move"
+  },
+  "test:tests/properties.test.ts::test_uc04_game_plays_locally_without_a_server_for_any_opening_move": {
+   "kind": "test",
+   "label": "test_uc04_game_plays_locally_without_a_server_for_any_opening_move"
+  },
+  "test:tests/properties.test.ts::test_uc04_page_reload_after_any_sequence_gives_a_fresh_game": {
+   "kind": "test",
+   "label": "test_uc04_page_reload_after_any_sequence_gives_a_fresh_game"
+  },
+  "test:tests/results.test.ts::test_uc01_clicks_after_a_draw_make_no_move": {
+   "kind": "test",
+   "label": "test_uc01_clicks_after_a_draw_make_no_move"
+  },
+  "test:tests/results.test.ts::test_uc01_clicks_after_a_win_make_no_move": {
+   "kind": "test",
+   "label": "test_uc01_clicks_after_a_win_make_no_move"
+  },
+  "test:tests/results.test.ts::test_uc02_draw_highlights_the_whole_board": {
+   "kind": "test",
+   "label": "test_uc02_draw_highlights_the_whole_board"
+  },
+  "test:tests/results.test.ts::test_uc02_drawing_move_ends_game_immediately": {
+   "kind": "test",
+   "label": "test_uc02_drawing_move_ends_game_immediately"
+  },
+  "test:tests/results.test.ts::test_uc02_final_board_and_highlight_stay_until_new_game": {
+   "kind": "test",
+   "label": "test_uc02_final_board_and_highlight_stay_until_new_game"
+  },
+  "test:tests/results.test.ts::test_uc02_full_board_without_a_line_announces_a_draw": {
+   "kind": "test",
+   "label": "test_uc02_full_board_without_a_line_announces_a_draw"
+  },
+  "test:tests/results.test.ts::test_uc02_game_reports_ended_state_and_winning_line": {
+   "kind": "test",
+   "label": "test_uc02_game_reports_ended_state_and_winning_line"
+  },
+  "test:tests/results.test.ts::test_uc02_result_replaces_turn_indicator_and_turn_does_not_pass": {
+   "kind": "test",
+   "label": "test_uc02_result_replaces_turn_indicator_and_turn_does_not_pass"
+  },
+  "test:tests/results.test.ts::test_uc02_winning_move_ends_game_immediately": {
+   "kind": "test",
+   "label": "test_uc02_winning_move_ends_game_immediately"
+  },
+  "test:tests/results.test.ts::test_uc02_x_wins_line_is_announced_and_highlighted": {
+   "kind": "test",
+   "label": "test_uc02_x_wins_line_is_announced_and_highlighted"
+  },
+  "test:tests/scenarios.test.ts::test_uc01_scenario_player_makes_a_move": {
+   "kind": "test",
+   "label": "test_uc01_scenario_player_makes_a_move"
+  },
+  "test:tests/scenarios.test.ts::test_uc02_scenario_move_completes_a_line": {
+   "kind": "test",
+   "label": "test_uc02_scenario_move_completes_a_line"
+  },
+  "test:tests/scenarios.test.ts::test_uc03_scenario_player_starts_a_new_game": {
+   "kind": "test",
+   "label": "test_uc03_scenario_player_starts_a_new_game"
+  },
+  "test:tests/scenarios.test.ts::test_uc04_game_is_playable_with_only_local_objects": {
+   "kind": "test",
+   "label": "test_uc04_game_is_playable_with_only_local_objects"
+  },
+  "test:tests/scenarios.test.ts::test_uc04_scenario_page_opens_on_an_empty_board_ready_to_play": {
+   "kind": "test",
+   "label": "test_uc04_scenario_page_opens_on_an_empty_board_ready_to_play"
+  },
+  "test:tests/score.test.ts::test_uc02_draw_increments_only_the_draw_count": {
+   "kind": "test",
+   "label": "test_uc02_draw_increments_only_the_draw_count"
+  },
+  "test:tests/score.test.ts::test_uc02_ended_game_counts_the_result_exactly_once": {
+   "kind": "test",
+   "label": "test_uc02_ended_game_counts_the_result_exactly_once"
+  },
+  "test:tests/score.test.ts::test_uc02_fresh_page_shows_zero_score": {
+   "kind": "test",
+   "label": "test_uc02_fresh_page_shows_zero_score"
+  },
+  "test:tests/score.test.ts::test_uc02_fresh_score_object_reports_zero_wins_and_draws": {
+   "kind": "test",
+   "label": "test_uc02_fresh_score_object_reports_zero_wins_and_draws"
+  },
+  "test:tests/score.test.ts::test_uc02_non_ending_move_leaves_the_score_unchanged": {
+   "kind": "test",
+   "label": "test_uc02_non_ending_move_leaves_the_score_unchanged"
+  },
+  "test:tests/score.test.ts::test_uc02_o_win_increments_only_the_o_count": {
+   "kind": "test",
+   "label": "test_uc02_o_win_increments_only_the_o_count"
+  },
+  "test:tests/score.test.ts::test_uc02_score_adds_up_each_finished_game": {
+   "kind": "test",
+   "label": "test_uc02_score_adds_up_each_finished_game"
+  },
+  "test:tests/score.test.ts::test_uc02_score_record_changes_exactly_one_counter_per_result": {
+   "kind": "test",
+   "label": "test_uc02_score_record_changes_exactly_one_counter_per_result"
+  },
+  "test:tests/score.test.ts::test_uc02_score_record_counts_each_finished_result_exactly_once": {
+   "kind": "test",
+   "label": "test_uc02_score_record_counts_each_finished_result_exactly_once"
+  },
+  "test:tests/score.test.ts::test_uc02_x_win_increments_only_the_x_count": {
+   "kind": "test",
+   "label": "test_uc02_x_win_increments_only_the_x_count"
+  },
+  "test:tests/score.test.ts::test_uc03_new_game_during_play_keeps_the_running_score": {
+   "kind": "test",
+   "label": "test_uc03_new_game_during_play_keeps_the_running_score"
+  },
+  "test:tests/score.test.ts::test_uc03_new_game_keeps_the_running_score": {
+   "kind": "test",
+   "label": "test_uc03_new_game_keeps_the_running_score"
+  },
+  "test:tests/score.test.ts::test_uc03_reloading_the_page_resets_the_score": {
+   "kind": "test",
+   "label": "test_uc03_reloading_the_page_resets_the_score"
+  }
+ },
+ "edges": [
+  [
+   "ACT-01",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "ACT-02",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "REQ-001-AC1",
+   "REQ-001",
+   "part_of"
+  ],
+  [
+   "REQ-001-AC1",
+   "test:tests/moves.test.ts::test_uc01_click_empty_square_places_symbol_and_passes_turn",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC1",
+   "test:tests/moves.test.ts::test_uc01_play_move_updates_cells_and_current_player",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC1",
+   "test:tests/scenarios.test.ts::test_uc01_scenario_player_makes_a_move",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC2",
+   "REQ-001",
+   "part_of"
+  ],
+  [
+   "REQ-001-AC2",
+   "test:tests/moves.test.ts::test_uc01_tap_on_occupied_square_is_registered_like_a_click_on_it",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC2",
+   "test:tests/moves.test.ts::test_uc01_tap_registers_move_exactly_as_a_click",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC2",
+   "test:tests/properties.test.ts::test_uc01_all_nine_squares_are_bound_for_click_and_tap",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC2",
+   "test:tests/properties.test.ts::test_uc01_every_square_registers_a_tap_exactly_as_a_click",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC3",
+   "REQ-001",
+   "part_of"
+  ],
+  [
+   "REQ-001-AC3",
+   "test:tests/moves.test.ts::test_uc01_fresh_board_shows_x_turn",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC3",
+   "test:tests/moves.test.ts::test_uc01_new_game_starts_with_empty_board_and_x",
+   "tested_by"
+  ],
+  [
+   "REQ-001-AC3",
+   "test:tests/scenarios.test.ts::test_uc04_scenario_page_opens_on_an_empty_board_ready_to_play",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "REQ-002",
+   "part_of"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/dom-render.test.ts::test_uc01_dom_log_records_every_render",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/dom-render.test.ts::test_uc01_fresh_board_dom_shows_x_turn",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/dom-render.test.ts::test_uc01_rendered_indicator_matches_the_given_turn_text",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/moves.test.ts::test_uc01_fresh_board_shows_x_turn",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/properties.test.ts::test_uc01_fresh_board_reads_x_turn_whichever_square_is_played",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC1",
+   "test:tests/scenarios.test.ts::test_uc04_scenario_page_opens_on_an_empty_board_ready_to_play",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC2",
+   "REQ-002",
+   "part_of"
+  ],
+  [
+   "REQ-002-AC2",
+   "test:tests/dom-render.test.ts::test_uc01_dom_indicator_reads_o_turn_after_a_non_ending_move",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC2",
+   "test:tests/moves.test.ts::test_uc01_turn_indicator_switches_after_a_non_ending_move",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC2",
+   "test:tests/scenarios.test.ts::test_uc01_scenario_player_makes_a_move",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC2",
+   "test:tests/score.test.ts::test_uc02_non_ending_move_leaves_the_score_unchanged",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC3",
+   "REQ-002",
+   "part_of"
+  ],
+  [
+   "REQ-002-AC3",
+   "test:tests/moves.test.ts::test_uc01_player_one_is_x_and_player_two_is_o",
+   "tested_by"
+  ],
+  [
+   "REQ-002-AC4",
+   "REQ-002",
+   "part_of"
+  ],
+  [
+   "REQ-002-AC4",
+   "test:tests/results.test.ts::test_uc02_result_replaces_turn_indicator_and_turn_does_not_pass",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC1",
+   "REQ-003",
+   "part_of"
+  ],
+  [
+   "REQ-003-AC1",
+   "test:tests/dom-render.test.ts::test_uc02_dom_announces_winner_and_marks_the_winning_line",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC1",
+   "test:tests/results.test.ts::test_uc02_game_reports_ended_state_and_winning_line",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC1",
+   "test:tests/results.test.ts::test_uc02_x_wins_line_is_announced_and_highlighted",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC1",
+   "test:tests/scenarios.test.ts::test_uc02_scenario_move_completes_a_line",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "REQ-003",
+   "part_of"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/dom-render.test.ts::test_uc02_dom_announces_a_draw_and_highlights_the_board",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/results.test.ts::test_uc02_draw_highlights_the_whole_board",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC2",
+   "test:tests/results.test.ts::test_uc02_full_board_without_a_line_announces_a_draw",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC3",
+   "REQ-003",
+   "part_of"
+  ],
+  [
+   "REQ-003-AC3",
+   "test:tests/dom-render.test.ts::test_uc02_dom_draw_stays_until_new_game",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC3",
+   "test:tests/dom-render.test.ts::test_uc02_dom_final_board_and_highlight_stay_until_new_game",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC3",
+   "test:tests/results.test.ts::test_uc02_final_board_and_highlight_stay_until_new_game",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC4",
+   "REQ-003",
+   "part_of"
+  ],
+  [
+   "REQ-003-AC4",
+   "test:tests/results.test.ts::test_uc02_drawing_move_ends_game_immediately",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC4",
+   "test:tests/results.test.ts::test_uc02_winning_move_ends_game_immediately",
+   "tested_by"
+  ],
+  [
+   "REQ-003-AC4",
+   "test:tests/scenarios.test.ts::test_uc02_scenario_move_completes_a_line",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC1",
+   "REQ-004",
+   "part_of"
+  ],
+  [
+   "REQ-004-AC1",
+   "test:tests/moves.test.ts::test_uc01_click_on_occupied_square_changes_nothing",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC1",
+   "test:tests/moves.test.ts::test_uc01_play_move_on_occupied_square_is_ignored",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC1",
+   "test:tests/moves.test.ts::test_uc01_tap_on_occupied_square_is_registered_like_a_click_on_it",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC2",
+   "REQ-004",
+   "part_of"
+  ],
+  [
+   "REQ-004-AC2",
+   "test:tests/results.test.ts::test_uc01_clicks_after_a_draw_make_no_move",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC2",
+   "test:tests/results.test.ts::test_uc01_clicks_after_a_win_make_no_move",
+   "tested_by"
+  ],
+  [
+   "REQ-004-AC2",
+   "test:tests/score.test.ts::test_uc02_ended_game_counts_the_result_exactly_once",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "REQ-005",
+   "part_of"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/newgame.test.ts::test_uc03_new_game_after_a_draw_clears_the_board",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/newgame.test.ts::test_uc03_new_game_after_a_finished_game_clears_the_board",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/newgame.test.ts::test_uc03_reset_on_a_finished_game_reports_a_fresh_game",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC1",
+   "test:tests/scenarios.test.ts::test_uc03_scenario_player_starts_a_new_game",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC2",
+   "REQ-005",
+   "part_of"
+  ],
+  [
+   "REQ-005-AC2",
+   "test:tests/newgame.test.ts::test_uc03_new_game_during_play_clears_the_board_immediately",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC2",
+   "test:tests/scenarios.test.ts::test_uc03_scenario_player_starts_a_new_game",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC2",
+   "test:tests/score.test.ts::test_uc03_new_game_during_play_keeps_the_running_score",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "REQ-005",
+   "part_of"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/newgame.test.ts::test_uc03_new_game_control_is_bound_when_the_page_loads",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/newgame.test.ts::test_uc03_new_game_control_works_before_during_and_after_a_game",
+   "tested_by"
+  ],
+  [
+   "REQ-005-AC3",
+   "test:tests/properties.test.ts::test_uc03_new_game_control_is_available_after_any_opening_move",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC1",
+   "REQ-006",
+   "part_of"
+  ],
+  [
+   "REQ-006-AC1",
+   "test:tests/dom-render.test.ts::test_uc02_dom_keeps_the_score_on_the_page_after_a_new_game",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC1",
+   "test:tests/newgame.test.ts::test_uc03_game_keeps_no_scores_between_games",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC1",
+   "test:tests/newgame.test.ts::test_uc03_new_game_shows_no_results_from_earlier_games",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC1",
+   "test:tests/score.test.ts::test_uc03_new_game_keeps_the_running_score",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC2",
+   "REQ-006",
+   "part_of"
+  ],
+  [
+   "REQ-006-AC2",
+   "test:tests/newgame.test.ts::test_uc04_game_state_is_not_shared_between_instances",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC2",
+   "test:tests/newgame.test.ts::test_uc04_reloading_after_a_finished_game_gives_a_fresh_game",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC2",
+   "test:tests/newgame.test.ts::test_uc04_reloading_the_page_gives_a_fresh_empty_game",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC2",
+   "test:tests/properties.test.ts::test_uc04_page_reload_after_any_sequence_gives_a_fresh_game",
+   "tested_by"
+  ],
+  [
+   "REQ-006-AC2",
+   "test:tests/score.test.ts::test_uc03_reloading_the_page_resets_the_score",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC1",
+   "REQ-007",
+   "part_of"
+  ],
+  [
+   "REQ-007-AC1",
+   "test:tests/properties.test.ts::test_uc04_game_plays_locally_without_a_server_for_any_opening_move",
+   "tested_by"
+  ],
+  [
+   "REQ-007-AC1",
+   "test:tests/scenarios.test.ts::test_uc04_game_is_playable_with_only_local_objects",
+   "tested_by"
+  ],
+  [
+   "REQ-008",
+   "test:tests/dom-render.test.ts::test_uc02_dom_keeps_the_score_on_the_page_after_a_new_game",
+   "tested_by"
+  ],
+  [
+   "REQ-008",
+   "test:tests/newgame.test.ts::test_uc03_game_keeps_no_scores_between_games",
+   "tested_by"
+  ],
+  [
+   "REQ-008",
+   "test:tests/newgame.test.ts::test_uc03_new_game_shows_no_results_from_earlier_games",
+   "tested_by"
+  ],
+  [
+   "REQ-008",
+   "test:tests/score.test.ts::test_uc02_non_ending_move_leaves_the_score_unchanged",
+   "tested_by"
+  ],
+  [
+   "REQ-008",
+   "test:tests/score.test.ts::test_uc03_new_game_during_play_keeps_the_running_score",
+   "tested_by"
+  ],
+  [
+   "REQ-008",
+   "test:tests/score.test.ts::test_uc03_new_game_keeps_the_running_score",
+   "tested_by"
+  ],
+  [
+   "REQ-008",
+   "test:tests/score.test.ts::test_uc03_reloading_the_page_resets_the_score",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "REQ-008",
+   "part_of"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/dom-render.test.ts::test_uc02_dom_shows_the_running_score",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/score.test.ts::test_uc02_fresh_page_shows_zero_score",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC1",
+   "test:tests/score.test.ts::test_uc02_fresh_score_object_reports_zero_wins_and_draws",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC2",
+   "REQ-008",
+   "part_of"
+  ],
+  [
+   "REQ-008-AC2",
+   "test:tests/dom-render.test.ts::test_uc02_dom_shows_the_running_score",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC2",
+   "test:tests/score.test.ts::test_uc02_ended_game_counts_the_result_exactly_once",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC2",
+   "test:tests/score.test.ts::test_uc02_score_adds_up_each_finished_game",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC2",
+   "test:tests/score.test.ts::test_uc02_score_record_changes_exactly_one_counter_per_result",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC2",
+   "test:tests/score.test.ts::test_uc02_score_record_counts_each_finished_result_exactly_once",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC2",
+   "test:tests/score.test.ts::test_uc02_x_win_increments_only_the_x_count",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC3",
+   "REQ-008",
+   "part_of"
+  ],
+  [
+   "REQ-008-AC3",
+   "test:tests/score.test.ts::test_uc02_o_win_increments_only_the_o_count",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC3",
+   "test:tests/score.test.ts::test_uc02_score_adds_up_each_finished_game",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC3",
+   "test:tests/score.test.ts::test_uc02_score_record_changes_exactly_one_counter_per_result",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC3",
+   "test:tests/score.test.ts::test_uc02_score_record_counts_each_finished_result_exactly_once",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC4",
+   "REQ-008",
+   "part_of"
+  ],
+  [
+   "REQ-008-AC4",
+   "test:tests/score.test.ts::test_uc02_draw_increments_only_the_draw_count",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC4",
+   "test:tests/score.test.ts::test_uc02_score_adds_up_each_finished_game",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC4",
+   "test:tests/score.test.ts::test_uc02_score_record_changes_exactly_one_counter_per_result",
+   "tested_by"
+  ],
+  [
+   "REQ-008-AC4",
+   "test:tests/score.test.ts::test_uc02_score_record_counts_each_finished_result_exactly_once",
+   "tested_by"
+  ],
+  [
+   "SC-01",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "SC-01",
+   "method:Game.getCells",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:Game.getCurrentPlayer",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:Game.getHighlight",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:Game.getStatus",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:Game.playMove",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:GameController.handleSquareClick",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:GameView.render",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "method:WinChecker.evaluate",
+   "uses"
+  ],
+  [
+   "SC-01",
+   "test:tests/moves.test.ts::test_uc01_click_empty_square_places_symbol_and_passes_turn",
+   "tested_by"
+  ],
+  [
+   "SC-01",
+   "test:tests/scenarios.test.ts::test_uc01_scenario_player_makes_a_move",
+   "tested_by"
+  ],
+  [
+   "SC-02",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "SC-02",
+   "method:Game.getCells",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:Game.getCurrentPlayer",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:Game.getHighlight",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:Game.getStatus",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:Game.playMove",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:GameController.handleSquareClick",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:GameView.render",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:Score.record",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "method:WinChecker.evaluate",
+   "uses"
+  ],
+  [
+   "SC-02",
+   "test:tests/results.test.ts::test_uc02_x_wins_line_is_announced_and_highlighted",
+   "tested_by"
+  ],
+  [
+   "SC-02",
+   "test:tests/scenarios.test.ts::test_uc02_scenario_move_completes_a_line",
+   "tested_by"
+  ],
+  [
+   "SC-02",
+   "test:tests/score.test.ts::test_uc02_draw_increments_only_the_draw_count",
+   "tested_by"
+  ],
+  [
+   "SC-02",
+   "test:tests/score.test.ts::test_uc02_o_win_increments_only_the_o_count",
+   "tested_by"
+  ],
+  [
+   "SC-02",
+   "test:tests/score.test.ts::test_uc02_x_win_increments_only_the_x_count",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "SC-03",
+   "method:Game.getCells",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "method:Game.getCurrentPlayer",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "method:Game.getHighlight",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "method:Game.reset",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "method:GameController.handleNewGame",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "method:GameView.render",
+   "uses"
+  ],
+  [
+   "SC-03",
+   "test:tests/dom-render.test.ts::test_uc02_dom_keeps_the_score_on_the_page_after_a_new_game",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "test:tests/newgame.test.ts::test_uc03_game_keeps_no_scores_between_games",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "test:tests/newgame.test.ts::test_uc03_new_game_after_a_finished_game_clears_the_board",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "test:tests/newgame.test.ts::test_uc03_new_game_during_play_clears_the_board_immediately",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "test:tests/newgame.test.ts::test_uc03_new_game_shows_no_results_from_earlier_games",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "test:tests/scenarios.test.ts::test_uc03_scenario_player_starts_a_new_game",
+   "tested_by"
+  ],
+  [
+   "SC-03",
+   "test:tests/score.test.ts::test_uc03_new_game_keeps_the_running_score",
+   "tested_by"
+  ],
+  [
+   "SC-04",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "SC-04",
+   "method:Game.Game",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:Game.getCells",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:Game.getCurrentPlayer",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:Game.getHighlight",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:GameController.GameController",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:GameView.bindNewGame",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:GameView.bindSquareClick",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:GameView.render",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "method:Score.Score",
+   "uses"
+  ],
+  [
+   "SC-04",
+   "test:tests/dom-render.test.ts::test_uc01_fresh_board_dom_shows_x_turn",
+   "tested_by"
+  ],
+  [
+   "SC-04",
+   "test:tests/moves.test.ts::test_uc01_fresh_board_shows_x_turn",
+   "tested_by"
+  ],
+  [
+   "SC-04",
+   "test:tests/newgame.test.ts::test_uc03_new_game_control_is_bound_when_the_page_loads",
+   "tested_by"
+  ],
+  [
+   "SC-04",
+   "test:tests/scenarios.test.ts::test_uc04_scenario_page_opens_on_an_empty_board_ready_to_play",
+   "tested_by"
+  ],
+  [
+   "SC-04",
+   "test:tests/score.test.ts::test_uc02_fresh_page_shows_zero_score",
+   "tested_by"
+  ],
+  [
+   "UC-01",
+   "REQ-001",
+   "covers"
+  ],
+  [
+   "UC-01",
+   "REQ-002",
+   "covers"
+  ],
+  [
+   "UC-01",
+   "REQ-004",
+   "covers"
+  ],
+  [
+   "UC-02",
+   "REQ-003",
+   "covers"
+  ],
+  [
+   "UC-02",
+   "REQ-008",
+   "covers"
+  ],
+  [
+   "UC-03",
+   "REQ-005",
+   "covers"
+  ],
+  [
+   "UC-03",
+   "REQ-006",
+   "covers"
+  ],
+  [
+   "UC-03",
+   "REQ-008",
+   "covers"
+  ],
+  [
+   "UC-04",
+   "REQ-007",
+   "covers"
+  ],
+  [
+   "class:Cell",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:Cell",
+   "file:src/cell.ts",
+   "implemented_in"
+  ],
+  [
+   "class:Game",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:Game",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:Game",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "class:Game",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:Game",
+   "file:src/game.ts",
+   "implemented_in"
+  ],
+  [
+   "class:GameController",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:GameController",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:GameController",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "class:GameController",
+   "UC-04",
+   "realizes"
+  ],
+  [
+   "class:GameController",
+   "component:Web",
+   "in_component"
+  ],
+  [
+   "class:GameController",
+   "file:src/game-controller.ts",
+   "implemented_in"
+  ],
+  [
+   "class:GameResult",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:GameResult",
+   "file:src/game-result.ts",
+   "implemented_in"
+  ],
+  [
+   "class:GameStatus",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:GameStatus",
+   "file:src/game-status.ts",
+   "implemented_in"
+  ],
+  [
+   "class:GameView",
+   "UC-01",
+   "realizes"
+  ],
+  [
+   "class:GameView",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:GameView",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "class:GameView",
+   "component:Web",
+   "in_component"
+  ],
+  [
+   "class:GameView",
+   "file:src/game-view.ts",
+   "implemented_in"
+  ],
+  [
+   "class:MoveResult",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:MoveResult",
+   "file:src/move-result.ts",
+   "implemented_in"
+  ],
+  [
+   "class:PlayerSymbol",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:PlayerSymbol",
+   "file:src/player-symbol.ts",
+   "implemented_in"
+  ],
+  [
+   "class:Score",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:Score",
+   "UC-03",
+   "realizes"
+  ],
+  [
+   "class:Score",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:Score",
+   "file:src/score.ts",
+   "implemented_in"
+  ],
+  [
+   "class:WinChecker",
+   "UC-02",
+   "realizes"
+  ],
+  [
+   "class:WinChecker",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:WinChecker",
+   "file:src/win-checker.ts",
+   "implemented_in"
+  ],
+  [
+   "class:WinKind",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:WinKind",
+   "file:src/win-kind.ts",
+   "implemented_in"
+  ],
+  [
+   "class:WinResult",
+   "component:Core",
+   "in_component"
+  ],
+  [
+   "class:WinResult",
+   "file:src/win-result.ts",
+   "implemented_in"
+  ],
+  [
+   "component:Core",
+   "deploy:Local Browser",
+   "deployed_as"
+  ],
+  [
+   "component:Web",
+   "deploy:Local Browser",
+   "deployed_as"
+  ],
+  [
+   "method:Game.Game",
+   "REQ-001-AC3",
+   "specifies"
+  ],
+  [
+   "method:Game.Game",
+   "REQ-002-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.Game",
+   "REQ-006-AC2",
+   "specifies"
+  ],
+  [
+   "method:Game.Game",
+   "class:Game",
+   "part_of"
+  ],
+  [
+   "method:Game.Game",
+   "file:src/game.ts:45",
+   "implemented_in"
+  ],
+  [
+   "method:Game.getCells",
+   "REQ-001-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.getCells",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:Game.getCells",
+   "class:Game",
+   "part_of"
+  ],
+  [
+   "method:Game.getCells",
+   "file:src/game.ts:142",
+   "implemented_in"
+  ],
+  [
+   "method:Game.getCurrentPlayer",
+   "REQ-002-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.getCurrentPlayer",
+   "REQ-002-AC2",
+   "specifies"
+  ],
+  [
+   "method:Game.getCurrentPlayer",
+   "class:Game",
+   "part_of"
+  ],
+  [
+   "method:Game.getCurrentPlayer",
+   "file:src/game.ts:124",
+   "implemented_in"
+  ],
+  [
+   "method:Game.getHighlight",
+   "REQ-003-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.getHighlight",
+   "REQ-003-AC2",
+   "specifies"
+  ],
+  [
+   "method:Game.getHighlight",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:Game.getHighlight",
+   "class:Game",
+   "part_of"
+  ],
+  [
+   "method:Game.getHighlight",
+   "file:src/game.ts:153",
+   "implemented_in"
+  ],
+  [
+   "method:Game.getStatus",
+   "REQ-002-AC4",
+   "specifies"
+  ],
+  [
+   "method:Game.getStatus",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:Game.getStatus",
+   "class:Game",
+   "part_of"
+  ],
+  [
+   "method:Game.getStatus",
+   "file:src/game.ts:133",
+   "implemented_in"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-001-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-002-AC2",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-002-AC3",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-002-AC4",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-003-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-003-AC2",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-003-AC4",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-004-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "REQ-004-AC2",
+   "specifies"
+  ],
+  [
+   "method:Game.playMove",
+   "class:Game",
+   "part_of"
+  ],
+  [
+   "method:Game.playMove",
+   "file:src/game.ts:73",
+   "implemented_in"
+  ],
+  [
+   "method:Game.reset",
+   "REQ-005-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.reset",
+   "REQ-005-AC2",
+   "specifies"
+  ],
+  [
+   "method:Game.reset",
+   "REQ-006-AC1",
+   "specifies"
+  ],
+  [
+   "method:Game.reset",
+   "class:Game",
+   "part_of"
+  ],
+  [
+   "method:Game.reset",
+   "file:src/game.ts:115",
+   "implemented_in"
+  ],
+  [
+   "method:GameController.GameController",
+   "REQ-001-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameController.GameController",
+   "REQ-002-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameController.GameController",
+   "REQ-005-AC3",
+   "specifies"
+  ],
+  [
+   "method:GameController.GameController",
+   "REQ-006-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameController.GameController",
+   "REQ-007-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameController.GameController",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameController.GameController",
+   "class:GameController",
+   "part_of"
+  ],
+  [
+   "method:GameController.GameController",
+   "file:src/game-controller.ts:46",
+   "implemented_in"
+  ],
+  [
+   "method:GameController.handleNewGame",
+   "REQ-005-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleNewGame",
+   "REQ-005-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleNewGame",
+   "REQ-005-AC3",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleNewGame",
+   "REQ-006-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleNewGame",
+   "class:GameController",
+   "part_of"
+  ],
+  [
+   "method:GameController.handleNewGame",
+   "file:src/game-controller.ts:123",
+   "implemented_in"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-001-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-001-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-002-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-002-AC4",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-003-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-003-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-004-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-004-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-008-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-008-AC3",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "REQ-008-AC4",
+   "specifies"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "class:GameController",
+   "part_of"
+  ],
+  [
+   "method:GameController.handleSquareClick",
+   "file:src/game-controller.ts:87",
+   "implemented_in"
+  ],
+  [
+   "method:GameView.bindNewGame",
+   "REQ-005-AC3",
+   "specifies"
+  ],
+  [
+   "method:GameView.bindNewGame",
+   "class:GameView",
+   "part_of"
+  ],
+  [
+   "method:GameView.bindNewGame",
+   "file:src/game-view.ts:163",
+   "implemented_in"
+  ],
+  [
+   "method:GameView.bindSquareClick",
+   "REQ-001-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameView.bindSquareClick",
+   "class:GameView",
+   "part_of"
+  ],
+  [
+   "method:GameView.bindSquareClick",
+   "file:src/game-view.ts:137",
+   "implemented_in"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-002-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-002-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-003-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-003-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-003-AC3",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-008-AC2",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-008-AC3",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "REQ-008-AC4",
+   "specifies"
+  ],
+  [
+   "method:GameView.render",
+   "class:GameView",
+   "part_of"
+  ],
+  [
+   "method:GameView.render",
+   "file:src/game-view.ts:103",
+   "implemented_in"
+  ],
+  [
+   "method:Score.Score",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:Score.Score",
+   "class:Score",
+   "part_of"
+  ],
+  [
+   "method:Score.Score",
+   "file:src/score.ts:35",
+   "implemented_in"
+  ],
+  [
+   "method:Score.getDraws",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:Score.getDraws",
+   "REQ-008-AC4",
+   "specifies"
+  ],
+  [
+   "method:Score.getDraws",
+   "class:Score",
+   "part_of"
+  ],
+  [
+   "method:Score.getDraws",
+   "file:src/score.ts:85",
+   "implemented_in"
+  ],
+  [
+   "method:Score.getOWins",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:Score.getOWins",
+   "REQ-008-AC3",
+   "specifies"
+  ],
+  [
+   "method:Score.getOWins",
+   "class:Score",
+   "part_of"
+  ],
+  [
+   "method:Score.getOWins",
+   "file:src/score.ts:75",
+   "implemented_in"
+  ],
+  [
+   "method:Score.getXWins",
+   "REQ-008-AC1",
+   "specifies"
+  ],
+  [
+   "method:Score.getXWins",
+   "REQ-008-AC2",
+   "specifies"
+  ],
+  [
+   "method:Score.getXWins",
+   "class:Score",
+   "part_of"
+  ],
+  [
+   "method:Score.getXWins",
+   "file:src/score.ts:65",
+   "implemented_in"
+  ],
+  [
+   "method:Score.record",
+   "REQ-008-AC2",
+   "specifies"
+  ],
+  [
+   "method:Score.record",
+   "REQ-008-AC3",
+   "specifies"
+  ],
+  [
+   "method:Score.record",
+   "REQ-008-AC4",
+   "specifies"
+  ],
+  [
+   "method:Score.record",
+   "class:Score",
+   "part_of"
+  ],
+  [
+   "method:Score.record",
+   "file:src/score.ts:49",
+   "implemented_in"
+  ],
+  [
+   "method:WinChecker.evaluate",
+   "REQ-003-AC1",
+   "specifies"
+  ],
+  [
+   "method:WinChecker.evaluate",
+   "REQ-003-AC2",
+   "specifies"
+  ],
+  [
+   "method:WinChecker.evaluate",
+   "class:WinChecker",
+   "part_of"
+  ],
+  [
+   "method:WinChecker.evaluate",
+   "file:src/win-checker.ts:32",
+   "implemented_in"
+  ]
+ ]
+}

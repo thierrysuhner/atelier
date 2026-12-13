@@ -1,0 +1,20 @@
+@startuml
+title ACT-03: View own bookings and cancel one (UC-07)
+start
+:Member opens 'My bookings';
+:The read-only endpoint returns only the member's own open bookings;
+while (open bookings of the member exist?) is (yes)
+  :Show court name, start and end of each entry (REQ-028-AC1);
+  if (the member presses Cancel on an entry?) then (yes)
+    if (the booked slot has already started?) then (yes)
+      :Reject the cancellation (REQ-009-AC2);
+    else (no)
+      :Cancel the booking, it no longer counts as open (REQ-009-AC1);
+      :Remove the entry from the list (REQ-028-AC2);
+    endif
+  else (no)
+    :Leave the entry unchanged;
+  endif
+endwhile (no)
+stop
+@enduml

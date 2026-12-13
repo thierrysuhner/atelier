@@ -1,0 +1,744 @@
+project: large-sports-club
+initial_description: 'Software for our tennis and badminton club. The club manages
+  its members (with a yearly fee that is paid or still open) and its teams with their
+  players. Members book courts for a time slot; two bookings for the same court must
+  never overlap, and a member can only hold a few bookings at once. During club matches
+  a referee enters the score point by point, and everyone else follows a live scoreboard
+  in the browser that updates on its own. Once a day a background job finds members
+  whose fee is overdue and writes reminder messages for them that the board can see.
+  The board (admins) manages members, teams and courts; normal members only book and
+  watch. Everything must survive a restart. We think it should be split into a few
+  services: one for members and teams, one for court bookings, one for the live scores,
+  plus the reminder job, behind one web front end.'
+requirements:
+- id: REQ-001
+  title: Member login with e-mail and password
+  type: functional
+  priority: must
+  description: The system shall let members log in with their e-mail address and password.
+  acceptance_criteria:
+  - id: REQ-001-AC1
+    text: Given a member with a valid e-mail address and password, when the member
+      submits those credentials, then the member is logged in.
+  - id: REQ-001-AC2
+    text: Given invalid credentials, when they are submitted, then the login is refused
+      and no session is created.
+  source: Q-001
+- id: REQ-002
+  title: Admin and member roles
+  type: functional
+  priority: must
+  description: The system shall distinguish admins from normal members by an admin
+    flag and shall allow only admins to manage members, teams, courts and matches
+    while normal members may book courts and watch scores.
+  acceptance_criteria:
+  - id: REQ-002-AC1
+    text: Given a logged-in member without the admin flag, when the member attempts
+      to manage members, teams, courts or matches, then access is denied.
+  - id: REQ-002-AC2
+    text: Given a member whose admin flag was set by an admin, when that member logs
+      in after the flag change, then member, team, court and match management are
+      available to the member.
+  - id: REQ-002-AC3
+    text: Given a logged-in normal member, when the member books a court or views
+      live scores, then the action is allowed.
+  source: Q-001
+- id: REQ-003
+  title: Stored member data
+  type: functional
+  priority: must
+  description: The system shall store for each member only name, e-mail address, password,
+    admin flag and yearly fee status.
+  acceptance_criteria:
+  - id: REQ-003-AC1
+    text: Given a member is created, when the member record is stored, then it contains
+      name, e-mail address, password, admin flag and fee status.
+  - id: REQ-003-AC2
+    text: Given a stored member, when the member data is displayed or exported, then
+      no member data fields beyond name, e-mail address, admin flag and fee status
+      are shown.
+  source: Q-016
+- id: REQ-004
+  title: Admin member management
+  type: functional
+  priority: must
+  description: The system shall let admins create and edit members, set or clear the
+    admin flag, and mark a member's yearly fee as paid.
+  acceptance_criteria:
+  - id: REQ-004-AC1
+    text: Given an admin, when the admin creates or edits a member, then the changed
+      member data is stored.
+  - id: REQ-004-AC2
+    text: Given an admin, when the admin sets the admin flag for a member, then that
+      member gains admin rights at the next login.
+  source: Q-004, Q-007, Q-016
+- id: REQ-005
+  title: Team management and player assignment
+  type: functional
+  priority: must
+  description: The system shall let admins create and edit teams with a sport and
+    players, and shall allow a member to belong to at most one team per sport.
+  acceptance_criteria:
+  - id: REQ-005-AC1
+    text: Given an admin, when the admin creates or edits a team and picks its players
+      by member name without any member ids being shown, then the team is stored and
+      the team list shows the players' names.
+  - id: REQ-005-AC2
+    text: Given a member already assigned to a tennis team, when an admin assigns
+      the member to another tennis team, then the assignment is rejected.
+  - id: REQ-005-AC3
+    text: Given a member assigned to a tennis team, when an admin assigns the member
+      to a badminton team, then the assignment is accepted.
+  source: description, Q-009, C-005
+- id: REQ-006
+  title: Court management
+  type: functional
+  priority: must
+  description: The system shall let admins create and edit courts and shall assign
+    each court to exactly one sport, tennis or badminton.
+  acceptance_criteria:
+  - id: REQ-006-AC1
+    text: Given an admin, when the admin creates or edits a court with a sport, then
+      the court and its sport are stored.
+  - id: REQ-006-AC2
+    text: Given an existing court, when the admin changes its sport to the other allowed
+      sport, then the change is stored.
+  source: description, Q-010
+- id: REQ-007
+  title: Court booking rules
+  type: functional
+  priority: must
+  description: The system shall let members book fixed 60-minute court slots between
+    08:00 and 22:00 up to 14 days ahead, hold at most 3 open bookings at once, and
+    book for themselves alone.
+  acceptance_criteria:
+  - id: REQ-007-AC1
+    text: Given a member, when the member books a 60-minute court slot that starts
+      between 08:00 and 22:00 and lies at most 14 days ahead, then the booking is
+      stored for that member.
+  - id: REQ-007-AC2
+    text: Given a member who already holds 3 open bookings, when the member requests
+      another booking, then the booking is rejected.
+  - id: REQ-007-AC3
+    text: Given a booking request outside 08:00-22:00 or more than 14 days ahead,
+      when it is submitted, then the booking is rejected.
+  - id: REQ-007-AC4
+    text: Given a member books a court, when the booking is stored, then it is for
+      that member alone.
+  source: Q-002, Q-010
+- id: REQ-008
+  title: No overlapping bookings per court
+  type: functional
+  priority: must
+  description: The system shall never store two overlapping bookings for the same
+    court.
+  acceptance_criteria:
+  - id: REQ-008-AC1
+    text: Given an existing booking for a court in a time slot, when another booking
+      with an overlapping time is requested for the same court, then the new booking
+      is rejected.
+  - id: REQ-008-AC2
+    text: Given two adjacent 60-minute slots for the same court, when both are booked,
+      then both bookings are accepted.
+  source: description, Q-010
+- id: REQ-009
+  title: Booking cancellation
+  type: functional
+  priority: must
+  description: The system shall let a member cancel their booking until the booked
+    slot starts.
+  acceptance_criteria:
+  - id: REQ-009-AC1
+    text: Given a future booking owned by a member, when the member cancels it before
+      the slot starts, then the booking is cancelled and no longer counts as open.
+  - id: REQ-009-AC2
+    text: Given a booking whose slot has already started, when the member attempts
+      to cancel it, then the cancellation is rejected.
+  source: Q-002
+- id: REQ-010
+  title: Admin booking for a club match
+  type: functional
+  priority: must
+  description: The system shall let admins book a court for a club match, subject
+    to the same no-overlap rule as member bookings.
+  acceptance_criteria:
+  - id: REQ-010-AC1
+    text: Given a free court slot, when an admin books that court for a club match,
+      then the booking is stored.
+  - id: REQ-010-AC2
+    text: Given an existing booking for a court in a time slot, when an admin books
+      the same court for a club match with an overlapping time, then the admin booking
+      is rejected.
+  - id: REQ-010-AC3
+    text: Given an admin schedules a club match, when the match's 60-minute court
+      slot is stored, then the court is booked for that slot and the match is refused
+      if that slot is already booked.
+  source: Q-010, C-005
+- id: REQ-011
+  title: Scheduled club matches
+  type: functional
+  priority: must
+  description: The system shall let admins create scheduled club matches with date
+    and time, sport, home team, away team and court.
+  acceptance_criteria:
+  - id: REQ-011-AC1
+    text: Given an admin, when the admin creates a match with date and time, sport,
+      home team, away team and court, then the match is stored as scheduled and the
+      match list shows the court and team names rather than ids.
+  - id: REQ-011-AC2
+    text: Given an admin creates a match with a missing required field, when the admin
+      submits it, then the match is rejected.
+  source: Q-008, C-005
+- id: REQ-012
+  title: Referee point-by-point score entry
+  type: functional
+  priority: must
+  description: The system shall let a logged-in admin acting as referee select a scheduled
+    match and enter the score point by point, with the ability to undo the last entry.
+  acceptance_criteria:
+  - id: REQ-012-AC1
+    text: Given a scheduled match, when an admin selects it as referee and enters
+      a point, then the match score is updated accordingly.
+  - id: REQ-012-AC2
+    text: Given a score entry has been made, when the referee undoes the last entry,
+      then the score returns to its state before that entry.
+  - id: REQ-012-AC3
+    text: Given a logged-in normal member, when the member attempts to enter a match
+      score, then access is denied.
+  source: Q-004
+- id: REQ-013
+  title: Tennis scoring rules
+  type: functional
+  priority: must
+  description: The system shall score tennis matches point by point with standard
+    points, games, sets, a 6-game set with 2-game lead, a tiebreak at 6-6, and best
+    of 3 sets.
+  acceptance_criteria:
+  - id: REQ-013-AC1
+    text: Given a tennis set reaches 6-6, when the next game starts, then it is played
+      as a tiebreak.
+  - id: REQ-013-AC2
+    text: Given a tennis set is at 6-5, when the leading side wins the next game,
+      then the set ends 7-5.
+  - id: REQ-013-AC3
+    text: Given a tennis match, when one side has won two sets, then the match is
+      decided as best of 3.
+  source: Q-004, Q-013
+- id: REQ-014
+  title: Badminton scoring rules
+  type: functional
+  priority: must
+  description: The system shall score badminton matches with rally points to 21, a
+    2-point lead required to win a game, a hard cap at 30, and best of 3 games.
+  acceptance_criteria:
+  - id: REQ-014-AC1
+    text: Given a badminton game is at 20-20, when one side reaches 22-20, then that
+      side wins the game.
+  - id: REQ-014-AC2
+    text: Given a badminton game is at 29-29, when one side scores the next point,
+      then that side wins the game 30-29.
+  - id: REQ-014-AC3
+    text: Given a badminton match, when one side has won two games, then the match
+      is decided as best of 3.
+  source: Q-004, Q-014
+- id: REQ-015
+  title: Automatic match finish and result correction
+  type: functional
+  priority: must
+  description: The system shall automatically finish a match when its scoring rules
+    decide it, and shall let an admin correct a finished result afterwards.
+  acceptance_criteria:
+  - id: REQ-015-AC1
+    text: Given a match in progress, when the scoring rules decide the match, then
+      the match is automatically marked finished.
+  - id: REQ-015-AC2
+    text: Given a finished match, when an admin corrects its result, then the corrected
+      result is stored and shown.
+  source: Q-015
+- id: REQ-016
+  title: Public live scoreboard with automatic updates
+  type: functional
+  priority: must
+  description: The system shall provide a browser live scoreboard that anyone can
+    view without logging in, updates on its own within 2 seconds of a score entry,
+    and keeps finished results visible.
+  acceptance_criteria:
+  - id: REQ-016-AC1
+    text: Given a visitor without a login, when the visitor opens the live scoreboard,
+      then a live match shows its current game score and points (tennis points 0/15/30/40/Ad)
+      and a finished match shows the full score with each finished tennis set and
+      each finished badminton game written as 'N:M' (e.g. '6:0', '7:5', '22:20') plus
+      the winning team's name.
+  - id: REQ-016-AC2
+    text: Given a referee enters a new point, when the scoreboard is open in a browser,
+      then the new score is visible within 2 seconds without a manual reload.
+  - id: REQ-016-AC3
+    text: Given a match has finished, when a visitor opens the scoreboard, then the
+      finished result remains visible showing each finished tennis set and each finished
+      badminton game as 'N:M' plus the winning team's name.
+  - id: REQ-016-AC4
+    text: Given any text supplied by the server, for example a team name, when it
+      is shown on any page including the public scoreboard, then it is shown as plain
+      text and is never interpreted as markup.
+  source: description, Q-005, Q-011, C-005
+- id: REQ-017
+  title: Yearly club fee configuration and payment status
+  type: functional
+  priority: must
+  description: The system shall let the board set one club-wide fee amount per year
+    and a fixed yearly due date of 31 March, store each member's fee as paid or open,
+    and let admins mark it paid manually.
+  acceptance_criteria:
+  - id: REQ-017-AC1
+    text: Given the board sets the club-wide fee amount for a year, when a member's
+      fee record for that year is shown, then it uses that amount.
+  - id: REQ-017-AC2
+    text: Given a member's fee has not been marked paid by 31 March of that year,
+      when the fee status is read, then it is open.
+  - id: REQ-017-AC3
+    text: Given an admin marks a member's fee as paid, when the fee status is read,
+      then it is paid.
+  source: Q-003, Q-007
+- id: REQ-018
+  title: Daily overdue-fee reminder job
+  type: functional
+  priority: must
+  description: The system shall run a daily background job that finds members whose
+    yearly fee is overdue and writes reminder messages for the board, containing member
+    name, amount and days overdue, without sending e-mail.
+  acceptance_criteria:
+  - id: REQ-018-AC1
+    text: Given a member whose fee is unpaid after the due date and for whom no reminder
+      exists yet for that overdue year, when the daily job runs, then a reminder message
+      for that member is written.
+  - id: REQ-018-AC2
+    text: Given reminder messages exist, when an admin opens the board's reminder
+      list, then each entry shows the member name, fee amount and number of days overdue.
+  - id: REQ-018-AC3
+    text: Given the daily job writes reminders, when it finishes, then no e-mail has
+      been sent to members.
+  source: description, Q-003
+- id: REQ-019
+  title: Data survives restart
+  type: non-functional
+  priority: must
+  description: The system shall persist all stored data so that members, teams, courts,
+    bookings, matches, scores, fees and reminders survive a restart of the system.
+  acceptance_criteria:
+  - id: REQ-019-AC1
+    text: Given stored members, teams, courts, bookings, matches, scores, fees and
+      reminders, when the system is restarted, then all of that data is still present
+      and unchanged.
+  source: description, Q-012
+- id: REQ-020
+  title: Daily backups
+  type: non-functional
+  priority: must
+  description: The system shall create one backup of its stored data every day; no
+    formal availability target applies beyond restart recovery.
+  acceptance_criteria:
+  - id: REQ-020-AC1
+    text: Given the system runs for a full day, when the day ends, then one daily
+      backup of the stored data exists.
+  - id: REQ-020-AC2
+    text: Given a daily backup exists, when the data is restored from it, then the
+      stored data is recovered.
+  source: Q-012
+- id: REQ-021
+  title: Capacity for club size and live viewers
+  type: non-functional
+  priority: must
+  description: The system shall handle up to 300 members, 15 teams, 8 courts, about
+    60 bookings per day, 5 simultaneous matches and 200 concurrent live-scoreboard
+    viewers.
+  acceptance_criteria:
+  - id: REQ-021-AC1
+    text: Given 300 members, 15 teams, 8 courts and about 60 bookings per day, when
+      the system operates at that load, then bookings and member/team administration
+      remain usable.
+  - id: REQ-021-AC2
+    text: Given 5 matches are being scored at the same time, when 200 viewers have
+      the live scoreboard open, then the scoreboard still updates within the 2-second
+      limit defined in REQ-016-AC2.
+  source: Q-005, Q-006
+- id: REQ-022
+  title: Service split with one web front end
+  type: non-functional
+  priority: must
+  description: The system shall be split into a members-and-teams service, a court-booking
+    service, a live-score service, a reminder job and one web front end.
+  acceptance_criteria:
+  - id: REQ-022-AC1
+    text: Given the deployed system, when its services are listed, then the members-and-teams
+      service, the court-booking service, the live-score service, the reminder job
+      and one web front end are present.
+  - id: REQ-022-AC2
+    text: Given a user interacts with the system, when the user opens the web interface,
+      then all member, booking and scoreboard functions are reachable through that
+      one web front end.
+  source: description
+- id: REQ-023
+  title: Admin-created member accounts with initial password
+  type: functional
+  priority: must
+  description: The system shall let an admin create a member account and set an initial
+    password for it.
+  acceptance_criteria:
+  - id: REQ-023-AC1
+    text: Given an admin, when the admin creates a member account and sets an initial
+      password, then the member can log in with the member's e-mail address and that
+      initial password.
+  - id: REQ-023-AC2
+    text: Given a member account exists, when no admin has created it, then no member
+      account is present in the system.
+  source: Q-017
+- id: REQ-024
+  title: Member password change after login
+  type: functional
+  priority: must
+  description: The system shall let a logged-in member change their own password.
+  acceptance_criteria:
+  - id: REQ-024-AC1
+    text: Given a logged-in member, when the member changes the password, then logging
+      in with the new password succeeds.
+  - id: REQ-024-AC2
+    text: Given a member has changed the password, when the member tries to log in
+      with the old password, then the login is refused.
+  source: Q-017
+- id: REQ-025
+  title: Overdue fee does not block booking
+  type: functional
+  priority: must
+  description: The system shall not restrict court booking for a member because of
+    an overdue yearly fee.
+  acceptance_criteria:
+  - id: REQ-025-AC1
+    text: Given a member whose yearly fee is overdue, when the member books a free
+      court slot within the booking rules, then the booking is accepted.
+  - id: REQ-025-AC2
+    text: Given a member whose yearly fee is overdue, when the member opens the booking
+      function, then it is available to the member.
+  source: Q-018
+- id: REQ-026
+  title: One reminder per member per overdue year
+  type: functional
+  priority: must
+  description: The system shall write at most one reminder message per member per
+    overdue year, and the daily job shall not write another reminder while the first
+    one still exists.
+  acceptance_criteria:
+  - id: REQ-026-AC1
+    text: Given a reminder for an overdue member already exists, when the daily job
+      runs again in the same overdue year, then no additional reminder for that member
+      is written.
+  - id: REQ-026-AC2
+    text: Given a member with an overdue fee and no existing reminder, when the daily
+      job runs, then exactly one reminder for that member is written.
+  source: Q-019
+- id: REQ-027
+  title: Deleting a member cancels future bookings
+  type: functional
+  priority: must
+  description: The system shall cancel all future bookings of a member when an admin
+    deletes that member.
+  acceptance_criteria:
+  - id: REQ-027-AC1
+    text: Given a member with future bookings, when an admin deletes the member, then
+      those bookings are cancelled and their court slots become bookable again.
+  - id: REQ-027-AC2
+    text: Given a member has been deleted, when the member list is shown, then the
+      deleted member no longer appears.
+  source: Q-020
+- id: REQ-028
+  title: Member views and cancels own bookings
+  type: functional
+  priority: must
+  description: The system shall show a logged-in member their own open bookings (court
+    name, start, end) and let them cancel each future booking from that list, backed
+    by a read-only endpoint that returns only the logged-in member's own open bookings.
+  acceptance_criteria:
+  - id: REQ-028-AC1
+    text: Given a logged-in member with open bookings, when the member opens 'My bookings',
+      then each entry shows court name, start and end.
+  - id: REQ-028-AC2
+    text: Given a future booking in that list, when the member presses Cancel, then
+      the booking is cancelled and no longer counts as open, as defined in REQ-009-AC1.
+  - id: REQ-028-AC3
+    text: Given the own-bookings endpoint, when a member calls it, then only that
+      member's own open bookings are returned.
+  source: C-005
+open_questions:
+- id: Q-001
+  question: How do members and admins log in, and how are the two roles told apart?
+  why: Access control is only testable once the login method and role source are known.
+  suggested_answers:
+  - Members log in with e-mail + password; admins are members with an 'admin' flag
+    set by the board.
+  - Members log in with username + password; there is a separate admin login.
+  - No login for members — booking by name only; admins log in with a password.
+  round: 1
+  status: answered
+  answer: Members log in with e-mail + password; admins are members with an 'admin'
+    flag set by the board.
+- id: Q-002
+  question: 'What are the booking rules: court opening hours, slot length, how many
+    open bookings a member may hold at once, how far ahead can they book, and may
+    they cancel?'
+  why: '"A few bookings at once" and "a time slot" are not testable numbers, and the
+    no-overlap rule depends on the slot grid.'
+  suggested_answers:
+  - Courts open 08:00–22:00, fixed 60-minute slots, max 3 open bookings per member,
+    up to 14 days ahead, cancellation allowed until the slot starts.
+  - Courts open 07:00–23:00, fixed 30-minute slots, max 2 open bookings per member,
+    up to 7 days ahead, no cancellation.
+  - Slots are chosen freely by start and end time; max 5 open bookings per member;
+    up to 30 days ahead; cancellation allowed.
+  round: 1
+  status: answered
+  answer: Courts open 08:00–22:00, fixed 60-minute slots, max 3 open bookings per
+    member, up to 14 days ahead, cancellation allowed until the slot starts.
+- id: Q-003
+  question: What exactly counts as an overdue fee, and what should the reminder message
+    contain and be seen by?
+  why: The daily job's correct behaviour depends on the due date, the fee amount and
+    whether reminders are only shown to the board or also delivered to the member.
+  suggested_answers:
+  - One yearly fee per member with a fixed due date (e.g. 31 March); fees unpaid after
+    that date are overdue; reminder lists member name, amount and days overdue; board
+    sees a list, nothing is e-mailed.
+  - Fees are entered per member with an individual due date; overdue = past due date
+    and not marked paid; reminder is also e-mailed to the member.
+  - Overdue = unpaid 30 days after the season start; reminder text is generated and
+    stored; board sees the list and can mark reminders as handled.
+  round: 1
+  status: answered
+  answer: One yearly fee per member with a fixed due date (e.g. 31 March); fees unpaid
+    after that date are overdue; reminder lists member name, amount and days overdue;
+    board sees a list, nothing is e-mailed.
+- id: Q-004
+  question: How does the referee enter a club match score, and which scoring format
+    applies?
+  why: Tennis and badminton use different scoring, and the live scoreboard must show
+    exactly what the referee enters.
+  suggested_answers:
+  - 'Referee is any logged-in admin who picks a scheduled match; tennis: points →
+    games → sets (best of 3); badminton: rally points to 21 (best of 3); the last
+    entry can be undone.'
+  - 'Two separate score forms: tennis (sets/games/points) and badminton (points to
+    21/15); no undo, mistakes are corrected by an admin.'
+  - Referee just increments points for one side; sets/games are computed automatically
+    per sport.
+  round: 1
+  status: answered
+  answer: 'Referee is any logged-in admin who picks a scheduled match; tennis: points
+    → games → sets (best of 3); badminton: rally points to 21 (best of 3); the last
+    entry can be undone.'
+- id: Q-005
+  question: What update delay is acceptable on the live scoreboard, and how many matches
+    and viewers must it handle at once?
+  why: A self-updating scoreboard needs a concrete refresh/push target and a load
+    figure to be verifiable.
+  suggested_answers:
+  - New score visible within 2 seconds; up to 5 simultaneous matches and about 200
+    concurrent viewers.
+  - Within 5 seconds; up to 10 matches and 100 viewers.
+  - Within 1 second; up to 20 matches and 500 viewers.
+  round: 1
+  status: answered
+  answer: New score visible within 2 seconds; up to 5 simultaneous matches and about
+    200 concurrent viewers.
+- id: Q-006
+  question: 'What are the rough sizes: how many members, teams and courts, and how
+    many bookings per day?'
+  why: Non-functional requirements such as response time, storage and backup need
+    concrete order-of-magnitude figures.
+  suggested_answers:
+  - About 300 members, 15 teams, 8 courts, around 60 bookings per day.
+  - About 1,000 members, 40 teams, 12 courts, around 200 bookings per day.
+  - Fewer than 100 members, 6 teams, 4 courts, around 20 bookings per day.
+  round: 1
+  status: answered
+  answer: About 300 members, 15 teams, 8 courts, around 60 bookings per day.
+- id: Q-007
+  question: How is the yearly fee amount set and how is a fee marked as paid?
+  why: The reminder job needs a reliable paid/open status and the board needs to correct
+    it.
+  suggested_answers:
+  - The board sets one club-wide fee amount per year and marks each member as paid
+    manually.
+  - The fee amount can differ per member category (e.g. adult, youth), and the board
+    marks payments.
+  - Payments are recorded outside the system; the board only toggles paid/open.
+  - The reminder is written every day until the fee is marked paid.
+  round: 2
+  status: answered
+  answer: The board sets one club-wide fee amount per year and marks each member as
+    paid manually.
+- id: Q-008
+  question: Who creates a scheduled club match and which data does it contain?
+  why: The referee must pick a scheduled match, and the live scoreboard needs a defined
+    match record.
+  suggested_answers:
+  - Admins create matches with date/time, sport, home team, away team and court.
+  - Team captains create matches for their own team; admins can correct them.
+  - A match only needs sport, two teams and a start time; the court is assigned later.
+  - Matches are visible to all members in a schedule before they start.
+  round: 2
+  status: answered
+  answer: Admins create matches with date/time, sport, home team, away team and court.
+- id: Q-009
+  question: What are the rules for assigning players to teams?
+  why: Members and teams are managed together, but it is unclear whether a member
+    can be in several teams.
+  suggested_answers:
+  - A member may belong to at most one team per sport.
+  - A member may belong to any number of teams.
+  - Only admins assign or remove players; team captains may propose changes.
+  - Each team has one captain who is also a member.
+  round: 2
+  status: answered
+  answer: A member may belong to at most one team per sport.
+- id: Q-010
+  question: Are courts dedicated to tennis or badminton, and can bookings be made
+    for more than the booking member?
+  why: Overlap and capacity rules depend on whether courts are sport-specific and
+    who a booking covers.
+  suggested_answers:
+  - Each court is permanently assigned to one sport; any member may book any court
+    of either sport.
+  - Courts can be used for either sport; only the time slot matters.
+  - A booking is for the member alone; no other players are recorded.
+  - Admins may also book a court for a team or club match.
+  round: 2
+  status: answered
+  answer: Each court is assigned to one sport (tennis or badminton), and any member
+    may book any court. A booking is for the member alone. Admins may also book a
+    court for a club match; those bookings follow the same no-overlap rule.
+- id: Q-011
+  question: Who may view the live scoreboard, and what happens to a score after the
+    match ends?
+  why: This decides access control and whether finished results must be stored and
+    shown.
+  suggested_answers:
+  - Anyone can view live scores without logging in; finished results remain visible.
+  - Only logged-in members can view; results remain visible.
+  - Anyone can view live scores, but finished matches disappear from the scoreboard.
+  - Only logged-in members can view; finished results are only visible to admins.
+  round: 2
+  status: answered
+  answer: Anyone can view live scores without logging in; finished results remain
+    visible.
+- id: Q-012
+  question: What concrete availability and backup requirements apply to the stored
+    data?
+  why: The developer requires survival across restarts, but recovery targets and opening-hour
+    availability need numbers.
+  suggested_answers:
+  - The system must be available 99% of the time between 08:00 and 22:00, with a daily
+    backup kept for 30 days.
+  - The system must be available 99.5% of the time at all hours, with daily backups
+    kept for 90 days.
+  - No formal availability target; only daily backups and recovery after restart are
+    required.
+  - The booking service must answer booking requests within 2 seconds under normal
+    load.
+  round: 2
+  status: answered
+  answer: No formal availability target; only daily backups and recovery after restart
+    are required.
+- id: Q-013
+  question: Which exact tennis scoring rules must the point-by-point entry follow?
+  why: Determines when a game, set and match end, and whether a tiebreak is needed.
+  suggested_answers:
+  - 'Standard: 6 games with 2-game lead, tiebreak at 6-6, best of 3 sets'
+  - Short sets to 4 games, tiebreak at 4-4
+  - Advantage sets without tiebreak
+  - Other (describe)
+  round: 3
+  status: answered
+  answer: 'Standard: 6 games with 2-game lead, tiebreak at 6-6, best of 3 sets'
+- id: Q-014
+  question: Which exact badminton scoring rules must the point-by-point entry follow?
+  why: Determines whether a side must lead by 2 points, whether there is a point cap,
+    and when a match ends.
+  suggested_answers:
+  - Rally to 21, win by 2, cap at 30
+  - First to 21 wins, no win-by-2
+  - Rally to 15, win by 2, cap at 21
+  - Other (describe)
+  round: 3
+  status: answered
+  answer: Rally to 21, win by 2, cap at 30
+- id: Q-015
+  question: How does a referee finish a match, and may a finished score be corrected
+    afterwards?
+  why: Defines match states and who may change scores after the live scoreboard stops
+    updating.
+  suggested_answers:
+  - Auto-finish when a side wins 2 sets; no edits after finish
+  - Referee confirms finish; admin can correct finished results
+  - Auto-finish; admin can correct finished results
+  - Other (describe)
+  round: 3
+  status: answered
+  answer: Auto-finish; admin can correct finished results
+- id: Q-016
+  question: Which member data must be stored beyond name, e-mail, password, admin
+    flag and fee status?
+  why: Determines the member record and the admin member-management interface.
+  suggested_answers:
+  - Only those fields
+  - Also address and phone number
+  - Also birth date
+  - Other (describe)
+  round: 3
+  status: answered
+  answer: Only those fields
+- id: Q-017
+  question: How are member accounts created and how does a member get an initial password?
+  why: Login and admin member management cannot be tested end to end without knowing
+    whether admins create accounts with passwords or members register themselves.
+  suggested_answers:
+  - Admins create the member and set an initial password.
+  - Members self-register and choose their own password.
+  - Admins create the member and the system sends an activation link.
+  round: 3
+  status: answered
+  answer: An admin creates the member account and sets an initial password, which
+    the member can change after logging in.
+- id: Q-018
+  question: May a member with an overdue yearly fee still book courts?
+  why: This is a booking rule that is not covered by the answers so far and changes
+    what the booking service must check.
+  suggested_answers:
+  - Yes, overdue fees do not block bookings.
+  - No, members with overdue fees cannot create new bookings.
+  - No, and existing future bookings are also cancelled.
+  round: 3
+  status: answered
+  answer: Yes, an overdue fee does not block booking.
+- id: Q-019
+  question: Should the daily reminder job create a new reminder every day for the
+    same overdue member, or only one reminder per member per overdue period?
+  why: This determines how the board's reminder list behaves and how the daily job
+    must avoid duplicates.
+  suggested_answers:
+  - One reminder per overdue member per year, updated daily with days overdue.
+  - A new reminder message each day the fee remains overdue.
+  - One reminder per member, and the board dismisses it manually.
+  round: 3
+  status: answered
+  answer: Only one reminder per member per overdue year; the job does not write a
+    second one while the first is still there.
+- id: Q-020
+  question: What should happen to a member's future bookings when the board deletes
+    that member?
+  why: Deletion is part of member management and affects court availability and existing
+    bookings.
+  suggested_answers:
+  - Future bookings are cancelled automatically.
+  - Deletion is refused while future bookings exist.
+  - Bookings remain but are marked as belonging to a deleted member.
+  round: 3
+  status: answered
+  answer: Deleting a member also cancels their future bookings.

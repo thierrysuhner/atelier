@@ -1,0 +1,912 @@
+{
+ "results": [
+  {
+   "fingerprint": "3994a74d8b7a10ddc2e3",
+   "time": "2026-12-08T10:27:26+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 96,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:96: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 112,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:112: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 120,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:120: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 126,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:126: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 134,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:134: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 136,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:136: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 137,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:137: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 182,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:182: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 191,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:191: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 196,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:196: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 198,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:198: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 200,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:200: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 212,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:212: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 213,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:213: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 254,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:254: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 255,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:255: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 262,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:262: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 292,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:292: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 311,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:311: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/database.py",
+     "line": 78,
+     "code": "reportReturnType",
+     "message": "Type \"Connection | None\" is not assignable to return type \"Connection\"",
+     "severity": "warning",
+     "text": "src/database.py:78: Type \"Connection | None\" is not assignable to return type \"Connection\" (pyright reportReturnType)",
+     "key": "src/database.py: reportReturnType Type \"Connection | None\" is not assignable to return type \"Connection\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/plan_service.py",
+     "line": 4,
+     "code": "F401",
+     "message": "`plan_repository.EntryNotFound` imported but unused",
+     "severity": "warning",
+     "text": "src/plan_service.py:4: `plan_repository.EntryNotFound` imported but unused (ruff F401)",
+     "key": "src/plan_service.py: F401 `plan_repository.EntryNotFound` imported but unused"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/shopping_list_service.py",
+     "line": 35,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\"",
+     "severity": "warning",
+     "text": "src/shopping_list_service.py:35: Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\" (pyright reportArgumentType)",
+     "key": "src/shopping_list_service.py: reportArgumentType Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\""
+    }
+   ],
+   "note": null
+  },
+  {
+   "fingerprint": "d737831edae8b7aba7ba",
+   "time": "2026-12-08T10:26:01+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 96,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:96: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 112,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:112: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 120,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:120: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 126,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:126: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 134,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:134: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 136,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:136: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 137,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:137: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 179,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:179: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 188,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:188: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 193,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:193: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 195,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:195: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 197,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:197: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 209,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:209: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 210,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:210: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 251,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:251: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 252,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:252: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 259,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:259: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 289,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:289: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 308,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:308: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/database.py",
+     "line": 78,
+     "code": "reportReturnType",
+     "message": "Type \"Connection | None\" is not assignable to return type \"Connection\"",
+     "severity": "warning",
+     "text": "src/database.py:78: Type \"Connection | None\" is not assignable to return type \"Connection\" (pyright reportReturnType)",
+     "key": "src/database.py: reportReturnType Type \"Connection | None\" is not assignable to return type \"Connection\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/plan_service.py",
+     "line": 4,
+     "code": "F401",
+     "message": "`plan_repository.EntryNotFound` imported but unused",
+     "severity": "warning",
+     "text": "src/plan_service.py:4: `plan_repository.EntryNotFound` imported but unused (ruff F401)",
+     "key": "src/plan_service.py: F401 `plan_repository.EntryNotFound` imported but unused"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/shopping_list_service.py",
+     "line": 35,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\"",
+     "severity": "warning",
+     "text": "src/shopping_list_service.py:35: Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\" (pyright reportArgumentType)",
+     "key": "src/shopping_list_service.py: reportArgumentType Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\""
+    }
+   ],
+   "note": null
+  },
+  {
+   "fingerprint": "a4508edd30e9320d888e",
+   "time": "2026-12-08T10:12:00+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 96,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:96: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 112,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:112: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 120,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:120: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 126,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:126: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 134,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:134: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 136,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:136: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 137,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:137: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 179,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:179: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 188,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:188: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 193,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:193: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 195,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:195: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 197,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:197: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 209,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:209: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 210,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:210: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 251,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:251: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 252,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:252: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 259,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:259: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 289,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:289: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 308,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:308: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/database.py",
+     "line": 78,
+     "code": "reportReturnType",
+     "message": "Type \"Connection | None\" is not assignable to return type \"Connection\"",
+     "severity": "warning",
+     "text": "src/database.py:78: Type \"Connection | None\" is not assignable to return type \"Connection\" (pyright reportReturnType)",
+     "key": "src/database.py: reportReturnType Type \"Connection | None\" is not assignable to return type \"Connection\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/plan_service.py",
+     "line": 4,
+     "code": "F401",
+     "message": "`plan_repository.EntryNotFound` imported but unused",
+     "severity": "warning",
+     "text": "src/plan_service.py:4: `plan_repository.EntryNotFound` imported but unused (ruff F401)",
+     "key": "src/plan_service.py: F401 `plan_repository.EntryNotFound` imported but unused"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/shopping_list_service.py",
+     "line": 35,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\"",
+     "severity": "warning",
+     "text": "src/shopping_list_service.py:35: Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\" (pyright reportArgumentType)",
+     "key": "src/shopping_list_service.py: reportArgumentType Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\""
+    }
+   ],
+   "note": null
+  },
+  {
+   "fingerprint": "ae5748b0ca2005864b30",
+   "time": "2026-12-08T10:07:50+00:00",
+   "findings": [
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 96,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:96: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 112,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:112: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 120,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:120: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 126,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:126: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 134,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:134: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 136,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:136: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 137,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:137: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 179,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:179: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 188,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:188: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 193,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:193: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 195,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:195: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 197,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:197: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 209,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:209: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 210,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:210: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 251,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:251: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/api_controller.py",
+     "line": 252,
+     "code": "reportReturnType",
+     "message": "Type \"Response\" is not assignable to return type \"JSONResponse\"",
+     "severity": "warning",
+     "text": "src/api_controller.py:252: Type \"Response\" is not assignable to return type \"JSONResponse\" (pyright reportReturnType)",
+     "key": "src/api_controller.py: reportReturnType Type \"Response\" is not assignable to return type \"JSONResponse\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 259,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:259: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 289,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:289: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "ruff",
+     "file": "src/api_controller.py",
+     "line": 308,
+     "code": "B904",
+     "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+     "severity": "warning",
+     "text": "src/api_controller.py:308: Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling (ruff B904)",
+     "key": "src/api_controller.py: B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/database.py",
+     "line": 78,
+     "code": "reportReturnType",
+     "message": "Type \"Connection | None\" is not assignable to return type \"Connection\"",
+     "severity": "warning",
+     "text": "src/database.py:78: Type \"Connection | None\" is not assignable to return type \"Connection\" (pyright reportReturnType)",
+     "key": "src/database.py: reportReturnType Type \"Connection | None\" is not assignable to return type \"Connection\""
+    },
+    {
+     "tool": "ruff",
+     "file": "src/plan_service.py",
+     "line": 4,
+     "code": "F401",
+     "message": "`plan_repository.EntryNotFound` imported but unused",
+     "severity": "warning",
+     "text": "src/plan_service.py:4: `plan_repository.EntryNotFound` imported but unused (ruff F401)",
+     "key": "src/plan_service.py: F401 `plan_repository.EntryNotFound` imported but unused"
+    },
+    {
+     "tool": "pyright",
+     "file": "src/shopping_list_service.py",
+     "line": 35,
+     "code": "reportArgumentType",
+     "message": "Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\"",
+     "severity": "warning",
+     "text": "src/shopping_list_service.py:35: Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\" (pyright reportArgumentType)",
+     "key": "src/shopping_list_service.py: reportArgumentType Argument of type \"int | None\" cannot be assigned to parameter \"recipe_id\" of type \"int\" in function \"find_by_id\""
+    }
+   ],
+   "note": null
+  }
+ ]
+}

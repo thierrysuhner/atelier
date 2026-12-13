@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme.css';
+
+/* Dark mode follows the .dark class on <html> (set by the theme switch). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    /* Long test names, paths and IDs wrap everywhere, not only in the chat (found in the
+       ski-app run, 2026-12-11: a test name ran out of its "Waiting for you" card). Text
+       that must stay on one line says so (whitespace-nowrap). break-word, not anywhere:
+       anywhere also makes every box's smallest width one letter, so table columns and
+       flex items next to a long text were squeezed to a letter a line (review of PR #16).
+       A box that has to shrink below its longest word says so ([overflow-wrap:anywhere]). */
+    overflow-wrap: break-word;
+  }
+}
+
+@layer components {
+  /* Large, thin grotesk titles: only the phase title, the columns stay at body size. */
+  .title {
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.6rem + 1.4vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  /* The view's title in the project's top bar: the same face, a size the bar can hold. */
+  .title-bar {
+    font-weight: 400;
+    font-size: clamp(1.75rem, 1.4rem + 0.8vw, 2.125rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  /* A glass chip: status, what the chat is about. */
+  .chip-glass {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs backdrop-blur-md;
+    background: var(--glass);
+    border-color: var(--glass-border);
+  }
+}
+
+/* Markdown in the chat and the requirements document. */
+@layer components {
+  /* Long words (paths, test IDs like test:tests/test_x.py::test_y) break instead of making
+     the chat scroll sideways; code blocks wrap, tables scroll on their own. */
+  .prose-chat {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .prose-chat pre {
+    white-space: pre-wrap;
+    overflow-x: auto;
+    max-width: 100%;
+    margin: 0.5em 0;
+    padding: 0.5em 0.75em;
+    border-radius: 0.5rem;
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  }
+  .prose-chat table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .prose-chat img {
+    max-width: 100%;
+  }
+  .prose-chat p + p,
+  .prose-doc p + p {
+    margin-top: 0.5em;
+  }
+  .prose-chat ul,
+  .prose-doc ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-chat ol,
+  .prose-doc ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .prose-chat code,
+  .prose-doc code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+  .prose-doc h1 {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin: 0.5rem 0 1rem;
+  }
+  .prose-doc h2 {
+    font-size: 1.15rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+  .prose-doc h3 {
+    font-weight: 500;
+    margin: 1rem 0 0.25rem;
+  }
+  .prose-doc table {
+    width: 100%;
+    font-size: 0.85em;
+  }
+  .prose-doc th,
+  .prose-doc td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+  }
+}
+
+/* A line opened from the trace view or an element list. */
+.monaco-marked-line {
+  background: color-mix(in oklab, var(--brand) 22%, transparent);
+}

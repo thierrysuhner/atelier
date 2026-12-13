@@ -1,0 +1,49 @@
+services:
+  application-server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    labels:
+      se-env.components: "Web Front End, Members and Teams Service, Court Booking Service, Live Score Service, Reminder Job, Backup Job, Database"
+      # Smoke check: the one web front end must answer at / with the app page.
+      se-env.smoke: "http:8000:/"
+    # Same check as a container healthcheck: GET / must answer 200 with the app page,
+    # so the deployment is healthy only when the front end answers at /.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import sys, urllib.request
+          try:
+              response = urllib.request.urlopen("http://127.0.0.1:8000/", timeout=5)
+              page = response.read()
+          except Exception as error:
+              print("smoke check failed:", error)
+              sys.exit(1)
+          if response.status != 200:
+              print("smoke check failed: status", response.status)
+              sys.exit(1)
+          if b"<html" not in page.lower():
+              print("smoke check failed: / did not return the app page")
+              sys.exit(1)
+          print("smoke check ok: GET / answered 200 with the app page")
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    ports:
+      # Only the port on this machine is configurable; the program keeps port 8000.
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      # First admin member created on a fresh install (only when no members exist).
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me-please}
+    volumes:
+      - club-data:/app/data
+      - club-backups:/app/backups
+
+volumes:
+  club-data:
+  club-backups:

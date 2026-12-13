@@ -1,0 +1,84 @@
+{
+ "saved_at": "2026-11-23T21:21:01+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Architect"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "Also trace_links for class:Loan maybe. Do it to cite use cases.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1795468860-Yeb3Mm4nrN4Wf9QnQsBO",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "arguments": "{\"element\": \"class:Loan\"}",
+    "call_id": "call_18acb073994c408a9e86ba28",
+    "name": "trace_links",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1795468860-Yeb3Mm4nrN4Wf9QnQsBO"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 6133,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 59,
+   "output_tokens_details": {
+    "reasoning_tokens": 18
+   },
+   "total_tokens": 6192,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 59,
+   "prompt_tokens": 6133,
+   "total_tokens": 6192,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 18,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.00108214,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00108214,
+    "upstream_inference_prompt_cost": 0.00104261,
+    "upstream_inference_completions_cost": 3.953e-05
+   }
+  }
+ }
+}

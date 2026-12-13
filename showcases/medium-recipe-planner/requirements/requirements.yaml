@@ -1,0 +1,537 @@
+project: medium-recipe-planner
+initial_description: A web app for planning meals at home. We save our recipes with
+  their ingredients and steps, plan which recipe we cook on which day of the week,
+  and get a shopping list that adds up the ingredients of the planned week. The recipes
+  and plans should be kept when the app is restarted.
+requirements:
+- id: REQ-001
+  title: Store recipes with ingredients and steps
+  type: functional
+  priority: must
+  description: The system shall let a household member create a recipe consisting
+    of a title, a number of servings, a list of ingredients (name, amount, unit) and
+    an ordered list of preparation steps.
+  acceptance_criteria:
+  - id: REQ-001-AC1
+    text: Given the recipe form, When the user saves a recipe with a title, 4 servings,
+      5 ingredients and 3 steps, Then the recipe appears in the recipe list with exactly
+      those ingredients and steps.
+  - id: REQ-001-AC2
+    text: Given a saved recipe, When the user opens its detail view, Then every ingredient
+      is shown with its name, amount and unit, and the steps are shown in the order
+      they were entered.
+  - id: REQ-001-AC3
+    text: Given a saved recipe, When the app is restarted and the recipe is opened
+      again, Then title, servings, ingredients and steps are unchanged.
+  source: description, Q-003
+- id: REQ-002
+  title: Edit an existing recipe
+  type: functional
+  priority: must
+  description: The system shall let a household member change the title, servings,
+    ingredients and steps of an existing recipe.
+  acceptance_criteria:
+  - id: REQ-002-AC1
+    text: Given an existing recipe with 4 servings, When the user changes the servings
+      to 6 and saves, Then the recipe list and the recipe detail view show 6 servings.
+  - id: REQ-002-AC2
+    text: Given an existing recipe, When the user adds an ingredient, removes a step
+      and saves, Then reopening the recipe shows the changed ingredient list and step
+      list.
+  - id: REQ-002-AC3
+    text: Given an edited recipe, When the app is restarted, Then the recipe still
+      shows the edited values.
+  source: Q-010
+- id: REQ-003
+  title: Delete a recipe, blocked while it is planned
+  type: functional
+  priority: must
+  description: The system shall allow deleting a recipe only when no meal-plan entry
+    uses it, and shall refuse the deletion with a message otherwise.
+  acceptance_criteria:
+  - id: REQ-003-AC1
+    text: Given a recipe that is not used in any week's plan, When the user deletes
+      it, Then it no longer appears in the recipe list.
+  - id: REQ-003-AC2
+    text: Given a recipe that is planned in any week, When the user tries to delete
+      it, Then the deletion is refused and a message states that the recipe is still
+      used in a plan.
+  - id: REQ-003-AC3
+    text: Given a recipe whose plan entries have all been removed, When the user deletes
+      it, Then the deletion succeeds.
+  source: Q-010
+- id: REQ-004
+  title: Weekly meal plan with breakfast, lunch and dinner
+  type: functional
+  priority: must
+  description: The system shall provide a plan for each week that shows seven days,
+    each with a breakfast, a lunch and a dinner slot, and shall let the user assign
+    a recipe to a slot.
+  acceptance_criteria:
+  - id: REQ-004-AC1
+    text: Given a week view, When it is displayed, Then it shows 7 days, each with
+      exactly the slots breakfast, lunch and dinner.
+  - id: REQ-004-AC2
+    text: Given an empty dinner slot, When the user assigns the recipe "Pasta" to
+      it, Then that slot displays "Pasta".
+  - id: REQ-004-AC3
+    text: Given a week with several filled slots, When the app is restarted, Then
+      all plan entries are still in their original day and slot.
+  source: Q-002
+- id: REQ-005
+  title: Navigate to any week
+  type: functional
+  priority: must
+  description: The system shall let the user move the plan view forward and backward
+    week by week to reach any week.
+  acceptance_criteria:
+  - id: REQ-005-AC1
+    text: Given the plan of the current week, When the user navigates forward one
+      week, Then the plan of the following week is shown.
+  - id: REQ-005-AC2
+    text: Given the plan of any week, When the user navigates backward one week, Then
+      the plan of the preceding week is shown.
+  - id: REQ-005-AC3
+    text: Given a week far in the past or future that has no entries, When the user
+      navigates to it, Then the empty plan for that week is shown and recipes can
+      be assigned to it.
+  source: Q-005
+- id: REQ-006
+  title: Scale portions per plan entry
+  type: functional
+  priority: must
+  description: The system shall store a servings number on each plan entry and scale
+    the recipe's ingredient amounts to that number for the shopping list, without
+    changing the recipe itself.
+  acceptance_criteria:
+  - id: REQ-006-AC1
+    text: Given a recipe with 4 servings containing 200 g of rice, When it is planned
+      with 6 servings, Then the shopping list contains 300 g of rice for that week.
+  - id: REQ-006-AC2
+    text: Given a plan entry with 6 servings, When the user changes it to 2 servings,
+      Then the shopping list amounts for that recipe change accordingly.
+  - id: REQ-006-AC3
+    text: Given a recipe planned with the same servings number that the recipe stores,
+      When the shopping list is generated, Then its amounts equal the recipe's amounts.
+  - id: REQ-006-AC4
+    text: Given a recipe planned with a different servings number, When the recipe
+      is opened in the recipe list, Then the recipe's own stored amounts are unchanged.
+  source: Q-003
+- id: REQ-007
+  title: Weekly shopping list aggregates ingredients
+  type: functional
+  priority: must
+  description: The system shall build a shopping list for a week that sums the scaled
+    ingredient amounts of all planned recipes, matching ingredient names and unit
+    texts case-insensitively after trimming whitespace and summing only amounts whose
+    units match on that comparison.
+  acceptance_criteria:
+  - id: REQ-007-AC1
+    text: Given a week with two planned recipes that both contain the ingredient "  Flour
+      " in grams with 200 g and 300 g, When the shopping list is opened, Then it shows
+      a single line for flour with 500 g.
+  - id: REQ-007-AC2
+    text: Given a week where the same ingredient appears once in grams and once in
+      cups, When the shopping list is opened, Then it shows two separate lines, one
+      per unit, each with its own summed amount.
+  - id: REQ-007-AC3
+    text: Given a week with three recipes planned, When the shopping list is opened,
+      Then it contains exactly the aggregated ingredients of those three recipes.
+  - id: REQ-007-AC4
+    text: Given a week with no planned recipes, When the shopping list is opened,
+      Then it contains no aggregated ingredient lines.
+  - id: REQ-007-AC5
+    text: Given one recipe with 200 "g" of flour and another with 300 " G " of flour,
+      When the shopping list of a week containing both is opened, Then a single line
+      shows 500 for that ingredient.
+  - id: REQ-007-AC6
+    text: Given one recipe with the unit "g" and another with the unit "grams" for
+      the same ingredient, When the shopping list is opened, Then two separate lines
+      are shown.
+  source: description, Q-007, Q-008, Q-016
+- id: REQ-008
+  title: Manually added shopping list items per week
+  type: functional
+  priority: must
+  description: The system shall let the user add extra items to a specific week's
+    shopping list, keep them for that week regardless of plan changes, and remove
+    them only when the user deletes them by hand.
+  acceptance_criteria:
+  - id: REQ-008-AC1
+    text: Given the shopping list of a week, When the user adds the item "Paper towels",
+      Then the item appears on that week's list and on no other week's list.
+  - id: REQ-008-AC2
+    text: Given a manual item on a week's list, When the user adds, changes or removes
+      planned recipes of that week, Then the manual item is still on the list.
+  - id: REQ-008-AC3
+    text: Given a manual item, When the user deletes it by hand and the app is restarted,
+      Then it is still absent from the list.
+  source: Q-004, Q-009
+- id: REQ-009
+  title: Data survives an app restart
+  type: non-functional
+  priority: must
+  description: The system shall store recipes, plan entries and manual shopping-list
+    items in persistent storage so that 100% of them are still present after the app
+    is restarted.
+  acceptance_criteria:
+  - id: REQ-009-AC1
+    text: Given 100 recipes, 3 planned weeks and 10 manual shopping-list items, When
+      the app is stopped and started again, Then all 100 recipes, all plan entries
+      and all 10 manual items are present and unchanged.
+  - id: REQ-009-AC2
+    text: Given data created in the app, When the server process is restarted without
+      warning, Then no saved recipe or plan entry is lost.
+  source: description
+- id: REQ-010
+  title: No login, one shared household
+  type: non-functional
+  priority: must
+  description: The system shall require no login and shall show every visitor the
+    same single shared set of recipes, plans and shopping lists for the household.
+  acceptance_criteria:
+  - id: REQ-010-AC1
+    text: Given a user opening any page of the app, When the page loads, Then no login,
+      account creation or password prompt appears.
+  - id: REQ-010-AC2
+    text: Given a recipe created in one browser session, When a second browser session
+      opens the recipe list, Then the same recipe is listed.
+  source: Q-001
+- id: REQ-011
+  title: Page loads under one second
+  type: non-functional
+  priority: must
+  description: The system shall render every page within 1 second with up to 100 stored
+    recipes and up to 2 concurrent users.
+  acceptance_criteria:
+  - id: REQ-011-AC1
+    text: Given 100 stored recipes, When a user opens the recipe list, Then the page
+      is fully rendered within 1 second.
+  - id: REQ-011-AC2
+    text: Given a week with all 21 meal slots filled, When a user opens that week's
+      shopping list, Then it is fully rendered within 1 second.
+  - id: REQ-011-AC3
+    text: Given 2 users loading pages at the same time, When both request the week
+      plan, Then each response is rendered within 1 second.
+  source: Q-006
+- id: REQ-012
+  title: Usable through a web browser
+  type: non-functional
+  priority: must
+  description: The system shall be a web application whose recipe, plan and shopping-list
+    features are usable through a standard web browser without installing additional
+    client software.
+  acceptance_criteria:
+  - id: REQ-012-AC1
+    text: Given a standard web browser, When the user opens the app's URL, Then the
+      week plan, recipe list and shopping list are reachable without installing extra
+      software.
+  - id: REQ-012-AC2
+    text: Given the app open in a browser, When the user creates a recipe, plans it
+      and opens the shopping list, Then all three steps are completed through web
+      pages only.
+  source: description
+- id: REQ-013
+  title: Week starts on Monday
+  type: functional
+  priority: must
+  description: The system shall treat every week as running from Monday to Sunday,
+    both in the meal plan and in the shopping list for that week.
+  acceptance_criteria:
+  - id: REQ-013-AC1
+    text: Given the week view, When it is displayed, Then the days are ordered Monday,
+      Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+  - id: REQ-013-AC2
+    text: Given a recipe assigned to a Sunday slot, When the user navigates one week
+      forward and then one week backward, Then that recipe is shown again in the Sunday
+      slot of the original week and never in the Monday slot of the next week.
+  - id: REQ-013-AC3
+    text: Given recipes planned on the Monday through the Sunday of a week, When that
+      week's shopping list is opened, Then exactly those recipes' ingredients are
+      included, and no recipe planned on the neighbouring Sunday or Monday is included.
+  source: Q-011
+- id: REQ-014
+  title: Ingredient units are free text
+  type: functional
+  priority: must
+  description: The system shall accept any text the user types as the unit of an ingredient,
+    without restricting it to a fixed list of units.
+  acceptance_criteria:
+  - id: REQ-014-AC1
+    text: Given the ingredient form, When the user enters the amount 2 and the unit
+      "handful" and saves the recipe, Then the ingredient is stored and displayed
+      with the unit "handful".
+  - id: REQ-014-AC2
+    text: Given a saved ingredient with the unit "g", When the user edits the unit
+      to "grams" and saves, Then the recipe shows the unit "grams" and the app accepted
+      the change without offering only predefined units.
+  source: Q-012
+- id: REQ-015
+  title: Scaled amounts rounded to at most two decimals
+  type: functional
+  priority: must
+  description: The system shall round every scaled ingredient amount on the shopping
+    list to at most 2 decimal places.
+  acceptance_criteria:
+  - id: REQ-015-AC1
+    text: Given a recipe with 3 servings containing 200 g of rice, When it is planned
+      with 2 servings and the week's shopping list is opened, Then the rice line shows
+      133.33 g.
+  - id: REQ-015-AC2
+    text: Given a recipe with 4 servings containing 200 g of rice, When it is planned
+      with 6 servings, Then the shopping list shows 300 g with no decimal places.
+  - id: REQ-015-AC3
+    text: Given any week's shopping list with scaled amounts, When it is displayed,
+      Then no amount on the list shows more than 2 decimal places.
+  source: Q-013
+- id: REQ-016
+  title: One recipe per meal slot
+  type: functional
+  priority: must
+  description: The system shall hold at most one recipe in each meal slot of the plan,
+    so that a slot never contains a combination of recipes, and shall replace the
+    existing recipe when a different recipe is assigned to an already filled slot.
+  acceptance_criteria:
+  - id: REQ-016-AC1
+    text: Given a week plan with all 21 slots filled, When the week is displayed,
+      Then each slot shows exactly one recipe.
+  - id: REQ-016-AC2
+    text: Given a dinner slot holding the recipe "Pasta", When the plan is saved and
+      reopened, Then that slot holds only "Pasta" and no second recipe.
+  - id: REQ-016-AC3
+    text: Given a week in which each slot holds one recipe, When the shopping list
+      is opened, Then it contains the ingredients of exactly 21 plan entries at most,
+      one per slot.
+  - id: REQ-016-AC4
+    text: Given a dinner slot holding the recipe "Pasta", When the user assigns the
+      recipe "Soup" to that slot, Then the slot shows only "Soup".
+  - id: REQ-016-AC5
+    text: Given a dinner slot where "Pasta" was replaced by "Soup", When that week's
+      shopping list is opened, Then it contains Soup's ingredients and none of Pasta's
+      ingredients.
+  source: Q-014, Q-017
+- id: REQ-017
+  title: No ticking off on the shopping list
+  type: functional
+  priority: must
+  description: The system shall provide no way to tick off, check or mark shopping-list
+    items as bought, and each list item's own contents shall not be editable; adding
+    and deleting manual items per REQ-008 remains possible.
+  acceptance_criteria:
+  - id: REQ-017-AC1
+    text: Given a week's shopping list with aggregated and manual items, When it is
+      displayed, Then no item shows a checkbox, strike-through control or other tick
+      control.
+  - id: REQ-017-AC2
+    text: Given a shopping list item, When the user clicks or taps the item, Then
+      its state does not change, no item is marked as bought and no data is stored.
+  - id: REQ-017-AC3
+    text: Given a week's shopping list, When the user adds a manual item and deletes
+      another manual item, Then both changes succeed and are shown on the list, while
+      no item is marked as bought.
+  source: Q-015
+open_questions:
+- id: Q-001
+  question: Who uses the app and do they need accounts?
+  why: Determines whether we need login, per-user data separation, or a single shared
+    household dataset.
+  suggested_answers:
+  - Single shared household, no login
+  - Multiple users with accounts and login
+  - Multiple users, all sharing one household data set
+  - Family members with different permissions (view/edit)
+  round: 1
+  status: answered
+  answer: Single shared household, no login
+- id: Q-002
+  question: How detailed is a day's plan — one recipe per day or several meal slots?
+  why: Defines the data model for a plan entry and how the shopping list aggregates.
+  suggested_answers:
+  - One recipe per day
+  - Breakfast, lunch, dinner per day
+  - Any number of free-text meal slots per day
+  round: 1
+  status: answered
+  answer: Breakfast, lunch, dinner per day
+- id: Q-003
+  question: Do recipes have a number of servings, and should portions be scalable?
+  why: Ingredient quantities in the shopping list depend on servings and scaling.
+  suggested_answers:
+  - No servings, fixed quantities
+  - Servings stored, plan uses one default
+  - Servings stored and scalable per plan entry
+  round: 1
+  status: answered
+  answer: Servings stored and scalable per plan entry
+- id: Q-004
+  question: What must the shopping list do beyond adding up ingredients?
+  why: Extra features like manual items, ticking off, or unit conversion change scope
+    noticeably.
+  suggested_answers:
+  - Just aggregate quantities per ingredient
+  - Aggregate plus manual extra items
+  - Aggregate, manual items, and checkboxes to tick off while shopping
+  - Aggregate with automatic unit conversion (g/kg, ml/l)
+  round: 1
+  status: answered
+  answer: Aggregate plus manual extra items
+- id: Q-005
+  question: Which week(s) can be planned?
+  why: Decides whether one current week is enough or planning multiple weeks is needed.
+  suggested_answers:
+  - Only the current week (Mon–Sun)
+  - Any week, navigation forward/backward
+  - Any number of weeks, each with its own shopping list
+  round: 1
+  status: answered
+  answer: Any week, navigation forward/backward
+- id: Q-006
+  question: How large is the expected usage, and with what response times?
+  why: Gives concrete non-functional numbers for capacity and performance.
+  suggested_answers:
+  - ~100 recipes, 1–2 users, page loads under 1 s
+  - ~1000 recipes, up to 10 users, loads under 2 s
+  - Unlimited household scale, no fixed numbers
+  round: 1
+  status: answered
+  answer: ~100 recipes, 1–2 users, page loads under 1 s
+- id: Q-007
+  question: How are ingredient quantities and units recorded, and how should the shopping
+    list combine different units of the same ingredient?
+  why: Adding 500 g and 1 kg of the same ingredient requires a rule; without it the
+    list cannot be computed or tested.
+  suggested_answers:
+  - Each ingredient has amount + unit; same-unit amounts are summed, different units
+    are listed on separate lines
+  - Units are normalized (g/kg, ml/l) before summing, everything else listed separately
+  - Free-text quantity per ingredient, no unit conversion, plain concatenation
+  - No units at all, just counts/number of items
+  round: 2
+  status: answered
+  answer: Each ingredient has amount + unit; same-unit amounts are summed, different
+    units are listed on separate lines
+- id: Q-008
+  question: How does the app know that two ingredients in different recipes are the
+    same item?
+  why: Aggregation depends on matching ingredients; this decides the data model and
+    whether a master ingredient list is needed.
+  suggested_answers:
+  - Ingredient names are picked from one shared ingredient list
+  - Free-text names, matched case-insensitively after trimming
+  - Free-text names, no matching — one line per recipe
+  - Master list plus the option to type a new free-text name
+  round: 2
+  status: answered
+  answer: Free-text names, matched case-insensitively after trimming
+- id: Q-009
+  question: Are manually added shopping-list items tied to one planned week, and do
+    they survive when the week's plan changes?
+  why: Defines whether manual items are stored per week and how they behave when the
+    plan is edited.
+  suggested_answers:
+  - Stored per week, kept when the plan changes, deleted after the week is over
+  - Stored per week and must be removed by hand
+  - Not stored — they are only valid for the current view
+  - Stored per week with a checkbox to mark as already bought
+  round: 2
+  status: answered
+  answer: Stored per week and must be removed by hand
+- id: Q-010
+  question: Besides creating recipes, must recipes be editable and deletable, and
+    what should happen to plans that already use a deleted recipe?
+  why: Recipe maintenance and deletion behaviour are not described yet but affect
+    stored data and the weekly plan.
+  suggested_answers:
+  - Edit and delete allowed; deleting a recipe also clears its plan entries
+  - Edit and delete allowed; deleting is blocked while the recipe is in a plan
+  - Only edit, no delete
+  - Create only — recipes are never changed
+  round: 2
+  status: answered
+  answer: Edit and delete allowed; deleting is blocked while the recipe is in a plan
+- id: Q-011
+  question: Which day does a week start on in the plan and shopping list?
+  why: The week view needs a fixed column order and the week's boundaries decide which
+    plan entries land in which shopping list.
+  suggested_answers:
+  - Monday
+  - Sunday
+  - Configurable in the app
+  round: 2
+  status: answered
+  answer: The week starts on Monday.
+- id: Q-012
+  question: Are units free text or picked from a fixed list (e.g. g, kg, ml, l, piece,
+    tsp, tbsp)?
+  why: It decides whether the shopping list can rely on the same unit being spelled
+    identically, or must cope with "gram" vs "g".
+  suggested_answers:
+  - Fixed list chosen from a dropdown
+  - Free text typed by the user
+  - Fixed list plus an option to type a custom unit
+  round: 2
+  status: answered
+  answer: Units are free text.
+- id: Q-013
+  question: How should a scaled amount be rounded when it is not a whole number, e.g.
+    1.5 pieces or 66.67 g?
+  why: Portion scaling produces fractions and the shopping list must show a concrete
+    number.
+  suggested_answers:
+  - One decimal place
+  - Round up to the next whole number
+  - Show fractions such as 1 1/2
+  - Show the exact calculated value
+  round: 2
+  status: answered
+  answer: Scaled amounts are rounded to at most 2 decimals.
+- id: Q-014
+  question: Can one meal slot hold more than one recipe (e.g. a main and a side for
+    dinner)?
+  why: This changes the plan data model and how many recipes feed into one shopping
+    list.
+  suggested_answers:
+  - Exactly one recipe per slot
+  - Several recipes per slot
+  round: 2
+  status: answered
+  answer: One recipe per meal slot.
+- id: Q-015
+  question: Should shopping-list items be tickable while shopping, and is the tick
+    kept?
+  why: It adds a per-item state that has to be stored and reset or kept between visits.
+  suggested_answers:
+  - No ticking, the list is read-only
+  - Tickable, tick kept until the item is removed
+  - Tickable, ticks reset when the list is reopened
+  round: 2
+  status: answered
+  answer: No ticking off; the shopping list is only for reading.
+- id: Q-016
+  question: With free-text units, how should two unit texts be compared when deciding
+    whether amounts can be summed on one shopping-list line?
+  why: REQ-007 sums only amounts with the same unit; with free text, "g", "G" and
+    " g " are different strings but may be meant as the same unit.
+  suggested_answers:
+  - Compare units exactly as typed (after trimming whitespace only); different spelling
+    means a separate line.
+  - Compare units case-insensitively after trimming, like ingredient names.
+  - Compare after trimming and lowercasing, and also treat common spellings (g/gram/grams)
+    as equal.
+  round: 2
+  status: answered
+  answer: Unit texts are compared case-insensitively after trimming, like ingredient
+    names.
+- id: Q-017
+  question: What should happen when the user assigns a recipe to a meal slot that
+    already holds a different recipe?
+  why: Q-014 allows only one recipe per slot, but it is undecided whether a new assignment
+    replaces the existing recipe or is refused.
+  suggested_answers:
+  - The new recipe replaces the old one after a confirmation prompt.
+  - The new recipe replaces the old one without any prompt.
+  - The assignment is refused with a message until the slot is cleared first.
+  round: 2
+  status: answered
+  answer: Assigning a recipe to an already filled slot replaces the old recipe in
+    that slot.

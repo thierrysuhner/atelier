@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<!-- Implements: UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07, UC-08, UC-09, UC-10, UC-11, UC-12, UC-13, UC-14, REQ-022-AC2, REQ-016-AC4 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tennis and Badminton Club</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem 2rem; background: #f6f7f9; color: #222; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.1rem; margin-top: 0; }
+    h3 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    section { background: #fff; border: 1px solid #d8dce2; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+    label { display: inline-block; min-width: 8rem; }
+    input, select { margin: 0.15rem 0; }
+    button { margin: 0.15rem 0.3rem 0.15rem 0; padding: 0.3rem 0.8rem; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid #e6e9ee; text-align: left; padding: 0.25rem 0.5rem; }
+    .hint { color: #667; font-size: 0.85rem; }
+    .error { color: #b00020; font-weight: 600; }
+    .ok { color: #0a6b28; font-weight: 600; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<h1>Tennis and Badminton Club</h1>
+<p id="whoami" class="hint">Not logged in (visitor)</p>
+<p id="error" class="error"></p>
+<p id="ok" class="ok"></p>
+
+<!-- ------------------------------------------- (a) login / password block -->
+<section id="loginSection">
+  <h2>Log in</h2>
+  <form id="loginForm">
+    <div><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" required></div>
+    <div><label for="loginPassword">Password</label><input id="loginPassword" type="password" required></div>
+    <button type="submit">Log in</button>
+  </form>
+</section>
+
+<section id="passwordSection" class="hidden">
+  <h2>Change my password</h2>
+  <form id="passwordForm">
+    <div><label for="newPassword">New password</label><input id="newPassword" type="password" required></div>
+    <button type="submit">Change password</button>
+  </form>
+</section>
+
+<!-- ---------------------------------------------- (f) book a court -->
+<section id="bookingSection">
+  <h2>Book a court</h2>
+  <p class="hint">A slot is 60 minutes, between 08:00 and 22:00 (last start 21:00), at most 14 days ahead.</p>
+  <form id="bookingForm">
+    <div><label for="bookingCourtId">Court</label>
+      <select id="bookingCourtId" required></select></div>
+    <div><label for="bookingStart">Start</label><input id="bookingStart" type="datetime-local" required></div>
+    <button type="submit">Book</button>
+  </form>
+</section>
+
+<!-- ---------------------------------------------- (g) my bookings -->
+<section id="myBookingsSection" class="hidden">
+  <h2>My bookings</h2>
+  <p class="hint">Only your own open bookings are shown. A booking can be cancelled until its slot starts.</p>
+  <button id="refreshMyBookings" type="button">Reload my bookings</button>
+  <table><thead><tr><th>Court</th><th>Start</th><th>End</th><th></th></tr></thead>
+    <tbody id="myBookingRows"></tbody></table>
+</section>
+
+<!-- ------------------------------------ (i) public live scoreboard -->
+<section id="scoreboardSection">
+  <h2>Live scoreboard <span class="hint">(refreshes every second)</span></h2>
+  <h3>Live</h3>
+  <table><thead><tr><th>Home team</th><th>Away team</th><th>Sport</th><th>Score</th><th>Status</th></tr></thead>
+    <tbody id="liveRows"></tbody></table>
+  <h3>Finished</h3>
+  <table><thead><tr><th>Home team</th><th>Away team</th><th>Sport</th><th>Sets / games</th><th>Winner</th></tr></thead>
+    <tbody id="finishedRows"></tbody></table>
+</section>
+
+<!-- -------------------------------------------------------- admin parts -->
+<div id="adminParts" class="hidden">
+
+  <!-- (b) members, mark fee paid -->
+  <section id="membersSection">
+    <h2>Members (admin)</h2>
+    <button id="refreshMembers" type="button">Reload list</button>
+    <div><label for="feePaidYear">Fee year</label><input id="feePaidYear" type="number" min="2000" max="2100"></div>
+    <table><thead><tr><th>Name</th><th>E-mail</th><th>Admin</th><th>Fee status</th><th></th></tr></thead>
+      <tbody id="memberRows"></tbody></table>
+    <h3>Create a member</h3>
+    <form id="createMemberForm">
+      <div><label for="memberName">Name</label><input id="memberName" required></div>
+      <div><label for="memberEmail">E-mail</label><input id="memberEmail" type="email" required></div>
+      <div><label for="memberPassword">Initial password</label><input id="memberPassword" type="password" required></div>
+      <div><label for="memberAdmin">Admin</label><input id="memberAdmin" type="checkbox"></div>
+      <button type="submit">Create member</button>
+    </form>
+  </section>
+
+  <!-- (c) teams -->
+  <section id="teamSection">
+    <h2>Teams (admin)</h2>
+    <button id="refreshTeams" type="button">Reload teams</button>
+    <table><thead><tr><th>Name</th><th>Sport</th><th>Players</th></tr></thead>
+      <tbody id="teamRows"></tbody></table>
+    <h3>Create or edit a team</h3>
+    <form id="teamForm">
+      <div><label for="teamName">Team name</label><input id="teamName" required></div>
+      <div><label for="teamSport">Sport</label>
+        <select id="teamSport"><option value="tennis">tennis</option><option value="badminton">badminton</option></select></div>
+      <div><label for="teamPlayerIds">Players</label>
+        <select id="teamPlayerIds" multiple size="6"></select></div>
+      <button type="submit">Save team</button>
+    </form>
+  </section>
+
+  <!-- (d) courts -->
+  <section id="courtSection">
+    <h2>Courts (admin)</h2>
+    <table><thead><tr><th>Name</th><th>Sport</th></tr></thead>
+      <tbody id="courtRows"></tbody></table>
+    <h3>Create or edit a court</h3>
+    <form id="courtForm">
+      <div><label for="courtName">Court name</label><input id="courtName" required></div>
+      <div><label for="courtSport">Sport</label>
+        <select id="courtSport"><option value="tennis">tennis</option><option value="badminton">badminton</option></select></div>
+      <button type="submit">Save court</button>
+    </form>
+  </section>
+
+  <!-- (e) club matches and scoring -->
+  <section id="matchSection">
+    <h2>Club matches (admin / referee)</h2>
+    <h3>Schedule a match</h3>
+    <form id="matchForm">
+      <div><label for="matchDateTime">Date and time</label><input id="matchDateTime" type="datetime-local" required></div>
+      <div><label for="matchSport">Sport</label>
+        <select id="matchSport"><option value="tennis">tennis</option><option value="badminton">badminton</option></select></div>
+      <div><label for="matchHomeTeamId">Home team</label><select id="matchHomeTeamId" required></select></div>
+      <div><label for="matchAwayTeamId">Away team</label><select id="matchAwayTeamId" required></select></div>
+      <div><label for="matchCourtId">Court</label><select id="matchCourtId" required></select></div>
+      <button type="submit">Schedule match</button>
+    </form>
+    <h3>Match list</h3>
+    <button id="refreshMatches" type="button">Reload matches</button>
+    <table><thead><tr>
+      <th>Home</th><th>Away</th><th>Date and time</th><th>Sport</th><th>Status</th><th>Court</th><th>Scoring</th>
+    </tr></thead>
+      <tbody id="matchRows"></tbody></table>
+  </section>
+
+  <!-- fees and reminders -->
+  <section id="feeSection">
+    <h2>Yearly fee (admin)</h2>
+    <form id="feeScheduleForm">
+      <div><label for="feeYear">Year</label><input id="feeYear" type="number" required></div>
+      <div><label for="feeAmount">Amount</label><input id="feeAmount" type="number" step="0.01" min="0" required></div>
+      <button type="submit">Set club-wide fee</button>
+    </form>
+  </section>
+
+  <section id="reminderSection">
+    <h2>Overdue-fee reminders (board)</h2>
+    <button id="refreshReminders" type="button">Reload reminders</button>
+    <table><thead><tr><th>Member</th><th>Year</th><th>Amount</th><th>Days overdue</th></tr></thead>
+      <tbody id="reminderRows"></tbody></table>
+  </section>
+
+  <!-- (h) backups -->
+  <section id="backupSection">
+    <h2>Backups (admin)</h2>
+    <p class="hint">The system writes one backup of all stored data per day. Restoring recovers the stored data from a backup.</p>
+    <form id="backupForm">
+      <div><label for="backupPath">Backup path</label><input id="backupPath" placeholder="backups/backup-YYYY-MM-DD.zip" required></div>
+      <button type="submit">Restore stored data</button>
+    </form>
+  </section>
+</div>
+
+<script>
+// The logged-in session of this browser only; every request carries its own cookie.
+// The page render supplies the session of this request.
+let session = (window.__bootstrap && window.__bootstrap.session) ? window.__bootstrap.session : null;
+
+const $ = (id) => document.getElementById(id);
+
+function currentYear() {
+  return new Date().getFullYear();
+}
+
+function showError(message) {
+  $("error").textContent = message || "";
+  $("ok").textContent = "";
+}
+
+function showOk(message) {
+  $("ok").textContent = message || "";
+  $("error").textContent = "";
+}
+
+// Every value that comes from the server is put into the page as text, never as markup.
+function el(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) {
+    node.textContent = String(text);
+  }
+  return node;
+}
+
+function cell(text) {
+  return el("td", text);
+}
+
+function row(cells) {
+  const tr = el("tr");
+  cells.forEach((value) => tr.appendChild(value instanceof Node ? value : cell(value)));
+  return tr;
+}
+
+function emptyRow(colspan, message) {
+  const tr = el("tr");
+  const td = cell(message);
+  td.colSpan = colspan;
+  td.className = "hint";
+  tr.appendChild(td);
+  return tr;
+}
+
+function clearBody(body) {
+  while (body.firstChild) {
+    body.removeChild(body.firstChild);
+  }
+}
+
+function button(label, handler) {
+  const node = el("button", label);
+  node.type = "button";
+  node.addEventListener("click", handler);
+  return node;
+}
+
+async function api(method, path, body) {
+  const options = { method: method, headers: {}, credentials: "same-origin" };
+  if (body !== undefined) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch(path, options);
+  const text = await response.text();
+  let data = null;
+  if (text) {
+    try { data = JSON.parse(text); } catch (e) { data = text; }
+  }
+  if (!response.ok) {
+    const message = data && data.error ? data.error : "request failed (" + response.status + ")";
+    throw new Error(message);
+  }
+  return data;
+}
+
+// ------------------------------------------------------------ score formatting
+const TENNIS_POINTS = ["0", "15", "30", "40"];
+
+function asPair(value) {
+  if (Array.isArray(value) && value.length >= 2) {
+    return [Number(value[0]) || 0, Number(value[1]) || 0];
+  }
+  if (value && typeof value === "object") {
+    return [Number(value.HOME) || 0, Number(value.AWAY) || 0];
+  }
+  return [0, 0];
+}
+
+function asPairs(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value
+    .filter((entry) => Array.isArray(entry) && entry.length >= 2)
+    .map((entry) => [Number(entry[0]) || 0, Number(entry[1]) || 0]);
+}
+
+function tennisPoint(value, other) {
+  if (value >= 4) {
+    return value > other ? "Ad" : "40";
+  }
+  return TENNIS_POINTS[Math.max(value, 0)];
+}
+
+// Renders one scoreboard entry: 'h:a' per finished set/game, the current game and
+// tennis points of a live match, and the full score plus winner of a finished match.
+function formatScore(score) {
+  score = score || {};
+  const parts = [];
+  asPairs(score.finishedSets).concat(asPairs(score.finishedGames)).forEach((pair) => {
+    parts.push(pair[0] + ":" + pair[1]);
+  });
+  if (score.status === "FINISHED") {
+    const winner = score.winnerTeamName || score.winnerSide || "";
+    if (winner) {
+      parts.push("winner " + winner);
+    }
+    return parts.join(" ");
+  }
+  const points = asPair(score.points);
+  if (score.sport === "badminton") {
+    parts.push("points " + points[0] + ":" + points[1]);
+  } else {
+    const games = asPair(score.games);
+    parts.push("games " + games[0] + ":" + games[1]);
+    if (games[0] >= 6 && games[1] >= 6) {
+      // a tiebreak counts its points 1, 2, 3, ... (REQ-013), not 15/30/40
+      parts.push("tiebreak " + points[0] + ":" + points[1]);
+    } else {
+      parts.push("points " + tennisPoint(points[0], points[1]) + ":" + tennisPoint(points[1], points[0]));
+    }
+  }
+  return parts.join(" ");
+}
+
+// ---------------------------------------------------------------------- session
+function applySession() {
+  const admin = !!(session && session.adminFlag);
+  $("whoami").textContent = session
+    ? "Logged in as " + (session.name || session.memberId) + (admin ? " (admin)" : " (member)")
+    : "Not logged in (visitor)";
+  $("loginSection").classList.toggle("hidden", !!session);
+  $("passwordSection").classList.toggle("hidden", !session);
+  $("myBookingsSection").classList.toggle("hidden", !session);
+  $("adminParts").classList.toggle("hidden", !admin);
+  loadCourts();
+  if (session) {
+    loadMyBookings();
+  }
+  if (admin) {
+    loadMembers();
+    loadTeams();
+    loadMatches();
+    loadReminders();
+  }
+}
+
+$("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    session = await api("POST", "/login", {
+      email: $("loginEmail").value,
+      password: $("loginPassword").value,
+    });
+    // Reloading re-renders the page for the new session, so My bookings is filled too.
+    window.location.reload();
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+$("passwordForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await api("POST", "/password", { newPassword: $("newPassword").value });
+    showOk("Password changed");
+    $("newPassword").value = "";
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+// ------------------------------------------------------------ lists and pickers
+function fillSelect(select, entries, valueKey, labelBuilder, placeholder) {
+  const previous = select.value;
+  clearBody(select);
+  if (placeholder) {
+    const option = el("option", placeholder);
+    option.value = "";
+    select.appendChild(option);
+  }
+  entries.forEach((entry) => {
+    const option = el("option", labelBuilder(entry));
+    option.value = entry[valueKey];
+    select.appendChild(option);
+  });
+  if (previous && entries.some((entry) => String(entry[valueKey]) === previous)) {
+    select.value = previous;
+  }
+}
+
+async function loadCourts() {
+  try {
+    const courts = await api("GET", "/api/courts");
+    const label = (court) => court.name + " (" + court.sport + ")";
+    fillSelect($("bookingCourtId"), courts, "courtId", label, courts.length ? null : "no court yet");
+    fillSelect($("matchCourtId"), courts, "courtId", label, "choose a court");
+    const rows = $("courtRows");
+    if (!rows) {
+      return;
+    }
+    clearBody(rows);
+    if (!courts.length) {
+      rows.appendChild(emptyRow(2, "no court yet"));
+      return;
+    }
+    courts.forEach((court) => rows.appendChild(row([court.name, court.sport])));
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+async function loadTeams() {
+  try {
+    const teams = await api("GET", "/api/teams");
+    const label = (team) => team.name + " (" + team.sport + ")";
+    fillSelect($("matchHomeTeamId"), teams, "teamId", label, "choose a team");
+    fillSelect($("matchAwayTeamId"), teams, "teamId", label, "choose a team");
+    const rows = $("teamRows");
+    if (!rows) {
+      return;
+    }
+    clearBody(rows);
+    if (!teams.length) {
+      rows.appendChild(emptyRow(3, "no team yet"));
+      return;
+    }
+    teams.forEach((team) => {
+      const players = (team.playerNames || []).join(", ");
+      rows.appendChild(row([team.name, team.sport, players]));
+    });
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+// The player picker of the team form is filled from the admin member list:
+// only the names are shown, the hidden option value stays the member id.
+function fillPlayerPicker(members) {
+  const select = $("teamPlayerIds");
+  clearBody(select);
+  members.forEach((member) => {
+    const option = el("option", member.name);
+    option.value = member.id;
+    select.appendChild(option);
+  });
+}
+
+// ------------------------------------------------------------------- booking
+$("bookingForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const booking = await api("POST", "/bookings", {
+      courtId: $("bookingCourtId").value,
+      start: $("bookingStart").value,
+    });
+    showOk("Booked " + booking.start + " to " + booking.end);
+    loadMyBookings();
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+$("refreshMyBookings").addEventListener("click", loadMyBookings);
+
+// The logged-in member's own open bookings: the page render supplies them for the
+// session of this request, and GET /api/bookings/mine reloads them (REQ-028).
+let myBookings = (window.__bootstrap && window.__bootstrap.myBookings) ? window.__bootstrap.myBookings : [];
+
+async function cancelBooking(bookingId) {
+  try {
+    await api("POST", "/bookings/" + encodeURIComponent(bookingId) + "/cancel");
+    showOk("Booking cancelled");
+    loadMyBookings();
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+function renderMyBookings() {
+  const rows = $("myBookingRows");
+  clearBody(rows);
+  if (!session) {
+    rows.appendChild(emptyRow(4, "not logged in"));
+    return;
+  }
+  if (!myBookings.length) {
+    rows.appendChild(emptyRow(4, "no open booking"));
+    return;
+  }
+  myBookings.forEach((booking) => {
+    const actions = el("td");
+    const started = booking.start && new Date(booking.start) <= new Date();
+    if (started) {
+      actions.textContent = "slot has started";
+    } else {
+      actions.appendChild(button("Cancel", () => cancelBooking(booking.bookingId)));
+    }
+    rows.appendChild(row([booking.courtName, booking.start, booking.end, actions]));
+  });
+}
+
+async function loadMyBookings() {
+  if (session) {
+    try {
+      myBookings = await api("GET", "/api/bookings/mine");
+    } catch (error) {
+      showError(error.message);
+    }
+  }
+  renderMyBookings();
+}
+
+// ----------------------------------------------------------- admin members
+$("refreshMembers").addEventListener("click", loadMembers);
+
+async function setAdminFlag(memberId, adminFlag) {
+  try {
+    await api("POST", "/members/" + encodeURIComponent(memberId) + "/admin", { adminFlag: adminFlag });
+    showOk(adminFlag ? "Member is now admin" : "Admin flag cleared");
+    loadMembers();
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+async function markFeePaid(memberId, memberName) {
+  try {
+    const year = Number($("feePaidYear").value) || currentYear();
+    await api("POST", "/fees/" + encodeURIComponent(memberId) + "/" + year + "/paid");
+    showOk("Fee for " + year + " marked paid for " + memberName);
+    loadMembers();
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+async function deleteMember(memberId) {
+  try {
+    await api("POST", "/members/" + encodeURIComponent(memberId) + "/delete");
+    showOk("Member deleted");
+    loadMembers();
+    loadReminders();
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+async function loadMembers() {
+  try {
+    const members = await api("GET", "/members");
+    const rows = $("memberRows");
+    clearBody(rows);
+    members.forEach((member) => {
+      const actions = el("td");
+      actions.appendChild(button(member.adminFlag ? "Clear admin" : "Make admin",
+        () => setAdminFlag(member.id, !member.adminFlag)));
+      actions.appendChild(button("Mark fee paid", () => markFeePaid(member.id, member.name)));
+      actions.appendChild(button("Delete", () => deleteMember(member.id)));
+      rows.appendChild(row([
+        member.name,
+        member.email,
+        member.adminFlag ? "yes" : "no",
+        member.feeStatus,
+        actions,
+      ]));
+    });
+    fillPlayerPicker(members);
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+$("createMemberForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await api("POST", "/members", {
+      name: $("memberName").value,
+      email: $("memberEmail").value,
+      initialPassword: $("memberPassword").value,
+      adminFlag: $("memberAdmin").checked,
+    });
+    showOk("Member created");
+    $("createMemberForm").reset();
+    loadMembers();
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+// ------------------------------------------------------ teams and courts forms
+$("refreshTeams").addEventListener("click", loadTeams);
+
+$("teamForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const playerIds = Array.from($("teamPlayerIds").selectedOptions).map((option) => option.value);
+    const team = await api("POST", "/teams", {
+      name: $("teamName").value,
+      sport: $("teamSport").value,
+      playerIds: playerIds,
+    });
+    showOk("Team saved (" + team.name + ", " + team.sport + ")");
+    $("teamForm").reset();
+    loadTeams();
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+$("courtForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const court = await api("POST", "/courts", {
+      name: $("courtName").value,
+      sport: $("courtSport").value,
+    });
+    showOk("Court saved (" + court.name + ", " + court.sport + ")");
+    $("courtForm").reset();
+    loadCourts();
+    loadMatches();
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+// ------------------------------------------------------------ club matches
+$("refreshMatches").addEventListener("click", loadMatches);
+
+$("matchForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const match = await api("POST", "/matches", {
+      dateTime: $("matchDateTime").value,
+      sport: $("matchSport").value,
+      homeTeamId: $("matchHomeTeamId").value,
+      awayTeamId: $("matchAwayTeamId").value,
+      courtId: $("matchCourtId").value,
+    });
+    showOk("Match scheduled");
+    $("matchForm").reset();
+    loadMatches();
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+async function scoreAction(matchId, path, body, confirmation) {
+  try {
+    await api("POST", "/matches/" + encodeURIComponent(matchId) + path, body);
+    if (confirmation) {
+      showOk(confirmation);
+    }
+    loadMatches();
+    pollScoreboard();
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+function correctResult(matchId) {
+  const winner = window.prompt("Winner side: HOME or AWAY", "HOME");
+  if (winner === null) {
+    return;
+  }
+  scoreAction(matchId, "/result", { correctedResult: { winnerSide: winner.trim().toUpperCase() } },
+    "Result corrected");
+}
+
+async function loadMatches() {
+  try {
+    const matches = await api("GET", "/api/matches");
+    const rows = $("matchRows");
+    clearBody(rows);
+    if (!matches.length) {
+      rows.appendChild(emptyRow(7, "no match scheduled"));
+      return;
+    }
+    matches.forEach((match) => {
+      const actions = el("td");
+      actions.appendChild(button("Start", () => scoreAction(match.matchId, "/start")));
+      actions.appendChild(button("Point side A",
+        () => scoreAction(match.matchId, "/points", { side: "HOME" })));
+      actions.appendChild(button("Point side B",
+        () => scoreAction(match.matchId, "/points", { side: "AWAY" })));
+      actions.appendChild(button("Undo last point", () => scoreAction(match.matchId, "/undo")));
+      actions.appendChild(button("Correct result", () => correctResult(match.matchId)));
+      rows.appendChild(row([
+        match.homeTeamName || "-",
+        match.awayTeamName || "-",
+        match.dateTime || "",
+        match.sport,
+        match.status,
+        match.courtName || "-",
+        actions,
+      ]));
+    });
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+// ------------------------------------------------------------------- fees
+$("feeScheduleForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const schedule = await api("POST", "/fees/schedule", {
+      year: Number($("feeYear").value),
+      amount: $("feeAmount").value,
+    });
+    showOk("Fee for " + schedule.year + " set to " + schedule.amount);
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+$("refreshReminders").addEventListener("click", loadReminders);
+
+async function loadReminders() {
+  try {
+    const reminders = await api("GET", "/reminders");
+    const rows = $("reminderRows");
+    clearBody(rows);
+    if (!reminders.length) {
+      rows.appendChild(emptyRow(4, "no reminder written"));
+      return;
+    }
+    reminders.forEach((reminder) => {
+      rows.appendChild(row([reminder.memberName, reminder.year, reminder.amount, reminder.daysOverdue]));
+    });
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+// ----------------------------------------------------------------- backup
+$("backupForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const result = await api("POST", "/backup/restore", { backupPath: $("backupPath").value });
+    showOk(result.restored ? "Stored data restored" : "The backup could not be restored");
+    loadMembers();
+    loadTeams();
+    loadCourts();
+    loadMatches();
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+// ---------------------------------------------------------- scoreboard
+let lastScoreboard = { live: [], finished: [] };
+
+function renderScoreboard(view) {
+  view = view || { live: [], finished: [] };
+  const live = view.live || [];
+  const finished = view.finished || [];
+
+  const liveRows = $("liveRows");
+  clearBody(liveRows);
+  if (!live.length) {
+    liveRows.appendChild(emptyRow(5, "no match in progress"));
+  }
+  live.forEach((score) => {
+    liveRows.appendChild(row([
+      score.homeTeamName || "-",
+      score.awayTeamName || "-",
+      score.sport,
+      formatScore(score),
+      score.status,
+    ]));
+  });
+
+  const finishedRows = $("finishedRows");
+  clearBody(finishedRows);
+  if (!finished.length) {
+    finishedRows.appendChild(emptyRow(5, "no finished result"));
+  }
+  finished.forEach((score) => {
+    finishedRows.appendChild(row([
+      score.homeTeamName || "-",
+      score.awayTeamName || "-",
+      score.sport,
+      formatScore(score),
+      score.winnerTeamName || score.winnerSide || "-",
+    ]));
+  });
+}
+
+async function pollScoreboard() {
+  try {
+    lastScoreboard = await api("GET", "/api/scoreboard");
+  } catch (error) {
+    // a failed poll keeps the last shown score and retries on the next tick
+  }
+  renderScoreboard(lastScoreboard);
+}
+
+$("feePaidYear").value = currentYear();
+renderScoreboard(lastScoreboard);
+applySession();
+setInterval(pollScoreboard, (window.__bootstrap && window.__bootstrap.pollIntervalMs) || 1000);
+pollScoreboard();
+</script>
+</body>
+</html>

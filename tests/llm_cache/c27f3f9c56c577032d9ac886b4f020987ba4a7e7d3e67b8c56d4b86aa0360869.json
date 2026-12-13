@@ -1,0 +1,88 @@
+{
+ "saved_at": "2026-12-10T17:11:37+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Requirements Analyst"
+ },
+ "response": {
+  "output": [
+   {
+    "id": "__fake_id__",
+    "summary": [],
+    "type": "reasoning",
+    "content": [
+     {
+      "text": "The developer wants a to-do app. Very vague. Ask 3-6 questions about users, main tasks, data stored, interface, persistence, non-functional.\n\nLet me craft questions with suggested answers.",
+      "type": "reasoning_text"
+     }
+    ],
+    "encrypted_content": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922693-ALvwXFutxO4JpjgpVzP4",
+     "_chat_completions_reasoning_field": "reasoning"
+    }
+   },
+   {
+    "id": "__fake_id__",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\n  \"message\": \"A to-do app could mean many things. Before I write requirements, I need to pin down who uses it, what it does, and what it stores.\",\n  \"questions\": [\n    {\n      \"id\": \"Q-NEW-1\",\n      \"question\": \"Who uses the app, and do they share lists?\",\n      \"why\": \"Determines whether we need user accounts, login, and sharing.\",\n      \"suggested_answers\": [\n        \"A single person on their own device, no accounts or login.\",\n        \"Multiple people, each with their own account, and their lists are private.\",\n        \"Multiple people who can share lists with each other (e.g. a household or team).\",\n        \"Anyone can use it anonymously, but lists can be shared via a link.\"\n      ],\n      \"several\": false\n    },\n    {\n      \"id\": \"Q-NEW-2\",\n      \"question\": \"Which things must a user be able to do with a to-do item?\",\n      \"why\": \"These become the core features of the app.\",\n      \"suggested_answers\": [\n        \"Create a task with a title and mark it as done.\",\n        \"Edit a task's title and delete tasks.\",\n        \"Set a due date and/or priority on a task.\",\n        \"Organise tasks into multiple lists or projects.\",\n        \"Add notes or a description to a task.\"\n      ],\n      \"several\": true\n    },\n    {\n      \"id\": \"Q-NEW-3\",\n      \"question\": \"What should the app show about completed and pending tasks?\",\n      \"why\": \"Determines filtering, sorting and whether completed items are kept.\",\n      \"suggested_answers\": [\n        \"One simple list; completed tasks disappear when done.\",\n        \"One list where completed tasks stay visible, marked as done.\",\n        \"Separate views for pending and completed tasks.\",\n        \"Sort by due date or priority, with completed tasks hidden by default.\"\n      ],\n      \"several\": false\n    },\n    {\n      \"id\": \"Q-NEW-4\",\n      \"question\": \"How is the app used — what kind of interface?\",\n      \"why\": \"Decides what we build and how it is tested.\",\n      \"suggested_answers\": [\n        \"A web page used in a browser.\",\n        \"A command-line tool in a terminal.\",\n        \"A mobile app on a phone.\",\n        \"A desktop application.\"\n      ],\n      \"several\": false\n    },\n    {\n      \"id\": \"Q-NEW-5\",\n      \"question\": \"Must the tasks be kept after the app is closed and reopened?\",\n      \"why\": \"Tells us whether we need persistent storage and of what kind.\",\n      \"suggested_answers\": [\n        \"Yes, tasks must be saved and still be there after restarting.\",\n        \"No, tasks only need to live while the app is running.\",\n        \"Yes, saved on the user's device only.\",\n        \"Yes, saved on a server so they are available from any device.\"\n      ],\n      \"several\": false\n    },\n    {\n      \"id\": \"Q-NEW-6\",\n      \"question\": \"What scale and performance must the app handle?\",\n      \"why\": \"Sets concrete non-functional targets.\",\n      \"suggested_answers\": [\n        \"One user with up to a few hundred tasks; pages respond within 1 second.\",\n        \"Up to 100 concurrent users; requests complete within 2 seconds.\",\n        \"Up to 10,000 users; requests complete within 2 seconds.\",\n        \"Small personal use; no performance target needed beyond the app feeling responsive.\"\n      ],\n      \"several\": false\n    }\n  ],\n  \"draft\": null,\n  \"answered_questions\": []\n}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922693-ALvwXFutxO4JpjgpVzP4"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 957,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 840,
+   "output_tokens_details": {
+    "reasoning_tokens": 41
+   },
+   "total_tokens": 1797,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 840,
+   "prompt_tokens": 957,
+   "total_tokens": 1797,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 41,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost": 0.00029985,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.00029985,
+    "upstream_inference_prompt_cost": 4.785e-05,
+    "upstream_inference_completions_cost": 0.000252
+   }
+  }
+ }
+}

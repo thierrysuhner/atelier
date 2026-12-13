@@ -1,0 +1,27 @@
+@startuml
+title ACT-02: Enter a match score point by point (UC-10)
+start
+:Admin selects a scheduled match and acts as referee;
+:The live score state for the match sport is created and the match is in progress (REQ-012-AC1, REQ-016-AC1);
+while (the match is not decided?) is (yes)
+  :Referee enters a point for one side;
+  :Pick the scorer of the match sport (tennis or badminton);
+  :Apply the scoring rules to points, games and sets, each won set/game is appended as a [home, away] pair;
+  if (the scoring rules decide the match?) then (yes)
+    :Mark the score finished and propagate the finished state to the match (REQ-015-AC1);
+    :Publish the result so the scoreboard shows it within the poll interval (REQ-016-AC2);
+  else (no)
+    :Save the new score state and the history entry;
+  endif
+  if (the referee undoes the last entry?) then (yes)
+    :Restore the score state, including the finished sets/games, before that entry (REQ-012-AC2);
+    :Propagate IN_PROGRESS to the match when the undo reopens a finished match;
+  else (no)
+    :Continue with the next point;
+  endif
+endwhile (no)
+if (an admin corrects a finished result?) then (yes)
+  :Store and show the corrected result and render a short confirmation (REQ-015-AC2);
+endif
+stop
+@enduml

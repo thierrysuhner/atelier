@@ -1,0 +1,66 @@
+{
+ "saved_at": "2026-12-10T17:14:30+00:00",
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent": "Architect"
+ },
+ "response": {
+  "output": [
+   {
+    "arguments": "{\"puml\": \"@startuml\\ntitle Classes\\nhide empty members\\nskinparam packageStyle folder\\npackage \\\"web\\\" as pkg_web {\\n  class \\\"TaskController\\\" as TaskController {\\n    +service: TaskService\\n    +index(): str\\n    +add_task(title: str): Response\\n    +mark_done(task_id: int): Response\\n    +reopen(task_id: int): Response\\n    +edit_title(task_id: int, title: str): Response\\n  }\\n}\\npackage \\\"core\\\" as pkg_core {\\n  class \\\"Task\\\" as Task {\\n    +id: int\\n    +title: str\\n    +done: bool\\n    +created_at: datetime\\n  }\\n  class \\\"TaskService\\\" as TaskService {\\n    +repository: TaskRepository\\n    +add_task(title: str): Task\\n    +mark_done(task_id: int): Task\\n    +reopen(task_id: int): Task\\n    +edit_title(task_id: int, title: str): Task\\n    +get_page_data(): PageData\\n  }\\n}\\npackage \\\"storage\\\" as pkg_storage {\\n  class \\\"TaskRepository\\\" as TaskRepository {\\n    +db_path: str\\n    +list_tasks(): List[Task]\\n    +insert(title: str, created_at: datetime): Task\\n    +find_by_id(task_id: int): Task\\n    +update(task: Task): None\\n  }\\n}\\nTaskService ..> TaskRepository : reads and writes tasks\\nTaskService ..> Task : creates and returns\\nTaskRepository ..> Task : maps rows to tasks\\nTaskController ..> TaskService : calls\\n@enduml\"}",
+    "call_id": "chatcmpl-tool-a6b275578e00ca5a",
+    "name": "validate",
+    "type": "function_call",
+    "id": "__fake_id__",
+    "async_": null,
+    "caller": null,
+    "namespace": null,
+    "status": null,
+    "provider_data": {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "response_id": "gen-1796922867-1dUq0BcubCbB1h4EsRES"
+    }
+   }
+  ],
+  "usage": {
+   "requests": 1,
+   "input_tokens": 13003,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 12544,
+    "cache_write_tokens_details": null
+   },
+   "output_tokens": 383,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 13386,
+   "request_usage_entries": []
+  },
+  "response_id": null,
+  "request_id": null,
+  "raw_usage": {
+   "completion_tokens": 383,
+   "prompt_tokens": 13003,
+   "total_tokens": 13386,
+   "completion_tokens_details": {
+    "audio_tokens": 0,
+    "reasoning_tokens": 0,
+    "image_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 12544,
+    "video_tokens": 0
+   },
+   "cost": 0.000186957,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000186957,
+    "upstream_inference_prompt_cost": 7.2057e-05,
+    "upstream_inference_completions_cost": 0.0001149
+   }
+  }
+ }
+}

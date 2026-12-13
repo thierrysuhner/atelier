@@ -1,0 +1,18 @@
+# Copy this file to ".env" next to deploy/ (i.e. at the project root) or export
+# the variables in your shell before running ./run.sh.
+# Every value below is a safe, non-secret example.
+
+# Host port on this machine only. The container always serves on its own fixed
+# port 8000; this only changes the published port.
+# Default: 8000
+PORT=8000
+
+# Interface the Node.js server binds to inside the container. Keep 0.0.0.0 so
+# the port published by Docker reaches it.
+# Default: 0.0.0.0
+HOST=0.0.0.0
+
+# Folder inside the container used for persisted data. It is a named Docker
+# volume (game-data), owned by the unprivileged "node" user.
+# Default: /data
+DATA_DIR=/data

@@ -1,0 +1,457 @@
+{
+ "ok": true,
+ "steps": [
+  {
+   "step": "Deployment check",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "Build and start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "GET http://application-server:8000/",
+   "ok": true,
+   "detail": "answered 200"
+  },
+  {
+   "step": "Every endpoint of the API contract answers (39 of 39 called)",
+   "ok": true,
+   "detail": "",
+   "endpoints": [
+    {
+     "id": "API-69",
+     "route": "GET /",
+     "ok": true,
+     "detail": "answered 200",
+     "forms": [
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      }
+     ]
+    },
+    {
+     "id": "API-34",
+     "route": "GET /login",
+     "ok": true,
+     "detail": "answered 200",
+     "forms": [
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      }
+     ]
+    },
+    {
+     "id": "API-36",
+     "route": "GET /password",
+     "ok": true,
+     "detail": "answered 200",
+     "forms": [
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      }
+     ]
+    },
+    {
+     "id": "API-38",
+     "route": "GET /members",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-39",
+     "route": "GET /members/new",
+     "ok": true,
+     "detail": "answered 401"
+    },
+    {
+     "id": "API-41",
+     "route": "GET /members/{memberId}/edit",
+     "ok": true,
+     "detail": "answered 401"
+    },
+    {
+     "id": "API-45",
+     "route": "GET /teams/new",
+     "ok": true,
+     "detail": "answered 401"
+    },
+    {
+     "id": "API-47",
+     "route": "GET /courts/new",
+     "ok": true,
+     "detail": "answered 401"
+    },
+    {
+     "id": "API-70",
+     "route": "GET /api/courts",
+     "ok": true,
+     "detail": "answered 200"
+    },
+    {
+     "id": "API-71",
+     "route": "GET /api/teams",
+     "ok": true,
+     "detail": "answered 200"
+    },
+    {
+     "id": "API-72",
+     "route": "GET /api/matches",
+     "ok": true,
+     "detail": "answered 200"
+    },
+    {
+     "id": "API-49",
+     "route": "GET /bookings/new",
+     "ok": true,
+     "detail": "answered 200"
+    },
+    {
+     "id": "API-52",
+     "route": "GET /matches/new",
+     "ok": true,
+     "detail": "answered 401"
+    },
+    {
+     "id": "API-54",
+     "route": "GET /matches/{matchId}/booking",
+     "ok": true,
+     "detail": "answered 200"
+    },
+    {
+     "id": "API-60",
+     "route": "GET /scoreboard",
+     "ok": true,
+     "detail": "answered 200",
+     "forms": [
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      },
+      {
+       "action": "",
+       "method": "GET",
+       "fields": []
+      }
+     ]
+    },
+    {
+     "id": "API-61",
+     "route": "GET /api/scoreboard",
+     "ok": true,
+     "detail": "answered 200"
+    },
+    {
+     "id": "API-62",
+     "route": "GET /fees/schedule",
+     "ok": true,
+     "detail": "answered 401"
+    },
+    {
+     "id": "API-64",
+     "route": "GET /fees/{memberId}/{year}",
+     "ok": true,
+     "detail": "answered 404"
+    },
+    {
+     "id": "API-66",
+     "route": "GET /reminders",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-67",
+     "route": "GET /backup",
+     "ok": true,
+     "detail": "answered 401"
+    },
+    {
+     "id": "API-35",
+     "route": "POST /login",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-37",
+     "route": "POST /password",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-40",
+     "route": "POST /members",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-42",
+     "route": "POST /members/{memberId}",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-43",
+     "route": "POST /members/{memberId}/admin",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-44",
+     "route": "POST /members/{memberId}/delete",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-46",
+     "route": "POST /teams",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-48",
+     "route": "POST /courts",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-50",
+     "route": "POST /bookings",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-51",
+     "route": "POST /bookings/{bookingId}/cancel",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-53",
+     "route": "POST /matches",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-55",
+     "route": "POST /matches/{matchId}/booking",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-56",
+     "route": "POST /matches/{matchId}/start",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-57",
+     "route": "POST /matches/{matchId}/points",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-58",
+     "route": "POST /matches/{matchId}/undo",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-59",
+     "route": "POST /matches/{matchId}/result",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-63",
+     "route": "POST /fees/schedule",
+     "ok": true,
+     "detail": "answered 422"
+    },
+    {
+     "id": "API-65",
+     "route": "POST /fees/{memberId}/{year}/paid",
+     "ok": true,
+     "detail": "answered 403"
+    },
+    {
+     "id": "API-68",
+     "route": "POST /backup/restore",
+     "ok": true,
+     "detail": "answered 422"
+    }
+   ]
+  },
+  {
+   "step": "All services run without a crash",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "message": "It builds, starts, and works.",
+ "log": "#1 [internal] load local bake definitions\n#1 reading from stdin 730B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 1.04kB 0.1s done\n#2 DONE 0.2s\n\n#3 [internal] load metadata for docker.io/library/python:3.12-slim\n#3 DONE 1.2s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 151B done\n#4 DONE 0.0s\n\n#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done\n#5 DONE 0.0s\n\n#6 [internal] load build context\n#6 transferring context: 106.75kB 0.0s done\n#6 DONE 0.0s\n\n#7 [2/6] WORKDIR /app\n#7 CACHED\n\n#8 [3/6] COPY requirements.txt /app/requirements.txt\n#8 CACHED\n\n#9 [4/6] RUN pip install --no-cache-dir -r /app/requirements.txt\n#9 CACHED\n\n#10 [5/6] COPY src /app/src\n#10 DONE 0.1s\n\n#11 [6/6] RUN useradd --create-home --uid 1000 club     && mkdir -p /app/data /app/backups     && chown -R club:club /app\n#11 DONE 1.2s\n\n#12 exporting to image\n#12 exporting layers 0.1s done\n#12 exporting manifest sha256:96b99860db67d8492364da8a53709c64fceea9386fcdf7d6e65f488d96f7d406 done\n#12 exporting config sha256:a4d0432a4596b1da248652070c9c09f3f72d8f22a0b355f6f2a6b251553377e8 done\n#12 exporting attestation manifest sha256:1ef3f3221cd95e310c90681926eac6345cf6b1430e635aa4c4295e44e0702c36 done\n#12 exporting manifest list sha256:759188e606bd1a0fc8b217ebcdf6b9eb0d4cb7edbb82cd8f47127225575520eb done\n#12 naming to docker.io/library/se-sandbox-bf41070932f4-application-server:latest done\n#12 unpacking to docker.io/library/se-sandbox-bf41070932f4-application-server:latest\n#12 unpacking to docker.io/library/se-sandbox-bf41070932f4-application-server:latest 0.7s done\n#12 DONE 0.9s\n\n#13 resolving provenance for metadata file\n#13 DONE 0.0s\n se-sandbox-bf41070932f4-application-server  Built\n Network se-sandbox-bf41070932f4_sandbox  Creating\n Network se-sandbox-bf41070932f4_sandbox  Created\n Volume se-sandbox-bf41070932f4_club-data  Creating\n Volume se-sandbox-bf41070932f4_club-data  Created\n Volume se-sandbox-bf41070932f4_club-backups  Creating\n Volume se-sandbox-bf41070932f4_club-backups  Created\n Container se-sandbox-bf41070932f4-application-server-1  Creating\n Container se-sandbox-bf41070932f4-application-server-1  Created\n Container se-sandbox-bf41070932f4-application-server-1  Starting\n Container se-sandbox-bf41070932f4-application-server-1  Started\n Container se-sandbox-bf41070932f4-application-server-1  Waiting\n Container se-sandbox-bf41070932f4-application-server-1  Healthy\n",
+ "time": "2026-12-13T17:51:49+00:00"
+}

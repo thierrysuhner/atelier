@@ -1,0 +1,72 @@
+# Hand-written example (step 7): a small library. Consistent with library_design.json.
+# Also used to build Part C (code, tests, deployment) before the Architect exists.
+project: library
+initial_description: I want an app for our small library, so members can borrow and return books.
+requirements:
+  - id: REQ-001
+    title: Add a book
+    type: functional
+    priority: must
+    description: The system shall let a librarian add a book with a title and an author.
+    acceptance_criteria:
+      - id: REQ-001-AC1
+        text: Given a title and an author, when the librarian adds the book, then it is in the catalogue and available.
+      - id: REQ-001-AC2
+        text: Given an empty title, when the librarian adds the book, then the system refuses with "Title is required".
+    source: description
+  - id: REQ-002
+    title: Register a member
+    type: functional
+    priority: must
+    description: The system shall let a librarian register a member with a name and an email address.
+    acceptance_criteria:
+      - id: REQ-002-AC1
+        text: Given a name and a new email address, when the librarian registers the member, then the member gets a member number.
+      - id: REQ-002-AC2
+        text: Given an email address that is already registered, when the librarian registers a member with it, then the system refuses.
+    source: description
+  - id: REQ-003
+    title: Borrow a book
+    type: functional
+    priority: must
+    description: The system shall let a member borrow an available book for 14 days.
+    acceptance_criteria:
+      - id: REQ-003-AC1
+        text: Given an available book, when a member borrows it, then the book is on loan to that member with a due date 14 days later.
+      - id: REQ-003-AC2
+        text: Given a book that is on loan, when another member tries to borrow it, then the system refuses with "Not available".
+      - id: REQ-003-AC3
+        text: Given a member with 3 open loans, when the member tries to borrow a fourth book, then the system refuses with "Loan limit reached".
+    source: description
+  - id: REQ-004
+    title: Return a book
+    type: functional
+    priority: must
+    description: The system shall let a member return a borrowed book and charge a fee if it is late.
+    acceptance_criteria:
+      - id: REQ-004-AC1
+        text: Given a book on loan, when the member returns it, then the book is available again.
+      - id: REQ-004-AC2
+        text: Given a book returned 3 days after its due date, when it is returned, then a late fee of 1.50 (0.50 per day) is charged.
+    source: description
+  - id: REQ-005
+    title: Search the catalogue
+    type: functional
+    priority: should
+    description: The system shall let anyone search books by a part of the title.
+    acceptance_criteria:
+      - id: REQ-005-AC1
+        text: Given a book titled "The Hobbit", when someone searches for "hob", then the book is in the results (case is ignored).
+      - id: REQ-005-AC2
+        text: Given no title contains the search text, when someone searches, then the result is an empty list.
+    source: description
+  - id: REQ-006
+    title: Search response time
+    type: non-functional
+    priority: could
+    description: The system shall answer a search within 1 second for a catalogue of 10,000 books.
+    acceptance_criteria:
+      - id: REQ-006-AC1
+        text: Given a catalogue of 10,000 books, when someone searches, then the results arrive within 1 second.
+    source: description
+open_questions: []
